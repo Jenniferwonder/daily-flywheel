@@ -1,7 +1,11 @@
+# Pointer to an external directory of private local configs. Never commit.
+config.dir
+
 # Real local paths and owner name. Never commit.
 local.config.md
 local.config.live.md
 local.config.demo.md
+local*.mac.md
 
 # Private article brief + learned edit rules. Never commit.
 local.article.config.md

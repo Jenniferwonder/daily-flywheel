@@ -21,7 +21,7 @@ So this skill supplies **decision** (what to produce today, sized to today), **f
 
 ## Configuration — read this before anything else
 
-Every path, goal filename, and platform name in this skill is a placeholder. Resolve them by reading `local.config.md` in this skill's own directory:
+Every path, goal filename, and platform name in this skill is a placeholder. If gitignored `config.dir` exists in this skill directory, it holds one key, `config_dir` — an external folder of private local configs. This skill directory then holds **same-basename symlinks** to those files. Read the names below from this directory as usual (they resolve through the links). If a required local file is missing here but present in `config_dir`, create the symlink — do not copy `*.example.md`. Resolve remaining keys by reading `local.config.md` in this skill's own directory:
 
 | Key | Meaning |
 |-----|---------|
@@ -45,7 +45,7 @@ Every path, goal filename, and platform name in this skill is a placeholder. Res
 | `SCRIPT_PACK_DIR` | Optional. Root folder for video packs when `deliverable: script`. Set only in gitignored `local.config.md`. Never write the resolved OS path into this repository, examples, or chat. |
 | `SCRIPT_PACK_SAMPLE` | Optional. Folder name (not a path) of the sample pack to copy. Default layout: `YYMMDD-slug/` with `{id}-project.md`, `{id}-script.md`, later `{id}-script-final.md` / shot-list / editing / publishing checklists. |
 
-If `local.config.md` does not exist, stop and tell the user to copy `local.config.example.md` to `local.config.md` and fill it in. Do not guess a vault path, and do not proceed with placeholders unresolved — writing to a guessed path scatters files into the wrong vault.
+If `local.config.md` does not exist: if `config.dir` is set and `config_dir/local.config.md` exists, symlink it here; otherwise stop and tell the user to copy `local.config.example.md` to `local.config.md` (or set `config.dir`) and fill it in. Do not guess a vault path, and do not proceed with placeholders unresolved — writing to a guessed path scatters files into the wrong vault.
 
 If `NOTES_VAULT` is absent or points nowhere, skip dedup scanning rather than failing.
 

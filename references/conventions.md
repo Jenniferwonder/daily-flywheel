@@ -199,6 +199,7 @@ DateModified: 2026-03-05
 # Daily Plan
 - Week:: [[2026-W10]]
 - Next:: 
+- Prev:: [[2026-03-04]] 
 ## Tasks
 ### Due
 ```tasks
