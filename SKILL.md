@@ -5,10 +5,11 @@ description: >-
   north-star objective, plans a finishable content deliverable for today, ships
   a v1 draft, optionally critiques the hand-edited final, then illustrates /
   calibrates / hands off publish. Use when the user invokes daily-flywheel, df,
-  df plan, df review, df ship, df comment, df final, df study, 飞轮, 日更, or
+  df plan, df review, df ship, df comment, df final, df study, df ls,
+  df help, df 命令, 飞轮, 日更, or
   asks what to produce today / to close out yesterday / to ship or finalize the
   day's output / to learn a book chapter or resource with questions (学习某章 /
-  带问题读 / 读书笔记).
+  带问题读 / 读书笔记), or to list the available df commands.
 ---
 
 # Daily Output Flywheel
@@ -63,7 +64,7 @@ Script and related files always land in a new pack under `SCRIPT_PACK_DIR`, copy
 
 ## Routing
 
-Always read `references/conventions.md` first — it holds every path, schema, and hard constraint. Resolve `LANGUAGE` from `local.config.md` (default `zh`) and skim `references/i18n.md` for that language's user-facing strings. Then read **exactly one** mode reference. Never read all mode refs. `df plan` / `df ship` / `df comment` may also read `references/article-craft.md` (abstract slots only).
+Except for `df ls` (which reads only `references/ls.md` and `i18n.md`), always read `references/conventions.md` first — it holds every path, schema, and hard constraint. Resolve `LANGUAGE` from `local.config.md` (default `zh`) and skim `references/i18n.md` for that language's user-facing strings. Then read **exactly one** mode reference. Never read all mode refs. `df plan` / `df ship` / `df comment` may also read `references/article-craft.md` (abstract slots only).
 
 | Trigger | Mode | Reference |
 |---------|------|-----------|
@@ -74,12 +75,15 @@ Always read `references/conventions.md` first — it holds every path, schema, a
 | `df comment` [`date`], "点评" | Optional; same target-day rule; confirm 终稿; advisory scorecard + critique; set `commented` | `references/comment.md` |
 | `df final` [`date`], "定稿", "配图", "校准" | Optional; same target-day rule; illustrate/OSS/calibrate/handoff | `references/final.md` |
 | `df study <资源> [--type book|codebase|video|tutorial]`, "学习", "带问题读", "读某章" | Optional question-driven reading loop routed by resource type: questions (all upfront) → answers/reflection → evaluation → Anki-ready cards → article feed | `references/study.md` |
+| `df ls`, `df help`, `df 命令`, "有哪些命令" | List every `df` command with its arguments and purpose; reads no vault files | `references/ls.md` |
+
+**Adding or changing a mode:** also update `references/ls.md` and the `ls.rows` strings in `references/i18n.md`, which repeat this table.
 
 **Target day** (ship/comment/final only): `YYYY-MM-DD` / `today`/`昨天`/`yesterday`/`今天`; omit = calendar today. See `conventions.md`. Stamps (`✅`, `DateDone`, `commented`) use calendar today; files read/written are the target day's.
 
 If the mode is ambiguous:
 
-1. Explicit `df review` / `comment` / `final` / `plan` / `ship` wins (parse any date arg for the last three).
+1. Explicit `df review` / `comment` / `final` / `plan` / `ship` / `ls` wins (parse any date arg for `ship` / `comment` / `final`).
 2. Else if today's `## Actions` is empty → `plan` (after reminding about `review` if the gate would fail).
 3. Else if today's task has no `## Outcomes` v1 → `ship`.
 4. Else ask whether they want `comment` or `final`.

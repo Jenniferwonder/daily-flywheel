@@ -1,0 +1,31 @@
+# Mode: ls (list available commands)
+
+Triggers: `df ls`, `df help`, `df 命令`. Prints the command list below and stops. **Read nothing else**: no `conventions.md`, no vault files, no other mode reference. The only exception is `local.config.md`, read for `LANGUAGE` (default `zh` if missing). Write nothing.
+
+User-facing strings: `references/i18n.md` (`ls.heading`, `ls.headers`, `ls.rows`, `ls.typical_day`, `ls.backfill`).
+
+**Keep in sync:** this list repeats the `SKILL.md` routing table. Adding, renaming, or changing the arguments of a mode means updating this file and `ls.rows` in `i18n.md` too.
+
+## Output
+
+1. `ls.heading`
+2. A table with columns `ls.headers` and one row per entry in `ls.rows`, in that order
+3. `ls.typical_day`
+4. `ls.backfill`
+
+No extra prose, no state-based suggestion (bare `df` already infers the next mode from today's note).
+
+## Commands (agent reference, English)
+
+| Command | Arguments | Purpose |
+|---------|-----------|---------|
+| `df init` | — | Bootstrap the north-star objective + capability sub-project (first run, or objective file missing) |
+| `df review` | — | Close out yesterday: publish links, feedback, task Review + `reviewed`, Latest Snapshot, ladder ticks |
+| `df plan` | — | Pick today's deliverable sized to today's hours (requires yesterday `reviewed`) |
+| `df ship` | `[date]` | Manual only: write the v1 draft for the target day (topic + outline gated) |
+| `df comment` | `[date]` | Optional: advisory scorecard + critique of the hand-edited final |
+| `df final` | `[date]` | Optional: illustrate / upload / calibrate / publish handoff |
+| `df study` | `<resource> [--type book\|codebase\|video\|tutorial]` | Optional question-driven reading loop → Anki-ready cards |
+| `df ls` | — | This list (aliases `df help`, `df 命令`) |
+
+`[date]` = `YYYY-MM-DD`, `today` / `今天`, `yesterday` / `昨天`; omitted = calendar today.

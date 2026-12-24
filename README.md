@@ -24,6 +24,8 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 | `df comment` | 手改后的终稿（可选） | 清单打分（不拦 final）+ 四行点评 |
 | `df final` | 确认终稿 | 文章：配图+图床回贴+校准+发布交接；脚本：跳过配图 |
 
+忘了命令？输入 `df ls`（或 `df help`、`df 命令`）列出全部命令、参数和作用，不读 vault。
+
 ## 立即安装
 
 ```bash

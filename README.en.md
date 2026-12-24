@@ -22,6 +22,8 @@ Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hou
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
 | `df final` | Confirmed final draft | Article: images + OSS + calibrate + handoff; script: skip images |
 
+Forgot a command? Type `df ls` (or `df help`) to list every command with its arguments and purpose; it reads no vault files.
+
 ## Install now
 
 ```bash
