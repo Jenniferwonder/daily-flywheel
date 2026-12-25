@@ -108,7 +108,8 @@ learning-progress table, Dataview aggregation of cards. Cards double-link back.
 
 ## Task + daily integration
 
-- Study day = a `te-` task (`goalDim: capability`, `goalStep` = named unit).
+- Study day = a `te-` task (`goalDim: capability`, `goalStep` = named unit),
+  linked from that day's daily note by a `- task::` header line after `- Prev::` (`conventions.md` **Daily note**).
   Questions in task Purpose; answers + 感悟 in Outcomes; evaluation in Review;
   cards in `STUDY_CARDS_DIR` (after confirmation).
 - Cards are written only after the user confirms the drafted set.

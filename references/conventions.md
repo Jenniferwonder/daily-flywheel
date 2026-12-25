@@ -276,6 +276,7 @@ DateModified: 2026-03-05
 - Week:: [[2026-W10]]
 - Next:: 
 - Prev:: [[2026-03-04]] 
+- task:: [cpe-<slug>](../../../../../Tasks/New/Backlog/cpe-<slug>.md)
 ## Tasks
 ### Due
 ```tasks
@@ -345,6 +346,8 @@ The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos li
 - 时间预算：2 小时（硬上限）  ← full-time；part-time 写「晚间 build 1.5h（WEEKLY_CAPACITY）」或「今日临时改为 1h」
 - 待办：只在任务卡 `## Actions`；本区不重复 checkbox
 ```
+
+**Every task is linked from its daily note (required).** Whenever a mode creates a task file for a day, or plans an existing one onto a day, it writes a `- task:: [<task file name>](<relative path>)` line into **that day's** daily note, in the top header list right after `- Prev::` and before `## Tasks` (see the shape above), in the same step. The link is a Markdown link whose path is relative to the daily note's folder: `../../../../../Tasks/New/Backlog/<file>.md` for the `Daily/YYYY/YYYY-Qn/YYYY-MM/YYYY-Www/` layout. One `- task::` line per task; several tasks on one day mean several lines (Dataview reads repeated keys as a list). If the daily note is missing, create it first (fully rendered, shape above). A task reused across days (the week's main piece over several `build` blocks) gets a `- task::` line on each day it is planned on. Never leave a task file with no daily note pointing at it; the task file itself needs no link back. Separately, `## Actions` keeps exactly one `- 任务：[[...]]` line for the day's **main** task, which `df review` / `ship` / `comment` / `final` read.
 
 `维度::` and `目标格::` use Dataview inline-field syntax on purpose, so a day can be rolled up by dimension later. They must match the task file's `goalDim` / `goalStep` exactly.
 

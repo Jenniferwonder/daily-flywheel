@@ -168,7 +168,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 
 Action items need `🛫 YYYY-MM-DD`.
 
-Write today's daily note `## Actions` as **aggregation headers only** (fully rendered): 今日产出, task link, `维度::` / `目标格::`, objective / week / month links, time budget, optional 备注. Optionally one line: 待办只在任务卡. **Never** copy task `## Actions` checkboxes into the daily note — Tasks Todo/Done queries aggregate them. Do **not** write yesterday's Review.
+Add a `- task:: [<file>](<relative path>)` line for every task this step creates or reuses to today's daily note header list, right after `- Prev::` (`conventions.md` **Daily note**). Then write today's daily note `## Actions` as **aggregation headers only** (fully rendered): 今日产出, main-task link (`- 任务：[[...]]`), `维度::` / `目标格::`, objective / week / month links, time budget, optional 备注. Optionally one line: 待办只在任务卡. **Never** copy task `## Actions` checkboxes into the daily note — Tasks Todo/Done queries aggregate them. Do **not** write yesterday's Review.
 
 Chat: deliverable, budget, ladder cell, first action. Nothing else.
 
