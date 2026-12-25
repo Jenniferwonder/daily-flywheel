@@ -213,6 +213,23 @@ This is the only exception to "read filenames and frontmatter, never note bodies
 
 Never print the denylist itself in chat or commit it.
 
+## Area registry
+
+Every problem + solution pair has an `area::`, and each area has a **fixed number** so the user can pick it from memory. The registry is a note in the daily vault (`PAIR_AREAS_FILE`, default `Daily/pair-areas.md`):
+
+```yaml
+areas:            # number = position, 1-based
+  - <area-1>
+  - <area-2>
+retired: []       # names hidden from the menu; they keep their number
+```
+
+- **Menu:** active areas in number order (`1. <area> (N pairs)`), then `0. new area: type a name`. `0` never moves.
+- **New area:** append it to `areas:` (next number) in the same write as the pair. Never reorder, reuse a number, or delete a line; to retire an area, add its name to `retired:`.
+- **First use:** if the note is missing, create it with the areas already found by the `problem::` scan, numbered by first use (oldest pair first), and say so in one line.
+- **Write the name, not the number** into `area::`, so pairs stay readable if the registry is ever edited by hand.
+- An area name is kebab-case and never matches `PRIVACY_DENYLIST`.
+
 ## Problem link
 
 Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
