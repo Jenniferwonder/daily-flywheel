@@ -20,12 +20,13 @@ No extra prose, no state-based suggestion (bare `df` already infers the next mod
 | Command | Arguments | Purpose |
 |---------|-----------|---------|
 | `df init` | — | Bootstrap the north-star objective + capability sub-project (first run, or objective file missing) |
-| `df review` | — | Close out yesterday: publish links, feedback, task Review + `reviewed`, Latest Snapshot, ladder ticks |
-| `df plan` | — | Pick today's deliverable sized to today's hours (requires yesterday `reviewed`) |
+| `df review` | — | Close out yesterday: required problem + solution pair (everything else skippable), publish links + post mirror, feedback, task Review + `reviewed`, Latest Snapshot, ladder ticks |
+| `df plan` | — | Pick today's deliverable sized to today's budget: hours entered (full-time) or weekly blocks (part-time). Requires yesterday's problem + solution |
 | `df ship` | `[date]` | Manual only: write the v1 draft for the target day (topic + outline gated) |
 | `df comment` | `[date]` | Optional: advisory scorecard + critique of the hand-edited final |
 | `df final` | `[date]` | Optional: illustrate / upload / calibrate / publish handoff |
 | `df study` | `<resource> [--type book\|codebase\|video\|tutorial]` | Optional question-driven reading loop → Anki-ready cards |
+| `df mode` | `[switch \| full-time \| part-time \| capacity]` | Show or switch time mode; edit part-time weekly capacity. Config only |
 | `df ls` | — | This list (aliases `df help`, `df 命令`) |
 
 `[date]` = `YYYY-MM-DD`, `today` / `今天`, `yesterday` / `昨天`; omitted = calendar today.

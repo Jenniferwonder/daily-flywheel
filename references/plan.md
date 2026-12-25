@@ -1,6 +1,8 @@
 # Mode: plan (morning)
 
-Decides today. Does **not** close yesterday — that is `df review`. Job: hand the user a finishable deliverable sized to today's hours, aligned to the **latest** objective note.
+Decides today. Does **not** close yesterday — that is `df review`. Job: hand the user a finishable deliverable sized to today's budget, aligned to the **latest** objective note.
+
+**Time mode** (`TIME_MODE` in `local.config.md`; details in `references/mode.md`): `full-time` (default when missing) sizes the day to hours entered this morning; `part-time` reads today's blocks from `WEEKLY_CAPACITY`, and the **week** owns the main deliverable.
 
 User-facing strings: `references/i18n.md` keys under `## plan` for `LANGUAGE`. Article-candidate craft: `references/article-craft.md`.
 
@@ -10,12 +12,13 @@ Read the north-star objective first: `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — Pu
 
 ## Step 0 — Yesterday-reviewed hard gate
 
-Before any candidate work:
+Before any candidate work. The gate checks **one thing**: yesterday's problem + solution pair (`review.md` Step 1b). Every other review step is skippable.
 
-1. Open **yesterday's** daily note. Resolve main task from `## Actions` (`- 任务：[[...]]`).
-2. **No yesterday daily / no main task link** (e.g. day one): skip gate; continue.
-3. If main task exists and frontmatter `reviewed` is empty: **STOP**. Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `LANGUAGE`. **No skip escape.**
-4. If `reviewed` is a date: continue.
+1. Open **yesterday's** daily note. Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, or a `skipped:: true` line.
+2. **Day one** (no earlier daily note exists at all): skip gate; continue.
+3. **Pair or `skipped::` present**: continue.
+4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `LANGUAGE` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
+5. **After a gap** (several days with no daily note or no pair): the gate asks only for the **most recent** missed day; `df review` marks the older ones `skipped:: true`. Never ask the user to backfill a chain.
 
 ## Step 0b — Weekly / monthly review gates
 
@@ -26,7 +29,7 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-Www.md`  
    Template shape: `Templates\Tp-Daily\tp-Weekly.md` — fully rendered, no Templater markers.
 2. Draft from this week's daily Actions, task Outcomes / Reviews, objective ladders + Latest Snapshot + This Month/Year, capability progress. Fill 成就 / 离大目标 / Next Week plan; fill 分项快照 from Latest Snapshot (not invented numbers).
-3. One confirmation block (max 3): use `plan.week_confirm` for `LANGUAGE`, then wait.
+3. One confirmation block (max 3, plus the capacity nudge when it fires): use `plan.week_confirm` for `LANGUAGE`, then wait. **Part-time capacity nudge:** compare each `WEEKLY_CAPACITY` block with this week's actual time (`耗时` in task Reviews, plus one-day overrides noted on dailies). If a block was off by ≥30% on ≥3 of its days, append `mode.nudge` with a proposed table. Write `WEEKLY_CAPACITY` only on an explicit yes (`references/mode.md`).
 4. Write/update week note; **overwrite** objective `## This Week` with the agreed focus.
 5. Continue to Step 0c, then Step 1.
 
@@ -52,6 +55,12 @@ If neither gate applies, skip Step 0b.
 
 Ask once (`plan.q_block` for `LANGUAGE`), then wait. On Sunday/month-end, finish Step 0b confirmations **before** this block.
 
+Item 1 branches on `TIME_MODE`:
+
+- **`full-time`**: `plan.q_hours_full` — hours today (hard ceiling).
+- **`part-time`**: `plan.q_hours_part` — show today's blocks and roles from `WEEKLY_CAPACITY`; ask only keep / change **today**. A change is a one-day override: note it on today's daily `## Actions` (`时间预算`) and never write it to config. Permanent changes go through `df mode capacity`.
+- **Key missing** (existing users): prepend `plan.q_mode_once` — pick full-time / part-time (default full-time). Write the answer to `local.config.md` once (only the `TIME_MODE` key, plus capacity if part-time), then never ask again. A skip writes `full-time`.
+
 Include hot-topics refresh as item 3 (`plan.q_hot`). If `HOT_TOPICS_FILE` is missing or `updated` is older than 7 days, say so in the question (`plan.hot_stale`).
 
 No yesterday-completion / feedback questions here — those belong to `df review`.
@@ -60,15 +69,19 @@ No yesterday-completion / feedback questions here — those belong to `df review
 
 Fold the reply to question 2 into the capability Skill Profile; move answered items out of Open Questions. Evidence must name a specific artifact, failure, or trade-off.
 
-## Step 3 — Dedup scan + hot topics
+## Step 3 — Dedup scan + `#share` pool + hot topics
 
 Scoped scans from `conventions.md`. Refresh Covered Topics when new notes appeared. Already-written topics are not candidates unless the angle is genuinely new.
+
+**`#share` pool:** run the `#share` scan from `conventions.md` (**Share tag**). Collect tagged lines, tagged heading sections, and notes with `tags: [share]`, including problem + solution pairs tagged `#share` in recent dailies. Read only the matched line or section. Each hit is raw material: it still needs a named action from today's task or this week's work (rule 6) and must pass the three-way filter. Run the `PRIVACY_DENYLIST` check on any hit before quoting it in a candidate row; drop hits that match.
+
+**Career pool:** if `CAREER_ROADMAP_FILE` is set, read its unchecked task lines (`- [ ]`) only. Each may become a `goalDim: career` candidate whose `goalStep` names the roadmap item verbatim. Link the roadmap; never copy its text into the objective note.
 
 **Hot topics** (after Step 1 reply), path from `HOT_TOPICS_FILE` (default `local.hot-topics.md` in the skill directory):
 
 1. User said **yes**, or file missing / `updated` >7 days **and** user did not say **no**:
    1. Resolve `TRENDRADAR_DIR` from `local.config.md` (default `{{CODESPACE_DIR}}/TrendRadar`). If the repo is missing, **clone** `https://github.com/sansan0/TrendRadar` **only into `CODESPACE_DIR`** (never another folder). If `github.com:443` times out, a git mirror is allowed; the destination path must still be under `CODESPACE_DIR`.
-   2. Prefer TrendRadar for CN lists (`zhihu`, `douyin`, `bilibili-hot-search`): run `scripts/trendradar_hot_topics.py --write` (optional `--crawl` if today's db is missing). If Cursor MCP `trendradar` is connected, `search_news` with `query=AI` / `人工智能`, `include_url=true`, same platforms is equivalent. Then apply the **skill AI needle** (drop non-AI titles even if TrendRadar returned them).
+   2. Prefer TrendRadar for CN lists (`zhihu`, `douyin`, `bilibili-hot-search`): run `scripts/trendradar_hot_topics.py --write` (optional `--crawl` if today's db is missing). If an MCP server named `trendradar` is connected, `search_news` with `query=AI` / `人工智能`, `include_url=true`, same platforms is equivalent. Then apply the **skill AI needle** (drop non-AI titles even if TrendRadar returned them).
    3. `x` / `youtube` / `google`: WebSearch **AI-themed** only (Google = News/Trends/search hits with a URL, not the generic homepage). Or `未取到`. Do not block the day.
    4. If TrendRadar fails entirely: fall back to WebSearch **AI-themed** topics for the last ~7 days on douyin / zhihu / x / youtube / google. Every query must include `AI` / `人工智能` (or a named AI product). A platform's general trending tab (music, gaming, celebrity, sports) is **not** a hit even if it has a URL — write `未取到`.
    5. Write only URL-backed **AI** rows. Never invent titles or links. Set `updated` to calendar today.
@@ -76,6 +89,8 @@ Scoped scans from `conventions.md`. Refresh Covered Topics when new notes appear
 3. Do not copy hot-topic titles into this repository.
 
 ## Step 4 — Build candidates
+
+**Part-time day roles** (from today's `WEEKLY_CAPACITY` blocks): `capture` → no candidate table; remind the user to note problems / tag `#share`, then stop. `build` → a slice of the week's main piece, or a product / career slice that feeds it. `distribute` → cross-posts and short derivatives of the week's main piece only, no new topic. `ship+review` → finish the week's main piece; default archetype **本周构建日志**. Several blocks today → plan the highest-role block and note the others in one line.
 
 Produce 3 to 5 candidates. **Re-read the objective note immediately before building** so Snapshot, ladder checks, and any `df review` edits to This Week are included. Apply the **three-way filter** in `article-craft.md` (who × situation × information increment vs Covered Topics). Drop slogan rows.
 
@@ -97,6 +112,7 @@ When writing the task (Step 6), set frontmatter `deliverable: article | script |
 | 概念拆解：一个类比讲清一个抽象概念 | 60-90 min |
 | 最小可运行示例：30 行代码讲透一个机制 | 90-120 min |
 | 系列连载的下一集 | 视上一集而定 |
+| 本周构建日志：这周做了什么、哪里坏了、测到了什么（build in public） | 2-3 h |
 | 源码走读：一条调用链 | 2-3 h |
 
 **Script (short video)**
@@ -124,9 +140,9 @@ Use header row `plan.candidate_headers` and difficulty labels `plan.difficulty` 
 
 Rules:
 
-- Est. time ≤ hours from Step 1; else omit or slice.
+- Est. time ≤ today's budget from Step 1 (full-time hours, or part-time block hours); else omit or slice. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
 - Difficulty: at least one Comfort / 舒适区 row.
-- `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective.
+- `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective (or, for `career`, from the roadmap item).
 - Reject slogan candidates.
 - Reject chase-the-news candidates: if the spine is a hot-topic row and today's Actions are not the evidence, drop it. Hot topics **angle** the day's work; they do not replace it.
 - Why-today: `## This Week` + **today's named action**. Then one URL-backed hot-topics row as optional seasoning (or `无可用热点，只服务本周格子`). Then Month/Year, profile gaps, time ceiling. Never invent industry trends.

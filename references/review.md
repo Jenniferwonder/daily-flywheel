@@ -1,13 +1,15 @@
 # Mode: review (close yesterday)
 
-Closes out **yesterday's main task** before any morning planning. Owns publish-link sync, feedback capture, ladder checkmarks, and optional focus tweaks on the objective note.
+Closes out **yesterday** before any morning planning. Owns the daily problem + solution reflection (the only required step), publish-link sync + post mirror, feedback capture, ladder checkmarks, and optional focus tweaks on the objective note.
+
+**Every question in this mode is skippable** (`skip` / `跳过`) **except** yesterday's problem + solution pair. Skipped items are simply not written; they never block `reviewed`.
 
 User-facing strings: `references/i18n.md` keys under `## review` for `LANGUAGE`.
 
 Read, in this order:
 
 1. `local.config.md` (vault paths, `PUBLISH_SLOTS`)
-2. Yesterday's daily note — resolve the **main task** from `## Actions` (`- 任务：[[...]]`). If that line is missing, treat as no yesterday task: show `review.no_yesterday_task`, set nothing, exit (morning `df plan` may proceed).
+2. Yesterday's daily note — resolve the **main task** from `## Actions` (`- 任务：[[...]]`). If that line is missing, there is no yesterday task: show `review.no_yesterday_task`, skip every task-related step, and still run Step 1 item 1 + Step 1b (the problem + solution pair). If the daily note itself is missing, Step 1b creates a minimal one.
 3. That task file (frontmatter + `## Actions` / `## Outcomes` / `## Review`)
 4. `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — ladders, immutable Baseline, `## Latest Snapshot` (create section if missing), `## This Week` / `## This Month`
 5. Optionally yesterday's export-path article frontmatter under `{{NOTES_VAULT}}\ai\insights-to-share\` (filenames / YAML only)
@@ -16,31 +18,52 @@ Read, in this order:
 
 **Daily note writes (minimal):** do **not** copy Review prose into the daily. If yesterday's daily `## Actions` still has `- [ ]` / `- [x]` checkbox lines (legacy duplicate of the task), **strip those lines** and leave header aggregation only — optionally keep/add `待办：只在任务卡…`. Do not rewrite week/month mirror Focus here — `df plan` Step 0c still owns mirrors after any objective edit.
 
-## Step 0 — Sync publish links (silent)
+## Step −1 — Gap check (silent)
+
+Find the most recent daily note before today that has a problem + solution pair or `skipped::` line. If more than one day lies between it and today:
+
+- **Review only yesterday** (or the most recent day that has a daily note) in **fast mode**: Step 1 shows only item 1 (the pair) plus any item whose answer is already required by an empty publish slot; everything else is skipped by default.
+- For each older missed day that has a daily note, append one line under its `## Review` → `### 问题与解法`: `- skipped:: true`. Days with no daily note are left alone. Report the count in one line (`review.gap_skipped`).
+- Never ask the user to review the older days one by one.
+
+## Step 0 — Sync publish links + post mirror (silent)
 
 1. Locate yesterday's article/script from task `## Outcomes` (`终稿路径`) or a shallow `pub-*` / `script-*` directory match (see `conventions.md` scoped scans).
 2. Read only frontmatter keys listed in `PUBLISH_SLOTS`.
 3. If a URL is non-empty and the task YAML field is empty or a non-URL placeholder: write it into the task.
 4. If still empty: note `发布链接: 文章 frontmatter 仍空` under task `## Review` and include a fill-in ask in Step 1. Never invent URLs.
+5. **Post mirror** — when `POST_MIRROR_DIR` is set, `deliverable: article`, and a publish URL was **newly** written in step 3 (or supplied in Step 1): run `conventions.md` **Post mirror**. On a privacy-check hit, stop the mirror (not the review), list the hits, and leave a `镜像: 待处理（隐私检查）` line under task `## Review`.
 
 ## Step 1 — One question block
 
-Ask once (`review.q_block` for `LANGUAGE`), then wait.
+Ask once (`review.q_block` for `LANGUAGE`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here; it is the only exception to the one-turn rule in this mode). The user may give several pairs.
+
+Every other item ends with `（可跳过）` / `(skippable)`.
 
 Day one / no publishable output: drop items that do not apply rather than forcing “none”.
 
 If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（阅读/点赞/评论/转发/关注）. Do not ask. If the user volunteers numbers, still record them on the task. This flag is local; do not copy it into examples.
 
+## Step 1b — Write the problem + solution pair (always)
+
+Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (create the heading if missing; create a minimal fully rendered daily note from the template shape in `conventions.md` if the file is missing, with no Templater syntax). One list item per pair, inline fields in bracket syntax, user's words verbatim:
+
+```markdown
+- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <optional, e.g. work | flywheel | life>]
+```
+
+Append ` #share` to the item only when the user says it is worth a post. Never edit earlier pairs.
+
 ## Step 2 — Write task `## Review` (SSOT)
 
-Write **only** into yesterday's main task:
+Skip this step when there is no yesterday main task. Otherwise write **only** into yesterday's main task (items the user skipped are simply left out):
 
 - 完成率 / 耗时偏差 / 一句话自评 / `ToImprove::`
 - Feedback numbers verbatim (first 7 days: say `review.feedback_no_analysis`; no trend argument until day 8+)
 - Publish-link notes (if any)
 - Prose in `LANGUAGE`; keep field labels (`ToImprove::`, etc.) per conventions
 
-Set frontmatter `reviewed: YYYY-MM-DD` to **today** (the day review ran). Optionally set `DateReviewed` to the same date if the vault uses that field.
+Set frontmatter `reviewed: YYYY-MM-DD` to **today** (the day review ran) — **only after Step 1b wrote at least one pair**. Optionally set `DateReviewed` to the same date if the vault uses that field.
 
 Parent backlog files are **not** required to receive `reviewed`.
 

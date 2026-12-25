@@ -12,17 +12,18 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 
 ![](https://files.mdnice.com/user/41327/bbcd45e1-29d6-4d34-b9c0-66c7b5b4daaf.jpg)
 
-## 七条命令，跑起每日产出飞轮
+## 八条命令，跑起每日产出飞轮
 
 | 阶段 | 输入 | 得到什么 |
 |------|------|----------|
 | `df init` | 你的长期目标与现有能力 | 可验收的结果阶梯、能力里程碑和选题基线 |
-| `df review` | 昨日行动与各平台当前计数 | 任务复盘、`reviewed` 戳记、大目标 Snapshot/阶梯勾选；可选周焦点微调 |
-| `df plan` | 今天的时间（须已 `df review`）；可选更新热点 | 3–5 个文章/脚本候选（对齐大目标 + 热点笔记） |
+| `df review` | 昨天的问题与解法（必填）+ 可跳过的行动与计数 | 问题与解法记录、任务复盘、`reviewed` 戳记、大目标 Snapshot/阶梯勾选、已发文章镜像；可选周焦点微调 |
+| `df plan` | 今天的时间预算（full-time 当天输入 / part-time 每周时间块；须已写问题与解法）；可选更新热点 | 3–5 个文章/脚本候选（对齐大目标 + 热点笔记） |
 | `df study` | 学习资源 + 类型（book/codebase/video/tutorial，可推断） | 题单（读前一次给全）→ 回答感悟 → 逐题评价建议 → Anki 卡片（确认后写入）→ 供料文章 |
 | `df ship` | 今天实际完成的工作 | 冻结 v1 + 导出路径待改稿（漏斗骨架；读风格摘要+校准） |
 | `df comment` | 手改后的终稿（可选） | 清单打分（不拦 final）+ 四行点评 |
 | `df final` | 确认终稿 | 文章：配图+图床回贴+校准+发布交接；脚本：跳过配图 |
+| `df mode` | `switch` / `full-time` / `part-time` / `capacity` | 查看或切换时间模式；修改 part-time 每周时间块 |
 
 忘了命令？输入 `df ls`（或 `df help`、`df 命令`）列出全部命令、参数和作用，不读 vault。
 
@@ -32,7 +33,7 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 ```
 
-安装后复制两份示例配置，填入你的 vault 路径和文章偏好，再在 Cursor 中输入 `df init`。完整字段见[安装与配置](#安装与配置)。
+安装后复制两份示例配置，填入你的 vault 路径和文章偏好，再在你的 agent（Cursor、Claude Code 等）中输入 `df init`。完整字段见[安装与配置](#安装与配置)。
 
 ## 为什么值得安装
 
@@ -67,11 +68,20 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 
 它按 [`references/conventions.md`](./references/conventions.md) 描述的目录结构和 frontmatter schema 写文件。**如果你的 vault 结构不一样，先改 `conventions.md` 再跑 `df init`。**
 
+### 两种时间模式：`df mode`
+
+- **full-time**（默认）：每天早上输入今天有几小时，`df plan` 按这个时长挑一个能做完的产出。
+- **part-time**：有工作、带娃或上学占掉大部分时间。按固定的每周时间块排（例如工作日晚上构建、周六分发、周日发布 + 周复盘），一周一篇主稿。
+
+`df init` 第一步就会让你选模式。之后用 `df mode switch` 切换，用 `df mode capacity` 长期修改每周时间块；只改今天的话在 `df plan` 里说就行。
+
 ### `df review` — 每天早上先跑
 
 ```
-扫发布链接 → 收计数与反馈 → 写任务 Review + reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
+（断档时只复盘最近一天）→ 问题与解法（必填，你自己写）→ 扫发布链接 + 镜像已发文章 → 其余可跳过：计数与反馈、任务 Review → reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
 ```
+
+问题与解法写进日记 `### 问题与解法`，用 Dataview 行内字段，可以做成每日问题-解法看板。值得写成文章的加 `#share`，`df plan` 会把它当选题素材。
 
 真实目标数字只写在你 vault 的大目标笔记里，不会进入开源 skill 仓库。
 
@@ -81,7 +91,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 检查 reviewed →（周日/月末周月复盘）→ 读最新大目标 → 可选刷新热点笔记 → 三维过滤出候选 → 写入日记与任务
 ```
 
-昨日未 `reviewed` 会硬挡。可支配时间是**硬上限**。默认推文章或视频脚本。候选必须同时服务本周格子和（有 URL 的）热点笔记；搜不到的源写「未取到」，不编造热点。
+昨天没写问题与解法会硬挡（只挡这一项）。时间预算是**硬上限**。默认推文章或视频脚本。候选必须同时服务本周格子和（有 URL 的）热点笔记；搜不到的源写「未取到」，不编造热点。
 
 ### `df study` — 可选：问答驱动的阅读学习
 
@@ -167,7 +177,7 @@ cp script-craft.example.md script-craft.md
 
 **4. 跑起来**
 
-在 Cursor 里输入 `df init`。
+在你的 agent（Cursor、Claude Code 等）里输入 `df init`。
 
 读不到配置时技能会停下来提示你，不会去猜路径 —— 猜错会把文件写进错误的 vault。
 
@@ -175,7 +185,7 @@ cp script-craft.example.md script-craft.md
 
 ### 想改源码 / 参与贡献
 
-克隆到你放开源项目的地方，再用目录链接指到 Cursor 的用户级技能目录。这样仓库和技能是同一份文件，改完直接提交，不会分叉。
+克隆到你放开源项目的地方，再用目录链接指到你的 agent 的用户级技能目录。这样仓库和技能是同一份文件，改完直接提交，不会分叉。
 
 ```powershell
 # Windows，不需要管理员权限
@@ -197,7 +207,8 @@ references/
   conventions.md                    Obsidian vault 结构契约（路径 / frontmatter / Tasks）
   i18n.md                           中英用户可见文案（LANGUAGE）
   init.md                           一次性引导
-  review.md                         昨日复盘
+  review.md                         昨日复盘（问题与解法 + 文章镜像）
+  mode.md                           时间模式与每周时间块（df mode）
   plan.md                           今日计划（三维过滤 + 热点笔记）
   study.md                          可选问答式学习（按资源类型路由 + 卡片模板）
   ship.md                           初稿双写（漏斗骨架；风格摘要 + 校准）

@@ -10,17 +10,18 @@ You already have daily notes, tasks, projects, and a knowledge base — yet ever
 
 Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hours; it proposes finishable **article/script** candidates. Pick one, ship a v1 draft, hand-edit, optionally critique, then finalize (illustrate / calibrate / hand off). **Everything remains ordinary markdown in your own Obsidian vault — no migration and no parallel system.**
 
-## Seven commands to run the flywheel
+## Eight commands to run the flywheel
 
 | Phase | Input | What you get |
 |-------|-------|--------------|
 | `df init` | Your long-term goal and current capabilities | Verifiable result ladders, capability milestones, and a topic baseline |
-| `df review` | Yesterday's work + current counters | Task retro + `reviewed`, objective Snapshot/ladder ticks; optional week-focus tweak |
-| `df plan` | Today's hours (requires yesterday `reviewed`); optional hot-topic refresh | 3–5 article/script candidates (objective + sourced hot topics) |
+| `df review` | Yesterday's problem + solution (required) + skippable work and counters | Problem/solution log, task retro + `reviewed`, objective Snapshot/ladder ticks, published-post mirror; optional week-focus tweak |
+| `df plan` | Today's budget (full-time: hours entered; part-time: weekly blocks; requires yesterday's problem + solution); optional hot-topic refresh | 3–5 article/script candidates (objective + sourced hot topics) |
 | `df study` | Learning resource + type (book/codebase/video/tutorial; inferred when omitted) | Question set (all upfront) → answers/reflection → per-question evaluation → Anki cards (after confirmation) → article feed |
 | `df ship` | What you actually completed | Frozen v1 + editable export draft (funnel skeleton; style abstract + memory) |
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
 | `df final` | Confirmed final draft | Article: images + OSS + calibrate + handoff; script: skip images |
+| `df mode` | `switch` / `full-time` / `part-time` / `capacity` | Show or switch time mode; edit part-time weekly blocks |
 
 Forgot a command? Type `df ls` (or `df help`) to list every command with its arguments and purpose; it reads no vault files.
 
@@ -30,7 +31,7 @@ Forgot a command? Type `df ls` (or `df help`) to list every command with its arg
 npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 ```
 
-Then copy the two example configs, fill in your vault paths and article preferences, and type `df init` in Cursor. See [Install and configure](#install-and-configure) for every field.
+Then copy the two example configs, fill in your vault paths and article preferences, and type `df init` in your agent (Cursor, Claude Code, …). See [Install and configure](#install-and-configure) for every field.
 
 ## Why install it
 
@@ -65,11 +66,20 @@ Translates a vague goal into something verifiable: countable result ladders go o
 
 It writes files against the folder layout and frontmatter schema described in [`references/conventions.md`](./references/conventions.md). **If your vault is organised differently, edit `conventions.md` before running `df init`.**
 
+### Two time modes: `df mode`
+
+- **full-time** (default): each morning you enter today's hours, and `df plan` sizes one finishable deliverable to them.
+- **part-time**: a job, caregiving, or study takes most of the week. Plan from fixed weekly blocks (for example: weekday evenings build, Saturday distribute, Sunday ship + weekly review), with one main piece per week.
+
+`df init` asks for the mode first. Later, `df mode switch` flips it and `df mode capacity` edits the weekly blocks for good; for a one-day change, just say so in `df plan`.
+
 ### `df review` — first each morning
 
 ```
-sync publish URLs -> capture counters/feedback -> task Review + reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
+(after a gap, review only the latest day) -> problem + solution (required, your own words) -> sync publish URLs + mirror published posts -> skippable: counters/feedback, task Review -> reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
 ```
+
+Pairs go into the daily note's `### 问题与解法` as Dataview inline fields, ready for a daily problem/solution dashboard. Tag one `#share` and `df plan` treats it as post material.
 
 Real goal numbers stay in your vault objective note — never in the open skill repo.
 
@@ -79,7 +89,7 @@ Real goal numbers stay in your vault objective note — never in the open skill 
 require reviewed -> (Sunday/month-end gates) -> read latest objective -> optional hot-topic refresh -> three-way filter -> write daily + task
 ```
 
-Hard-stops if yesterday is not `reviewed`. Hours are a **hard ceiling**. Defaults to article/script days. Candidates must serve This Week **and** a URL-backed hot-topics row when one exists; missing sources are marked `not found` — never invented.
+Hard-stops if yesterday has no problem + solution (the only hard stop). The time budget is a **hard ceiling**. Defaults to article/script days. Candidates must serve This Week **and** a URL-backed hot-topics row when one exists; missing sources are marked `not found` — never invented.
 
 ### `df study` — optional: question-driven reading loop
 
@@ -165,7 +175,7 @@ cp script-craft.example.md script-craft.md
 
 **4. Run it**
 
-Type `df init` in Cursor.
+Type `df init` in your agent (Cursor, Claude Code, …).
 
 If the config is missing the skill stops and tells you, rather than guessing a vault path — a wrong guess scatters files into the wrong vault.
 
@@ -173,7 +183,7 @@ If the config is missing the skill stops and tells you, rather than guessing a v
 
 ### Hacking on it / contributing
 
-Clone it wherever you keep open source projects, then link that clone into Cursor's user-level skills directory. Repo and skill are then the same files — edit, run, commit, no divergence.
+Clone it wherever you keep open source projects, then link that clone into your agent's user-level skills directory. Repo and skill are then the same files — edit, run, commit, no divergence.
 
 ```powershell
 # Windows, no admin rights needed
@@ -197,7 +207,8 @@ references/
                                   (edit this to fit your own vault)
   i18n.md                         bilingual user-facing strings (LANGUAGE)
   init.md                         one-time bootstrap
-  review.md                       yesterday review
+  review.md                       yesterday review (problem + solution, post mirror)
+  mode.md                         time mode + weekly capacity (df mode)
   plan.md                         morning (three-way filter + hot-topics note)
   study.md                        optional question-driven study (resource-type routing + card template)
   ship.md                         evening (funnel skeleton; style abstract + memory)

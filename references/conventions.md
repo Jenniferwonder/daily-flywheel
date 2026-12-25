@@ -147,6 +147,49 @@ Filenames only. Do not read note bodies from the Notes vault; titles plus the de
 
 `draft: true` is the default in most templates and is therefore **not** a signal of an unfinished stub. To find real stubs, use `status` (empty or `🟡Doing`) and file size, not `draft`. Check this assumption against your own vault before relying on any frontmatter field as a signal — a field that is always the same value carries no information.
 
+### `#share` scan (df plan Step 3)
+
+Only files modified in the last 14 days, only matching lines. Never read whole bodies.
+
+```bash
+# POSIX (macOS / Linux)
+find "{{NOTES_VAULT}}" "{{DAILY_VAULT}}/Daily" -name '*.md' -mtime -14 -not -path '*/.obsidian/*' -print0 \
+  | xargs -0 rg -n --no-heading -e '#share\b' -e '^\s*-\s*share\s*$' -e '^tags:.*\bshare\b'
+```
+
+```powershell
+# Windows
+Get-ChildItem -LiteralPath "{{NOTES_VAULT}}","{{DAILY_VAULT}}\Daily" -Recurse -Filter *.md |
+  Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-14) } |
+  Select-String -Pattern '#share\b','^tags:.*\bshare\b'
+```
+
+## Share tag
+
+One manual tag, `#share`, marks material the user is willing to turn into public content. Three scopes:
+
+| Scope | How the user tags it | How the skill reads it |
+|-------|----------------------|------------------------|
+| One line | `#share` anywhere on a list item or paragraph line | That line only (Dataview also exposes it as list-item `tags`) |
+| A section | `#share` at the end of a heading line | From that heading down to the next heading of the same or higher level |
+| A whole note | `share` in frontmatter `tags` | Frontmatter + headings first; body sections only when a candidate is chosen |
+
+This is the only exception to "read filenames and frontmatter, never note bodies" (SKILL.md rule 5), and it covers only the tagged span. A tag is permission to consider, not permission to publish: every hit still goes through the privacy check and the evidence rule.
+
+## Privacy check
+
+`PRIVACY_DENYLIST` (gitignored `local.config.md`) is a YAML list of case-insensitive regexes: employer, client and partner names, ticket-key patterns, internal hostnames, anything that must never appear in public text. Run it with `rg -n -i -f <tempfile of patterns> <draft>` (or the equivalent) at four points: `#share` hits quoted in `df plan` candidates, `df ship` before writing v1, `df final` Step 1, and the post mirror. Any hit stops that step and lists `line: match`. Never print the denylist itself in chat or commit it.
+
+## Post mirror
+
+When `POST_MIRROR_DIR` points at a local clone of a public repository, `df review` Step 0 mirrors each newly published article:
+
+1. Privacy check on the final article (stop the mirror on any hit).
+2. Copy to `{{POST_MIRROR_DIR}}/posts/YYYY/YYYY-MM-DD-<slug>.md` (publish date). Frontmatter: `title`, `date`, the publish URL keys that are filled, `canonical: <primary publish URL>`. Body = the final article with local image links replaced by the hosted URLs `df final` already uploaded; drop vault-only syntax (wikilinks → plain text, Dataview blocks removed).
+3. Run `python3 {{POST_MIRROR_DIR}}/scripts/build_index.py` to rebuild the README index.
+4. `git -C {{POST_MIRROR_DIR}} add posts README.md && git commit -m "post: <slug>" && git push`.
+5. One line in chat with the mirrored path. Never mirror a draft that is not final, and never mirror `script` packs.
+
 ## Note types
 
 The `type` field classifies every note and drives the Dataview rollups:
@@ -224,6 +267,8 @@ _焦点头信息由 `df plan` 写入；待办 checkbox 只在任务卡 `## Actio
 ## Review
 _复盘正文、反馈数字、ToImprove 写在当日主任务 `## Review`（`df review`）。本区只做聚合。_
 
+### 问题与解法
+
 ```dataview
 TABLE reviewed, commented, deliverable, status, goalDim, goalStep
 FROM "Tasks/New"
@@ -253,7 +298,7 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b) in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`, optional ` #share`), or a single `- skipped:: true` line for a day closed by the gap rule. `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -264,7 +309,7 @@ The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos li
 - 目标格:: `<ladder cell>`（`{{OBJECTIVE_FILE}}` 本月焦点第 N 条）
 - 目标文件：[[<objective note>]]（能力底座 [[<capability note>]]）
 - 周/月：[[YYYY-Www]] · [[YYYY-MM]]
-- 时间预算：2 小时（硬上限）
+- 时间预算：2 小时（硬上限）  ← full-time；part-time 写「晚间 build 1.5h（WEEKLY_CAPACITY）」或「今日临时改为 1h」
 - 待办：只在任务卡 `## Actions`；本区不重复 checkbox
 ```
 
@@ -431,7 +476,7 @@ Rules:
 - The mirror table repeats `goalDim` + `goalStep` per row so a day's candidate can be traced upward without opening the objective.
 - If a mirror disagrees with the objective note, the objective wins and the mirror is overwritten. Never edit focus in a mirror only.
 - Counters appear in: immutable Baseline on the objective, rolling `## Latest Snapshot` on the objective (daily via `df review`), plus week/month snapshot mirrors. Net growth is always computed against Baseline. Never paste real totals into this repository.
-- Mode map: `df review` (yesterday SSOT on task + Snapshot/ladders) → `df plan` (today) → `df ship` (v1 draft) → optional `df comment` → `df final` (images/calibrate/handoff).
+- Mode map: `df mode` (time mode / capacity, config only) · `df review` (yesterday's problem + solution, task SSOT + Snapshot/ladders, post mirror) → `df plan` (today) → `df ship` (v1 draft) → optional `df comment` → `df final` (images/calibrate/handoff).
 
 ## Related existing structures
 

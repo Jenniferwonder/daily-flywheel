@@ -2,9 +2,20 @@
 
 One-time bootstrap. Produces the north-star objective at `{{OBJECTIVE_FILE}}` that `plan` reads every morning, plus the capability sub-project at `{{CAPABILITY_FILE}}` holding the skill profile and engineering milestones.
 
-Gate: if `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` already exists, do not re-run. Say it exists, show Purpose + ladders + This Year/Month/Week, and ask whether to refresh the goal, refresh the skill profile on the capability note, or exit. If only a capability-style note exists without a north star, offer to split it (create the north star, slim the capability file) rather than inventing a second unrelated goal.
+Gate: if `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` already exists, do not re-run. Say it exists, show Purpose + ladders + This Year/Month/Week + current `TIME_MODE`, and ask whether to refresh the goal, refresh the skill profile on the capability note, change time mode / capacity (runs the `references/mode.md` flow), or exit. If only a capability-style note exists without a north star, offer to split it (create the north star, slim the capability file) rather than inventing a second unrelated goal.
 
 If `local.config.md` has no `OBJECTIVE_FILE`, ask for the path and tell the user to save it there — do not hardcode a goal filename into any file in this repository.
+
+## Step 0 — Time mode (before the goal)
+
+Ask `init.q_time_mode` for `LANGUAGE` once, then wait. It offers:
+
+- **full-time** — free hours vary day to day; each morning you enter today's hours and `df plan` sizes one deliverable to them
+- **part-time** — a day job, caregiving, or study takes most of the week; you plan from fixed weekly blocks (`WEEKLY_CAPACITY`, shape in `references/mode.md`)
+
+Recommend part-time when the user has mentioned a job, caregiving, or study. If they pick part-time, collect the weekly blocks **in the same turn** (`mode.q_capacity`). Write `TIME_MODE` (and `WEEKLY_CAPACITY`) into `local.config.md`, editing only those keys.
+
+The mode comes first because ladders and This Week items must be sized to the real weekly hours: a rung that needs more hours than the week holds is a defect. Use the weekly total when you check feasibility in Step 1 and Step 5.
 
 ## Step 1 — Make the goal judgeable
 
@@ -44,7 +55,7 @@ If the first rung depends on a choice the user has not made — what to offer, t
 
 Offer once, then move on:
 
-> 要不要让另一个模型也优化一遍这个目标做对比？切换 Cursor 顶部的模型（KIMI / DeepSeek / OpenAI）后重跑 `df init`，我会只重做这一段并把两版并排给你。不需要就跳过。
+> 要不要让另一个模型也优化一遍这个目标做对比？在你的 agent 里切换到另一个模型后重跑 `df init`，我会只重做这一段并把两版并排给你。不需要就跳过。
 
 Do not fan out to multiple models yourself — that doubles cost for a decision that changes roughly once a week. If the user does rerun under a different model, output both versions side by side and let them pick; do not merge automatically.
 
@@ -135,7 +146,7 @@ Required sections:
 ## Review
 ```
 
-Every `This Year` / `This Month` / `This Week` item must carry a number or an artifact someone else could check. An item that would still be green in a month where no result ladder moved at all is a defect — rewrite it.
+Every `This Year` / `This Month` / `This Week` item must carry a number or an artifact someone else could check, and must fit the time mode: in part-time, This Week fits inside the `WEEKLY_CAPACITY` total. An item that would still be green in a month where no result ladder moved at all is a defect — rewrite it.
 
 Write the user's dimension names, counters, thresholds, and baseline **into the note only**. Do not echo any of them back into `local.config.md` or into any file in this repository.
 

@@ -5,11 +5,12 @@ description: >-
   north-star objective, plans a finishable content deliverable for today, ships
   a v1 draft, optionally critiques the hand-edited final, then illustrates /
   calibrates / hands off publish. Use when the user invokes daily-flywheel, df,
-  df plan, df review, df ship, df comment, df final, df study, df ls,
+  df plan, df review, df ship, df comment, df final, df study, df mode, df ls,
   df help, df 命令, 飞轮, 日更, or
   asks what to produce today / to close out yesterday / to ship or finalize the
   day's output / to learn a book chapter or resource with questions (学习某章 /
-  带问题读 / 读书笔记), or to list the available df commands.
+  带问题读 / 读书笔记), to switch time mode or edit weekly capacity (df mode,
+  切换模式), or to list the available df commands.
 ---
 
 # Daily Output Flywheel
@@ -44,6 +45,11 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `SCRIPT_STYLE_PATH` | Optional. Distilled **video** house style for `df ship` when `deliverable: script`. Absolute path. Blank → script ship refuses. Never read this on article days. |
 | `SCRIPT_CRAFT_PATH` | Optional. Gitignored script outline bars (`script-craft.md` in this directory by default). Copy `script-craft.example.md`. Never commit the working file; never fall back to `article-craft.md`. |
 | `SCRIPT_PACK_DIR` | Optional. Root folder for video packs when `deliverable: script`. Set only in gitignored `local.config.md`. Never write the resolved OS path into this repository, examples, or chat. |
+| `TIME_MODE` | Optional. `full-time` (default when missing) sizes each day to hours entered that morning; `part-time` plans from `WEEKLY_CAPACITY`. Change with `df mode`. See `references/mode.md` |
+| `WEEKLY_CAPACITY` | Optional. Part-time block table (days, slot, hours, role). Edit with `df mode capacity` |
+| `PRIVACY_DENYLIST` | Optional. Regex list checked against drafts before `ship` / `final` / post mirror (employer, client, partner names, ticket keys, internal hosts). Real list only in gitignored config |
+| `POST_MIRROR_DIR` | Optional. Local clone of a public repo that mirrors each published article (`posts/YYYY/YYYY-MM-DD-<slug>.md`). Blank disables mirroring |
+| `CAREER_ROADMAP_FILE` | Optional. Read-only roadmap note whose unchecked items feed `goalDim: career` candidates |
 | `SCRIPT_PACK_SAMPLE` | Optional. Folder name (not a path) of the sample pack to copy. Default layout: `YYMMDD-slug/` with `{id}-project.md`, `{id}-script.md`, later `{id}-script-final.md` / shot-list / editing / publishing checklists. |
 
 If `local.config.md` does not exist: if `config.dir` is set and `config_dir/local.config.md` exists, symlink it here; otherwise stop and tell the user to copy `local.config.example.md` to `local.config.md` (or set `config.dir`) and fill it in. Do not guess a vault path, and do not proceed with placeholders unresolved — writing to a guessed path scatters files into the wrong vault.
@@ -64,7 +70,7 @@ Script and related files always land in a new pack under `SCRIPT_PACK_DIR`, copy
 
 ## Routing
 
-Except for `df ls` (which reads only `references/ls.md` and `i18n.md`), always read `references/conventions.md` first — it holds every path, schema, and hard constraint. Resolve `LANGUAGE` from `local.config.md` (default `zh`) and skim `references/i18n.md` for that language's user-facing strings. Then read **exactly one** mode reference. Never read all mode refs. `df plan` / `df ship` / `df comment` may also read `references/article-craft.md` (abstract slots only).
+Except for `df ls` (which reads only `references/ls.md` and `i18n.md`) and `df mode` (which reads only `references/mode.md`, `i18n.md`, and `local.config.md`), always read `references/conventions.md` first — it holds every path, schema, and hard constraint. Resolve `LANGUAGE` from `local.config.md` (default `zh`) and skim `references/i18n.md` for that language's user-facing strings. Then read **exactly one** mode reference. Never read all mode refs. `df plan` / `df ship` / `df comment` may also read `references/article-craft.md` (abstract slots only).
 
 | Trigger | Mode | Reference |
 |---------|------|-----------|
@@ -75,6 +81,7 @@ Except for `df ls` (which reads only `references/ls.md` and `i18n.md`), always r
 | `df comment` [`date`], "点评" | Optional; same target-day rule; confirm 终稿; advisory scorecard + critique; set `commented` | `references/comment.md` |
 | `df final` [`date`], "定稿", "配图", "校准" | Optional; same target-day rule; illustrate/OSS/calibrate/handoff | `references/final.md` |
 | `df study <资源> [--type book|codebase|video|tutorial]`, "学习", "带问题读", "读某章" | Optional question-driven reading loop routed by resource type: questions (all upfront) → answers/reflection → evaluation → Anki-ready cards → article feed | `references/study.md` |
+| `df mode` [`switch` \| `full-time` \| `part-time` \| `capacity`], "切换模式", "改时间块" | Show / switch time mode; edit part-time weekly capacity. Touches only `local.config.md` | `references/mode.md` |
 | `df ls`, `df help`, `df 命令`, "有哪些命令" | List every `df` command with its arguments and purpose; reads no vault files | `references/ls.md` |
 
 **Adding or changing a mode:** also update `references/ls.md` and the `ls.rows` strings in `references/i18n.md`, which repeat this table.
@@ -88,7 +95,7 @@ If the mode is ambiguous:
 3. Else if today's task has no `## Outcomes` v1 → `ship`.
 4. Else ask whether they want `comment` or `final`.
 
-Typical day: `review` → `plan` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`.
+Typical day (full-time): `review` → `plan` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Typical week (part-time): every morning `review` (problem + solution) → `plan` for today's block; weekday evenings build the week's piece; Saturday distribute; Sunday `ship` → `final` → publish + weekly review. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`.
 
 ## Rules that apply to every mode
 
@@ -99,7 +106,9 @@ Typical day: `review` → `plan` → work → `ship` → hand-edit → optional 
 4. **Never scan a vault recursively without a narrow path filter.** Use the exact scoped commands in `conventions.md`.
 5. **Read filenames and frontmatter, never note bodies**, unless the mode requires a named file (export draft, task Outcomes, objective ladders, etc.).
 6. **Never invent industry trends or news.** Hot-topic refresh (`df plan`; `df ship` must not open a second scrape) is **AI-themed only**. Prefer **TrendRadar** (MCP or `scripts/trendradar_hot_topics.py`) for zhihu / douyin / bilibili; WebSearch is fallback (and for x / youtube / google). Queries include `AI` / `人工智能` (or a named AI product); general trending tabs do not count. **Hot topics angle today's work; they are never the deliverable.** An article/script must be evidenced by a named action from today's task (or work already done today). A news recap of `HOT_TOPICS_FILE` with no lived step is invalid even if every row has a URL. Why-today cites the objective / profile / yesterday **and** today's action; a URL-backed AI row is optional seasoning. If a source was not fetched or had no AI hit, write `未取到` — do not fabricate titles or links. Clone TrendRadar only into `CODESPACE_DIR` from `local.config.md`.
-7. **Respect the time budget as a hard ceiling.**
+7. **Respect the time budget as a hard ceiling.** Full-time: the hours entered today. Part-time: today's blocks from `WEEKLY_CAPACITY` (or today's one-day override).
+7b. **Problem + solution is the one review step that cannot be skipped.** Every other `df review` question accepts `skip` / `跳过`. The user writes the pair in their own words; never prefill or suggest it.
+7c. **Privacy check before anything public.** If `PRIVACY_DENYLIST` is set, grep the draft before `ship` writes v1, before `final` locks, and before the post mirror copies. Any hit stops the step and lists each hit with its line.
 8. **Structured output only.** Candidate lists, plans, and reviews are tables or short bullets. Long prose is the article/script in `ship` (and image prompts inside `final`).
 9. **Edit in place, additively.** Preserve existing content; fill empty sections rather than rewriting files.
 10. **Feedback numbers are recorded, not trend-analyzed, for the first 7 days.** Auto-checking a ladder when a threshold is met is allowed. Optimization proposals in `df review` may use controllable process signals from day one; engagement *trends* unlock on day 8+.

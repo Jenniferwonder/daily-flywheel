@@ -97,6 +97,8 @@ Never draft a deliverable not backed by the **target day's** work.
 
 ## Step 3 — Write the draft (dual-write)
 
+**Privacy check first** (`conventions.md` **Privacy check**), when `PRIVACY_DENYLIST` is set: check the confirmed topic, the outline, and any `#share` source text the draft will draw on. Any hit stops here and lists `line: match`; the user rewrites or drops that material before v1 is written.
+
 ### `deliverable: other` (rare)
 
 `## Outcomes` records repo/commit link, what was built, one design decision. No export article required. Stop after write-back; no comment/final expected.

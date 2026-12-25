@@ -31,7 +31,7 @@ If type is `script`: the working file is `{id}-script.md` inside the pack under 
 Ask `final.q_is_final` for `LANGUAGE`, then wait.
 
 - **no** → stop everything (no images, no OSS, no memory write). Write `final.pending_marker` under task `## Review`. Show `final.not_final_stop`. Re-run after edits. If `df comment` earlier said yes, **this answer wins**.
-- **yes** → continue.
+- **yes** → run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
 
 ## Step 2 — Illustrate + OSS (articles only)
 
@@ -90,7 +90,7 @@ Phase 0 does not auto-publish.
 
 - Point at the export-path working markdown (post-OSS links for articles; scripts: pack `{id}-script-final.md`)
 - For each key in `PUBLISH_SLOTS`, follow `publish_export` in `local.article.config.md`; skip missing entries in one line
-- Do not demand publish URLs tonight; tomorrow `df review` syncs YAML → task
+- Do not demand publish URLs tonight; tomorrow `df review` syncs YAML → task, and (when `POST_MIRROR_DIR` is set) mirrors the published article to the public post repo (`conventions.md` **Post mirror**)
 
 Append under task `## Outcomes` (do not overwrite v1 body):
 

@@ -77,6 +77,35 @@ SCRIPT_PACK_SAMPLE: YYMMDD-example-video-pack
 # so they never enter the open repository.
 EXTRA_ARCHETYPES: |
 
+# Optional. Time mode for df plan. full-time (default when missing): enter
+# today's free hours each morning. part-time: plan from the weekly blocks below.
+# Change with `df mode switch` / `df mode capacity`. Values below are invented.
+TIME_MODE: full-time
+WEEKLY_CAPACITY:
+  - days: Mon-Fri
+    slot: evening
+    hours: 1.5
+    role: build          # capture | build | distribute | ship+review
+  - days: Sun
+    slot: any
+    hours: 3
+    role: ship+review
+
+# Optional. Case-insensitive regexes that must never appear in public drafts
+# (employer / client / partner names, ticket-key patterns, internal hosts).
+# Checked before df ship v1, df final, and the post mirror. Keep the real list
+# here only; never commit it.
+PRIVACY_DENYLIST:
+  - 'example-employer'
+  - '\bPROJ-\d+\b'
+
+# Optional. Local clone of a public repo that mirrors each published article
+# (posts/YYYY/YYYY-MM-DD-<slug>.md + scripts/build_index.py). Blank = no mirror.
+POST_MIRROR_DIR:
+
+# Optional. Read-only roadmap note; its unchecked items feed goalDim: career.
+CAREER_ROADMAP_FILE:
+
 # Optional. Aliyun OSS image upload for `scripts/oss_upload_images.py` and df final.
 # Leave blank to skip automated image hosting. Never commit real secrets.
 OSS_ENDPOINT: oss-cn-example.aliyuncs.com
