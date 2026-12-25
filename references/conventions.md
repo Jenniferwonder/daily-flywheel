@@ -215,7 +215,7 @@ Never print the denylist itself in chat or commit it.
 
 ## Area registry
 
-Every problem + solution pair has an `area::`, and each area has a **fixed number** so the user can pick it from memory. The registry is a note in the daily vault (`PAIR_AREAS_FILE`, default `Daily/pair-areas.md`):
+Every problem + solution pair has an `area::`, and each area has a **fixed number** so the user can pick it from memory. The registry is a note in the daily vault (`PAIR_AREAS_FILE`, default `Daily/ref-ps-pair-areas.md`):
 
 ```yaml
 areas:            # number = position, 1-based

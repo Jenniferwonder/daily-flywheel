@@ -36,7 +36,7 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `CAPABILITY_FILE` | Optional path of the capability sub-project note (skill profile, engineering milestones). Blank keeps everything on `OBJECTIVE_FILE` |
 | `PUBLISH_SLOTS` | Comma-separated frontmatter keys that store publish URLs on task / article notes |
 | `EXTRA_ARCHETYPES` | Optional private rows for the `df plan` candidate table; leave blank to skip |
-| `PAIR_AREAS_FILE` | Optional path, relative to `DAILY_VAULT`, of the area registry note: frontmatter `areas:` (number = position) and `retired:`. Defaults to `Daily/pair-areas.md`; created on first use (`references/conventions.md` **Area registry**) |
+| `PAIR_AREAS_FILE` | Optional path, relative to `DAILY_VAULT`, of the area registry note: frontmatter `areas:` (number = position) and `retired:`. Defaults to `Daily/ref-ps-pair-areas.md`; created on first use (`references/conventions.md` **Area registry**) |
 | `HOT_TOPICS_FILE` | Optional gitignored markdown of last-7-day sourced topics for `df plan`. Defaults to `local.hot-topics.md` in this skill directory |
 | `CODESPACE_DIR` | Local clone root for third-party repos. **Always** clone here (never elsewhere). |
 | `TRENDRADAR_DIR` | Path of the [TrendRadar](https://github.com/sansan0/TrendRadar) clone. Defaults to `{{CODESPACE_DIR}}/TrendRadar`. Used by `df plan` hot-topic refresh. |

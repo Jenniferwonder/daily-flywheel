@@ -45,7 +45,7 @@ PUBLISH_SLOTS: pub_a, pub_b, pub_c
 
 # Optional. Fixed area numbers for problem + solution pairs (a note in DAILY_VAULT).
 # Frontmatter `areas:` list (number = position) + `retired:` list. Created on first use.
-PAIR_AREAS_FILE: Daily\pair-areas.md
+PAIR_AREAS_FILE: Daily\ref-ps-pair-areas.md
 
 # Optional. Last-7-day sourced topics for df plan (gitignored).
 # Copy local.hot-topics.example.md → local.hot-topics.md
