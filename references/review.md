@@ -36,7 +36,7 @@ Find the most recent daily note before today that has a problem + solution pair 
 
 ## Step 1 — One question block
 
-Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here; it is the only exception to the one-turn rule in this mode). The user may give several pairs.
+Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here). The Step 1a merge question is the only other follow-up; these two are the only exceptions to the one-turn rule in this mode. **Area** (prompt e) is required too: before asking, list the areas already used (from the Step 1a scan) and preselect the likely one from the user's own words; a reply without an area takes the preselected one. An area is a kebab-case topic (e.g. `time-management`); reuse an existing one whenever it fits, add a new one only when none does, and never use a name that matches `PRIVACY_DENYLIST`. Area is metadata, not part of the pair, so preselecting it does not break the no-prefill rule. The user may give several pairs.
 
 Every other item ends with `（可跳过）` / `(skippable)`.
 
@@ -44,15 +44,31 @@ Day one / no publishable output: drop items that do not apply rather than forcin
 
 If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（阅读/点赞/评论/转发/关注）. Do not ask. If the user volunteers numbers, still record them on the task. This flag is local; do not copy it into examples.
 
+## Step 1a — Compare with existing pairs (before writing)
+
+Run after the Step 1 reply, before Step 1b writes anything.
+
+1. Scan existing pairs: `rg -n 'problem::' "{{DAILY_VAULT}}/Daily" --glob '*.md'`. Read only the matched lines.
+2. For each new pair, look for an existing pair with the **same underlying problem**: the same situation and root cause, or the same question asked again. Judge by meaning, not shared keywords. Compare within the **same area** first; a pair in another area counts only when the problem is near-identical.
+3. **No match** → Step 1b writes a new pair.
+4. **Match** → show `review.pair_similar` for `UI_LANG`: the existing pair (date, area, text) and a **merged draft** built only from the user's own words, old and new:
+   - problem: the original wording, sharpened with the new words;
+   - solution: the original, plus the new attempt or result with its date (`YYYY-MM-DD：…`);
+   - why / prevention: the union of both, without repeats.
+   Ask once: `merge` (default) / `keep separate` / an edited version.
+5. `keep separate` → Step 1b writes a new pair. `merge` or an edit → Step 1b **merge write**.
+
 ## Step 1b — Write the problem + solution pair (always)
 
 Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (create the heading if missing; create a minimal fully rendered daily note from the template shape in `conventions.md` if the file is missing, with no Templater syntax). One list item per pair, inline fields in bracket syntax, user's words verbatim:
 
 ```markdown
-- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <optional, e.g. work | flywheel | life>]
+- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>]
 ```
 
-End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to. Never edit earlier pairs.
+End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to.
+
+**Merge write** (Step 1a confirmed a merge): rewrite the existing list item **in place**, in the daily note that holds it, with the confirmed merged text. Keep its area and its `#share` state. Set that note's frontmatter `DateModified` to today. Then, in yesterday's note under `### 问题与解法`, write `- [merged:: [[<full path of that note>|<its date>]]]` so the day still counts as reviewed. Show `review.pair_merged`. Earlier pairs are edited **only** through this merge, after the user confirms; never otherwise.
 
 ## Step 2 — Write task `## Review` (SSOT)
 
@@ -63,7 +79,7 @@ Skip this step when there is no yesterday main task. Otherwise write **only** in
 - Publish-link notes (if any)
 - Prose in `UI_LANG`; keep field labels (`ToImprove::`, etc.) per conventions
 
-Set frontmatter `reviewed: YYYY-MM-DD` to **today** (the day review ran) — **only after Step 1b wrote at least one pair**. Optionally set `DateReviewed` to the same date if the vault uses that field.
+Set frontmatter `reviewed: YYYY-MM-DD` to **today** (the day review ran) — **only after Step 1b wrote at least one pair or a `merged::` line**. Optionally set `DateReviewed` to the same date if the vault uses that field.
 
 Parent backlog files are **not** required to receive `reviewed`.
 

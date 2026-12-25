@@ -49,7 +49,7 @@ These three modes operate on a **target day** (the daily note whose `## Actions`
 
 Examples: `df ship 2026-08-07`, `df ship yesterday --lang en`, `df ship 英文`, `df comment yesterday`, `df final 昨天`. Ignore fuzzy weekday phrases; ask for an explicit date instead.
 
-**Path:** resolve the daily note under `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-MM-DD.md` for the **target** date (ISO week under Monday's month). Main task = that note's `## Actions` line `- 任务：[[...]]`.
+**Path:** find the **target** date's daily note by name (**Daily note** → *Find before create*). Main task = that note's `## Actions` line `- 任务：[[...]]`.
 
 **If the target daily note is missing** (or has no main task link): **stop**. Show `shared.target_missing`. Do **not** create an empty daily note.
 
@@ -153,7 +153,7 @@ Get-ChildItem -LiteralPath "{{DAILY_VAULT}}\Daily\YYYY" -Directory -Filter "YYYY
 Get-ChildItem -LiteralPath "{{DAILY_VAULT}}\Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www" -Filter *.md -Name
 ```
 
-Week folder placement: ISO week, hung under the month that contains that week's **Monday**. Do not create empty month/week review stubs.
+Week folder placement: the **weekly review note** hangs under the month that contains that week's **Monday**. **Daily notes** go under their own month (**Daily note** below), so a week that crosses a month boundary has daily notes in two month folders: to list a week's daily notes, find each date by name rather than listing one folder. Do not create empty month/week review stubs.
 
 Weekly review note: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-Www.md`  
 Monthly review note: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-MM.md`  
@@ -217,7 +217,7 @@ Never print the denylist itself in chat or commit it.
 
 Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
 
-**Link:** task frontmatter `ps:` holds a wikilink to each daily note whose pair the piece answers (`ps: "[[YYYY-MM-DD]]"`; a list when several). The linked note must hold a list item with both `problem::` and `solution::`.
+**Link:** task frontmatter `ps:` holds a wikilink to each daily note whose pair the piece answers (`ps: "[[YYYY-MM-DD]]"`; a list when several). After a merge, link the note that holds the merged pair (its original date). Use the full path (`[[Daily/…/YYYY-MM-DD|YYYY-MM-DD]]`) when the date name is not unique in the vault. The linked note must hold a list item with both `problem::` and `solution::`.
 
 **Well-defined problem:** the task's `## Problem` section has all six fields, one line each:
 
@@ -277,11 +277,13 @@ $d.ToString('yyyy-MM-dd')
 
 ## Daily note
 
-Path (aligned with `Daily/2023` layout):
+Path for a **new** daily note:
 
-`{{DAILY_VAULT}}\Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-MM-DD.md`
+`{{DAILY_VAULT}}\Daily\YYYY\YYYY-Qn\YYYY-MM\GGGG-Www\YYYY-MM-DD.md`
 
-Resolve `Qn` / `MM` / `Www` from the note's date: ISO week number, week folder under the month of that week's Monday, quarter from that month. Create intermediate folders as needed. Year-level files (`YYYY.md`, `DB-Daily-YYYY.md`) stay in `Daily\YYYY\`.
+The day's **own** year, quarter and month, plus its ISO week (`GGGG` = ISO week-year). This is exactly the Obsidian Daily notes / Periodic Notes **Date format** `YYYY/YYYY-[Q]Q/YYYY-MM/GGGG-[W]WW/YYYY-MM-DD` with folder `Daily` (`init.md` Step 0b), so Obsidian and the skill open and create the same file. Create intermediate folders as needed. Weekly and monthly review notes keep their own placement (below). Year-level files (`YYYY.md`, `DB-Daily-YYYY.md`) stay in `Daily\YYYY\`.
+
+**Find before create:** older vaults hold daily notes in several layouts (week under Monday's month, a flat `Daily\` root, older year layouts). Always locate a date's note by name first: `find "{{DAILY_VAULT}}/Daily" -name 'YYYY-MM-DD.md'`. One hit: use it. Several hits: use the one that has content (a filled `## Actions` or a `### 问题与解法` item), prefer a year folder, and report the other paths in one line; never write into both. Create a note only when there is no hit. Links to a daily note from frontmatter (`ps:`) use the full path when the name is not unique.
 
 Source template: `{{DAILY_VAULT}}\Templates\Tp-Daily\tp-Daily Plan.md`
 
@@ -355,7 +357,7 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b) in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`), ending in ` #share` **by default** — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the gap rule. `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b) in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the gap rule, or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 

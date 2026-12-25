@@ -17,6 +17,10 @@ Recommend part-time when the user has mentioned a job, caregiving, or study. If 
 
 The mode comes first because ladders and This Week items must be sized to the real weekly hours: a rung that needs more hours than the week holds is a defect. Use the weekly total when you check feasibility in Step 1 and Step 5.
 
+## Step 0b — Daily note location (once)
+
+Check the vault's Daily notes core plugin (`.obsidian/daily-notes.json`) and, when enabled, Periodic Notes (`.obsidian/plugins/periodic-notes/data.json` → `daily`). Both should have folder `Daily` and Date format `YYYY/YYYY-[Q]Q/YYYY-MM/GGGG-[W]WW/YYYY-MM-DD` (`conventions.md` **Daily note**). A different format makes Obsidian create a second file with the same date name beside the one the skill writes. If it differs, show the current value and offer to change it (one item in this step's question block); after a change, tell the user to reload Obsidian.
+
 ## Step 1 — Make the goal judgeable
 
 Use `references/i18n.md` for chat in `UI_LANG` (`conventions.md` **Reply language**). Interview prose follows `UI_LANG`; vault section titles for new objective notes may use the user's existing language conventions (many zh vaults keep `## 维度字典` etc. — match what `conventions.md` / the user's templates already use rather than inventing a second schema).
