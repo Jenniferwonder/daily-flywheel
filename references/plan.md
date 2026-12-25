@@ -16,7 +16,7 @@ Before any candidate work. The gate checks **one thing**: yesterday's problem + 
 
 1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, a `skipped:: true` line, or a `merged::` line.
 2. **Day one** (no earlier daily note exists at all): skip gate; continue.
-3. **Pair, `skipped::` or `merged::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block and write the answer back onto that pair; a missing area never blocks.
+3. **Pair, `skipped::` or `merged::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block, with the same numbered area menu as `review.md` Step 1 (answer by number or a new name), and write the area name back onto that pair; a missing area never blocks.
 4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `UI_LANG` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
 5. **After a gap** (several days with no daily note or no pair): the gate asks only for the **most recent** missed day; `df review` marks the older ones `skipped:: true`. Never ask the user to backfill a chain.
 
