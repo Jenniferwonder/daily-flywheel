@@ -99,6 +99,18 @@ Mark checkboxes in the **target day's task file only** with `✅` = **calendar t
 
 Never draft a deliverable not backed by the **target day's** work.
 
+## Step 2b — Problem gate (public deliverables)
+
+Runs for `article`, `script`, and `other` when it ships a public repository or project (SKILL.md rule 13b, `conventions.md` **Problem link**). Check, in order:
+
+1. Task `ps:` is set and each linked daily note holds a list item with both `problem::` and `solution::`.
+2. Task `## Problem` has all six fields filled (reader, symptom, cost, why, solution, reader gain).
+3. The `待确认` / `to confirm` marker is gone, so the user has confirmed the definition.
+
+Any failure: **stop**. Show `ship.gate_problem` for `UI_LANG` with the failing items. Offer to draft the missing fields from the linked pair; the user still confirms them. Never draft around a missing problem, and never fill the review pair itself.
+
+The topic gate (Step 3) then builds on the confirmed fields: the topic sentence restates 读者收获 / Reader gain, and the outline's Why comes from symptom + cost.
+
 ## Step 3 — Write the draft (dual-write)
 
 **Privacy check first** (`conventions.md` **Privacy check**), when `PRIVACY_DENYLIST` is set: check the confirmed topic, the outline, and any `#share` source text the draft will draw on. Any hit stops here and lists `line: match`; the user rewrites or drops that material before v1 is written.
@@ -111,7 +123,7 @@ Never draft a deliverable not backed by the **target day's** work.
 
 **Packaging + outline gates (scripts, hard — never auto-draft):** After status is `done` / `half-done` / `changed direction`, do **not** write spoken lines yet. Run these gates in order, waiting for confirmation at each. Bars come **only** from `SCRIPT_CRAFT_PATH` (`script-craft.md`). Do **not** open `article-craft.md`. Do **not** use the writing-assistant article outline bars.
 
-1. **包装 (titles/hooks).** Topic is **locked** to the artifact named in today's task `## Purpose` (the published article, demo, or event). Brainstorm 3–5 video titles / 3-second hooks only — packaging, not a new topic. Use the `brainstorming` skill when available. User confirms or revises. Show `ship.gate_script_packaging`.
+1. **包装 (titles/hooks).** Topic is **locked** to the artifact named in today's task `## Purpose` (the published article, demo, or event), and the hook names the reader's symptom from `## Problem` (Step 2b). Brainstorm 3–5 video titles / 3-second hooks only — packaging, not a new topic. Use the `brainstorming` skill when available. User confirms or revises. Show `ship.gate_script_packaging`.
 2. **大纲 (outline).** After packaging is confirmed, build the outline per `script-craft.md` (article-shaped Why / scenes / chapters, **and** a shot-type on every chapter: 口播画面 / 录屏或动画 / 字幕图标). User confirms or revises. Show `ship.gate_script_outline`.
 3. **Draft.** Only after packaging AND outline are both confirmed, write the
    pack under `SCRIPT_PACK_DIR` (required in `local.config.md`; stop if blank).
@@ -129,7 +141,7 @@ Generating several full drafts to “see which one lands” is forbidden. Voice 
 
 **Topic gate (articles, hard — never auto-draft):** After status is `done` / `half-done` / `changed direction`, do **not** write the article body yet. Run these gates in order, waiting for confirmation at each:
 
-1. **定题 (brainstorm).** Use the `brainstorming` skill when available to sharpen the topic: propose today's one topic sentence + why it is the highest-value finishable piece from **today's Actions**. User confirms or revises.
+1. **定题 (brainstorm).** Use the `brainstorming` skill when available to sharpen the topic: propose today's one topic sentence + why it is the highest-value finishable piece from **today's Actions**. The sentence must restate the confirmed reader gain from `## Problem` (Step 2b). User confirms or revises.
 2. **大纲 (outline).** After the topic is confirmed, build a short outline (spine + chapter list). Use the `writing-assistant` skill when available (its outline bars: a “why” section with ≥3 reasons, 3–5 scenarios covering ≥3 personas, a specific/credible/attractive promise, ≤15 chapters). User confirms or revises.
 3. **Draft.** Only after topic AND outline are both confirmed, write the v1.
 

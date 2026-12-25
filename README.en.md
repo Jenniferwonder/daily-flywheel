@@ -111,7 +111,7 @@ All high-value questions covering **every key concept** of the unit are given up
 ### `df ship` → hand-edit → (optional) `df comment` → `df final`
 
 ```
-ship: **manual trigger only**; `--lang zh|en` (or say "in English") picks the article language, saved on the task as `lang`; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
+ship: **manual trigger only**; public output (article / script / public repo) must first link a problem + solution pair (task `ps:`) and have the six `## Problem` fields confirmed, or no draft is written; `--lang zh|en` (or say "in English") picks the article language, saved on the task as `lang`; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
 comment: confirm final → advisory checklist score + four-line critique → commented date
 final: confirm final → images+OSS (articles) → calibrate → publish handoff
 ```

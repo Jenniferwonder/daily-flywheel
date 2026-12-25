@@ -142,6 +142,7 @@ Rules:
 
 - Est. time ≤ today's budget from Step 1 (full-time hours, or part-time block hours); else omit or slice. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
 - Difficulty: at least one Comfort / 舒适区 row.
+- **Problem source mandatory** for `article` / `script` / public-repo rows: name the problem + solution pair the piece answers (a recent `### 问题与解法` pair or a `#share` pair, by date) in the Problem-source column. No pair → drop the row (`plan.no_pair_drop`). The row's why-today must say which reader shares that problem (`conventions.md` **Problem link**).
 - `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective (or, for `career`, from the roadmap item).
 - Reject slogan candidates.
 - Reject chase-the-news candidates: if the spine is a hot-topic row and today's Actions are not the evidence, drop it. Hot topics **angle** the day's work; they do not replace it.
@@ -161,8 +162,10 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | other`
+- `ps:` wikilink to the source pair's daily note (public deliverables; `conventions.md` **Problem link**)
 - `reviewed` / `commented` left empty
-- `## Purpose` / `## Reference` / `## Actions`
+- `## Problem` (six fields drafted from the pair and today's evidence, marked `待确认` / `to confirm`) / `## Purpose` (states the reader gain) / `## Reference` / `## Actions`
+- First action: confirm `## Problem` (~10–15 min). `df ship` will not draft until it is confirmed
 - `status: 🟡Doing`, `DateStarted` today
 - Budget writing (or script packaging) as its own checkbox (~¼ of time)
 

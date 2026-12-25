@@ -33,7 +33,7 @@ If type is `script`: the working file is `{id}-script.md` inside the pack under 
 Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 - **no** → stop everything (no images, no OSS, no memory write). Write `final.pending_marker` under task `## Review`. Show `final.not_final_stop`. Re-run after edits. If `df comment` earlier said yes, **this answer wins**.
-- **yes** → run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
+- **yes** → re-run the **problem gate** (`ship.md` Step 2b) first. In addition, 解法 / Solution must report a real result; a `pending` result stops here (`final.gate_problem_result`). Then run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
 
 ## Step 2 — Illustrate + OSS (articles only)
 

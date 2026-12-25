@@ -213,6 +213,29 @@ This is the only exception to "read filenames and frontmatter, never note bodies
 
 Never print the denylist itself in chat or commit it.
 
+## Problem link
+
+Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
+
+**Link:** task frontmatter `ps:` holds a wikilink to each daily note whose pair the piece answers (`ps: "[[YYYY-MM-DD]]"`; a list when several). The linked note must hold a list item with both `problem::` and `solution::`.
+
+**Well-defined problem:** the task's `## Problem` section has all six fields, one line each:
+
+| Field | Bar |
+|-------|-----|
+| 读者 / Reader | A person in a situation, not "everyone" |
+| 症状 / Symptom | What they observe, with at least one piece of evidence from the author's own case |
+| 代价 / Cost | Why it matters to that reader |
+| 根因 / Why | At least one cause (from the pair's `why::`, or added) |
+| 解法 / Solution | What the author actually did, and the result so far. A plan alone does not count. `result pending until <date>` is allowed for a draft, never at `df final` |
+| 读者收获 / Reader gain | One sentence: what the reader can do after reading. This is the piece's purpose |
+
+**Who writes it:** `df plan` drafts the six fields from the pair and the day's evidence and marks the section `待确认` / `to confirm`. Only the user confirms, by editing the fields and removing the marker. The pair in the daily note stays verbatim and is never prefilled (SKILL.md rule 7b).
+
+**Gate (SKILL.md rule 13b):** `df ship` Step 2b and `df final` Step 1 stop when `ps` is missing, the linked pair lacks `problem::` or `solution::`, any field is empty, or the marker is still there. `df final` also stops while 解法 says the result is pending.
+
+**Public repository:** a public personal project (deliverable `other`, or a repo the task ships) uses the same task fields. Its README opens with Problem (reader, symptom, cost) → Solution → who it is for, written from the six fields, before the repo is made public or tagged for release.
+
 ## Post mirror
 
 When `POST_MIRROR_DIR` points at a local clone of a public repository, `df review` Step 0 mirrors each newly published article:
@@ -389,6 +412,7 @@ project: CPE
 goalDim: <dimension from 维度字典>
 goalStep: <ladder cell, copied verbatim>
 deliverable: article
+ps:                  # wikilink(s) to the daily note(s) holding the source problem + solution pair, e.g. "[[2026-03-04]]"
 lang:                # zh | en — set by df ship (article / script body language)
 blockedBy: 
 sprint: 26-03-A
@@ -403,6 +427,7 @@ PointsDone: ""
 
 # cpe-<slug>
 
+## Problem
 ## Purpose
 ## Reference
 
@@ -424,10 +449,11 @@ Field notes:
 - **`goalDim` is a hard gate.** It must be one of the dimensions the user declared in the `## 维度字典` section of `{{OBJECTIVE_FILE}}` — typically one or two result dimensions plus `leverage` (makes results cheaper or faster) and `capability` (the skill base). This repository does not define the result dimensions; read them from the note. Refuse to create a task file without a valid value.
 - **`goalStep` names the exact ladder cell or month-focus item** it advances, copied verbatim from the objective note. It must contain a number, a date, or a named artifact. A slogan or uncheckable phrase with no number/date/artifact is treated as missing: ask the user which cell, do not invent one.
 - **`deliverable`**: `article` | `script` | `other`. Set by `df plan`. Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
+- **`ps`**: required for public deliverables (`article`, `script`, public-repo `other`); see **Problem link**. Set by `df plan`.
 - **`reviewed`**: date string set by `df review` when yesterday's close-out is written. Empty → `df plan` hard-stops. Value is the day review ran.
 - **`commented`**: date string set by a successful `df comment`. Optional; does not gate `df final`.
 
-Section usage: `## Purpose` is why this deliverable is worth today; `## Reference` is the curated learning resources and prior art; `## Actions` is the checkbox plan; `## Outcomes` holds the frozen v1 draft (+ path footnotes); `## Review` is the **SSOT** for feedback numbers, completion retro, and `ToImprove::` (written by `df review`; critique pointer may be appended by `df comment`).
+Section usage: `## Problem` is the six-field problem definition (**Problem link**); `## Purpose` is why this deliverable is worth today; `## Reference` is the curated learning resources and prior art; `## Actions` is the checkbox plan; `## Outcomes` holds the frozen v1 draft (+ path footnotes); `## Review` is the **SSOT** for feedback numbers, completion retro, and `ToImprove::` (written by `df review`; critique pointer may be appended by `df comment`).
 
 ## Tasks plugin syntax
 

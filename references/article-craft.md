@@ -68,6 +68,7 @@ Score the **hand-edited** export file. Show percent + failed boxes. **Does not b
 
 | Area | Checks |
 |------|--------|
+| Problem | `ps` pair linked; reader + symptom stated in the open; the reader gain from `## Problem` is delivered by the end |
 | Topic | three-way match readable; increment vs prior pubs |
 | Outline | 流程短文：Why + ≥3 reasons + funnel。深度长文：一句脊柱 + 一章一机制，不套漏斗 |
 | Body | 流程短文：3-second open；chunks；terms glossed。深度长文：跳过共识；代码/路径当证据；类比只定向 |
