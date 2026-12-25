@@ -1,6 +1,6 @@
 # Mode: ls (list available commands)
 
-Triggers: `df ls`, `df help`, `df 命令`. Prints the command list below and stops. **Read nothing else**: no `conventions.md`, no vault files, no other mode reference. The only exception is `local.config.md`, read for `LANGUAGE` (default `zh` if missing). Write nothing.
+Triggers: `df ls`, `df help`, `df 命令`. Prints the command list below and stops. **Read nothing else**: no `conventions.md`, no vault files, no other mode reference. The only exception is `local.config.md`, read for the `LANGUAGE` fallback. Reply in `UI_LANG` (`conventions.md` **Reply language**; the rule is: current message language → last natural-language message → `LANGUAGE`, default `zh`). Write nothing.
 
 User-facing strings: `references/i18n.md` (`ls.heading`, `ls.headers`, `ls.rows`, `ls.typical_day`, `ls.backfill`).
 
@@ -22,7 +22,7 @@ No extra prose, no state-based suggestion (bare `df` already infers the next mod
 | `df init` | — | Bootstrap the north-star objective + capability sub-project (first run, or objective file missing) |
 | `df review` | — | Close out yesterday: required problem + solution pair (everything else skippable), publish links + post mirror, feedback, task Review + `reviewed`, Latest Snapshot, ladder ticks |
 | `df plan` | — | Pick today's deliverable sized to today's budget: hours entered (full-time) or weekly blocks (part-time). Requires yesterday's problem + solution |
-| `df ship` | `[date]` | Manual only: write the v1 draft for the target day (topic + outline gated) |
+| `df ship` | `[date] [--lang zh\|en]` | Manual only: write the v1 draft for the target day (topic + outline gated) |
 | `df comment` | `[date]` | Optional: advisory scorecard + critique of the hand-edited final |
 | `df final` | `[date]` | Optional: illustrate / upload / calibrate / publish handoff |
 | `df study` | `<resource> [--type book\|codebase\|video\|tutorial]` | Optional question-driven reading loop → Anki-ready cards |

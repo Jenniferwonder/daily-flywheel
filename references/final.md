@@ -12,7 +12,9 @@ Read:
 
 1. `local.config.md` (including optional `OSS_*`)
 2. `local.article.config.md` — **required** when `deliverable: article` (or path is `pub-*`)
-3. `local.article.memory.md` if present (all active rules; incremental)
+3. `local.article.memory.md` if present (active rules for the draft's `lang`: `[all]` + `[zh]`/`[en]`; untagged = `[zh]`; incremental)
+
+The article language is the task's `lang` frontmatter set by `df ship`; never re-resolve it here.
 4. **Target day's** daily note + main task file
 5. Export-path working file and frozen task `## Outcomes` v1
 
@@ -28,7 +30,7 @@ If type is `script`: the working file is `{id}-script.md` inside the pack under 
 
 ## Step 1 — Final-draft gate (always)
 
-Ask `final.q_is_final` for `LANGUAGE`, then wait.
+Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 - **no** → stop everything (no images, no OSS, no memory write). Write `final.pending_marker` under task `## Review`. Show `final.not_final_stop`. Re-run after edits. If `df comment` earlier said yes, **this answer wins**.
 - **yes** → run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
@@ -81,7 +83,7 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 
 1. Diff frozen `## Outcomes` v1 against the export-path file (script: same if v1 exists; if Outcomes has no prose body, skip with one line).
 2. Derive **at most 5** executable rewrite rules (not an essay). Rules must stay abstract — **no private goal totals, account names, or ladder thresholds** in `local.article.memory.md`.
-3. Append to `local.article.memory.md` with today's date. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
+3. Append to `local.article.memory.md` with today's date, each rule prefixed with a language tag: `[zh]` or `[en]` when the rule depends on that language (title idioms, punctuation, word choice), `[all]` when it is about structure, evidence, or voice. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
 4. Tell the user they may edit or delete rules in that gitignored file.
 
 ## Step 4 — Publish handoff
@@ -89,7 +91,7 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 Phase 0 does not auto-publish.
 
 - Point at the export-path working markdown (post-OSS links for articles; scripts: pack `{id}-script-final.md`)
-- For each key in `PUBLISH_SLOTS`, follow `publish_export` in `local.article.config.md`; skip missing entries in one line
+- For each key in `PUBLISH_SLOTS`, follow `publish_export` in `local.article.config.md`; skip missing entries in one line. If an entry carries a `lang:` note (e.g. `lang: zh`), list it only when it matches the draft's `lang`; entries without a note are always listed
 - Do not demand publish URLs tonight; tomorrow `df review` syncs YAML → task, and (when `POST_MIRROR_DIR` is set) mirrors the published article to the public post repo (`conventions.md` **Post mirror**)
 
 Append under task `## Outcomes` (do not overwrite v1 body):
@@ -99,4 +101,4 @@ Append under task `## Outcomes` (do not overwrite v1 body):
 
 Set `status: 🟢Done` / `DateDone` when the deliverable path exists; else leave `🟡Doing`.
 
-Close with `final.closer` for `LANGUAGE`.
+Close with `final.closer` for `UI_LANG`.

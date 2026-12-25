@@ -4,7 +4,7 @@ Decides today. Does **not** close yesterday — that is `df review`. Job: hand t
 
 **Time mode** (`TIME_MODE` in `local.config.md`; details in `references/mode.md`): `full-time` (default when missing) sizes the day to hours entered this morning; `part-time` reads today's blocks from `WEEKLY_CAPACITY`, and the **week** owns the main deliverable.
 
-User-facing strings: `references/i18n.md` keys under `## plan` for `LANGUAGE`. Article-candidate craft: `references/article-craft.md`.
+User-facing strings: `references/i18n.md` keys under `## plan` for `UI_LANG`. Article-candidate craft: `references/article-craft.md`.
 
 Read the north-star objective first: `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — Purpose, `## 维度字典`, ladders, `## Latest Snapshot`, `## This Year` / `## This Month` / `## This Week`, Baseline. Then capability sub-project `{{CAPABILITY_FILE}}` for Skill Profile, Open Questions, Covered Topics. If the north-star file is missing, run `init` instead. Read today's daily note if it exists. On ISO Sunday also skim this week's daily `## Actions` / task Outcomes (scoped). On calendar month-end skim this month's week Review headers if they exist.
 
@@ -17,7 +17,7 @@ Before any candidate work. The gate checks **one thing**: yesterday's problem + 
 1. Open **yesterday's** daily note. Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, or a `skipped:: true` line.
 2. **Day one** (no earlier daily note exists at all): skip gate; continue.
 3. **Pair or `skipped::` present**: continue.
-4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `LANGUAGE` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
+4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `UI_LANG` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
 5. **After a gap** (several days with no daily note or no pair): the gate asks only for the **most recent** missed day; `df review` marks the older ones `skipped:: true`. Never ask the user to backfill a chain.
 
 ## Step 0b — Weekly / monthly review gates
@@ -29,7 +29,7 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-Www.md`  
    Template shape: `Templates\Tp-Daily\tp-Weekly.md` — fully rendered, no Templater markers.
 2. Draft from this week's daily Actions, task Outcomes / Reviews, objective ladders + Latest Snapshot + This Month/Year, capability progress. Fill 成就 / 离大目标 / Next Week plan; fill 分项快照 from Latest Snapshot (not invented numbers).
-3. One confirmation block (max 3, plus the capacity nudge when it fires): use `plan.week_confirm` for `LANGUAGE`, then wait. **Part-time capacity nudge:** compare each `WEEKLY_CAPACITY` block with this week's actual time (`耗时` in task Reviews, plus one-day overrides noted on dailies). If a block was off by ≥30% on ≥3 of its days, append `mode.nudge` with a proposed table. Write `WEEKLY_CAPACITY` only on an explicit yes (`references/mode.md`).
+3. One confirmation block (max 3, plus the capacity nudge when it fires): use `plan.week_confirm` for `UI_LANG`, then wait. **Part-time capacity nudge:** compare each `WEEKLY_CAPACITY` block with this week's actual time (`耗时` in task Reviews, plus one-day overrides noted on dailies). If a block was off by ≥30% on ≥3 of its days, append `mode.nudge` with a proposed table. Write `WEEKLY_CAPACITY` only on an explicit yes (`references/mode.md`).
 4. Write/update week note; **overwrite** objective `## This Week` with the agreed focus.
 5. Continue to Step 0c, then Step 1.
 
@@ -37,7 +37,7 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 
 1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-MM.md` — template `tp-Monthly.md`, fully rendered.
 2. Draft from week Reviews, Outcomes, objective ladders + This Year + prior This Month; 月末分项快照 from Latest Snapshot vs Baseline.
-3. One confirmation block (max 3): use `plan.month_confirm` for `LANGUAGE`, then wait.
+3. One confirmation block (max 3): use `plan.month_confirm` for `UI_LANG`, then wait.
 4. Write/update month note; **overwrite** objective `## This Month`.
 5. Continue to Step 0c, then Step 1. Merge W/M questions into one turn when both fire.
 
@@ -53,7 +53,7 @@ If neither gate applies, skip Step 0b.
 
 ## Step 1 — One question block
 
-Ask once (`plan.q_block` for `LANGUAGE`), then wait. On Sunday/month-end, finish Step 0b confirmations **before** this block.
+Ask once (`plan.q_block` for `UI_LANG`), then wait. On Sunday/month-end, finish Step 0b confirmations **before** this block.
 
 Item 1 branches on `TIME_MODE`:
 
@@ -73,7 +73,7 @@ Fold the reply to question 2 into the capability Skill Profile; move answered it
 
 Scoped scans from `conventions.md`. Refresh Covered Topics when new notes appeared. Already-written topics are not candidates unless the angle is genuinely new.
 
-**`#share` pool:** run the `#share` scan from `conventions.md` (**Share tag**). Collect tagged lines, tagged heading sections, and notes with `tags: [share]`, including problem + solution pairs tagged `#share` in recent dailies. Read only the matched line or section. Each hit is raw material: it still needs a named action from today's task or this week's work (rule 6) and must pass the three-way filter. Run the `PRIVACY_DENYLIST` check on any hit before quoting it in a candidate row; drop hits that match.
+**`#share` pool:** run the `#share` scan from `conventions.md` (**`#share` scan**: all of `NOTES_VAULT`, last 14 days of dailies). Collect tagged lines, tagged heading sections, and notes with `tags: [share]`, including problem + solution pairs tagged `#share` in recent dailies. Read only the matched line or section. Each hit is raw material: it still needs a named action from today's task or this week's work (rule 6) and must pass the three-way filter. Run the `PRIVACY_DENYLIST` check on any hit before using it in a candidate row. A matching hit stays in the pool, but the row never quotes the matched text: describe it in generic terms (`conventions.md` **Privacy check**).
 
 **Career pool:** if `CAREER_ROADMAP_FILE` is set, read its unchecked task lines (`- [ ]`) only. Each may become a `goalDim: career` candidate whose `goalStep` names the roadmap item verbatim. Link the roadmap; never copy its text into the objective note.
 
@@ -136,7 +136,7 @@ When writing the task (Step 6), set frontmatter `deliverable: article | script |
 
 ### Candidate table
 
-Use header row `plan.candidate_headers` and difficulty labels `plan.difficulty` for `LANGUAGE`.
+Use header row `plan.candidate_headers` and difficulty labels `plan.difficulty` for `UI_LANG`.
 
 Rules:
 
@@ -147,7 +147,7 @@ Rules:
 - Reject chase-the-news candidates: if the spine is a hot-topic row and today's Actions are not the evidence, drop it. Hot topics **angle** the day's work; they do not replace it.
 - Why-today: `## This Week` + **today's named action**. Then one URL-backed hot-topics row as optional seasoning (or `无可用热点，只服务本周格子`). Then Month/Year, profile gaps, time ceiling. Never invent industry trends.
 - At least one candidate advances `## This Week` when that section is non-empty.
-- Candidate **cell text** (titles, why-today) in `LANGUAGE`.
+- Candidate **cell text** (titles, why-today) in `UI_LANG`.
 
 Present the table, wait for a choice (or user-named alternative with goalDim + goalStep).
 

@@ -18,7 +18,7 @@ Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hou
 | `df review` | Yesterday's problem + solution (required) + skippable work and counters | Problem/solution log, task retro + `reviewed`, objective Snapshot/ladder ticks, published-post mirror; optional week-focus tweak |
 | `df plan` | Today's budget (full-time: hours entered; part-time: weekly blocks; requires yesterday's problem + solution); optional hot-topic refresh | 3–5 article/script candidates (objective + sourced hot topics) |
 | `df study` | Learning resource + type (book/codebase/video/tutorial; inferred when omitted) | Question set (all upfront) → answers/reflection → per-question evaluation → Anki cards (after confirmation) → article feed |
-| `df ship` | What you actually completed | Frozen v1 + editable export draft (funnel skeleton; style abstract + memory) |
+| `df ship` | What you actually completed; optional `--lang zh/en` | Frozen v1 + editable export draft (Chinese or English; funnel skeleton; style abstract + memory) |
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
 | `df final` | Confirmed final draft | Article: images + OSS + calibrate + handoff; script: skip images |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | Show or switch time mode; edit part-time weekly blocks |
@@ -66,6 +66,10 @@ Translates a vague goal into something verifiable: countable result ladders go o
 
 It writes files against the folder layout and frontmatter schema described in [`references/conventions.md`](./references/conventions.md). **If your vault is organised differently, edit `conventions.md` before running `df init`.**
 
+### Reply language
+
+Every question and reply follows the language of your prompt. A bare command like `df plan` reuses the language of your last sentence; with nothing to go on, it uses `LANGUAGE` from the config.
+
 ### Two time modes: `df mode`
 
 - **full-time** (default): each morning you enter today's hours, and `df plan` sizes one finishable deliverable to them.
@@ -107,7 +111,7 @@ All high-value questions covering **every key concept** of the unit are given up
 ### `df ship` → hand-edit → (optional) `df comment` → `df final`
 
 ```
-ship: **manual trigger only**; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
+ship: **manual trigger only**; `--lang zh|en` (or say "in English") picks the article language, saved on the task as `lang`; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
 comment: confirm final → advisory checklist score + four-line critique → commented date
 final: confirm final → images+OSS (articles) → calibrate → publish handoff
 ```

@@ -27,8 +27,10 @@ term_map: |
 # Inline style notes. Used when style_path is empty.
 style: |
 
-# Draft body language for articles/scripts: zh | en
-# Default: same as LANGUAGE in local.config.md
+# Fallback draft body language for articles/scripts: zh | en.
+# Per draft, `df ship --lang zh|en` (or 中文 / 英文 / "in English" in the prompt)
+# wins, then the task's `lang` frontmatter, then this key, then the chat language.
+# English drafts read local.article.style.en.md when it exists.
 draft_language: 
 
 # Who reads this, what they already know, what they should leave with. Required.
@@ -63,7 +65,8 @@ illustrate_timebox_min: 45         # on timeout: drop inline images first, keep 
 # Keys must match PUBLISH_SLOTS in local.config.md.
 # Put converter commands and paste targets here — not in the open references.
 publish_export: |
-  pub_a: paste the export-path markdown (or run your converter, then paste)
+  # Optional per entry: `lang: zh` / `lang: en` lists that slot only for drafts in that language.
+  pub_a: paste the export-path markdown (or run your converter, then paste)   lang: zh
   pub_b: paste the export-path markdown
   pub_c: skip unless you have a converter
 ```

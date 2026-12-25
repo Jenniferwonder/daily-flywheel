@@ -8,7 +8,7 @@ If `local.config.md` has no `OBJECTIVE_FILE`, ask for the path and tell the user
 
 ## Step 0 — Time mode (before the goal)
 
-Ask `init.q_time_mode` for `LANGUAGE` once, then wait. It offers:
+Ask `init.q_time_mode` for `UI_LANG` once, then wait. It offers:
 
 - **full-time** — free hours vary day to day; each morning you enter today's hours and `df plan` sizes one deliverable to them
 - **part-time** — a day job, caregiving, or study takes most of the week; you plan from fixed weekly blocks (`WEEKLY_CAPACITY`, shape in `references/mode.md`)
@@ -19,7 +19,7 @@ The mode comes first because ladders and This Week items must be sized to the re
 
 ## Step 1 — Make the goal judgeable
 
-Resolve `LANGUAGE` from `local.config.md` and use `references/i18n.md` for chat. Interview prose follows `LANGUAGE`; vault section titles for new objective notes may use the user's existing language conventions (many zh vaults keep `## 维度字典` etc. — match what `conventions.md` / the user's templates already use rather than inventing a second schema).
+Use `references/i18n.md` for chat in `UI_LANG` (`conventions.md` **Reply language**). Interview prose follows `UI_LANG`; vault section titles for new objective notes may use the user's existing language conventions (many zh vaults keep `## 维度字典` etc. — match what `conventions.md` / the user's templates already use rather than inventing a second schema).
 
 Ask the user for their big goal. Most people state something shaped like this invented example:
 

@@ -4,7 +4,7 @@ Closes out **yesterday** before any morning planning. Owns the daily problem + s
 
 **Every question in this mode is skippable** (`skip` / `跳过`) **except** yesterday's problem + solution pair. Skipped items are simply not written; they never block `reviewed`.
 
-User-facing strings: `references/i18n.md` keys under `## review` for `LANGUAGE`.
+User-facing strings: `references/i18n.md` keys under `## review` for `UI_LANG`.
 
 Read, in this order:
 
@@ -36,7 +36,7 @@ Find the most recent daily note before today that has a problem + solution pair 
 
 ## Step 1 — One question block
 
-Ask once (`review.q_block` for `LANGUAGE`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here; it is the only exception to the one-turn rule in this mode). The user may give several pairs.
+Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here; it is the only exception to the one-turn rule in this mode). The user may give several pairs.
 
 Every other item ends with `（可跳过）` / `(skippable)`.
 
@@ -52,7 +52,7 @@ Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (cr
 - [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <optional, e.g. work | flywheel | life>]
 ```
 
-Append ` #share` to the item only when the user says it is worth a post. Never edit earlier pairs.
+End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to. Never edit earlier pairs.
 
 ## Step 2 — Write task `## Review` (SSOT)
 
@@ -61,7 +61,7 @@ Skip this step when there is no yesterday main task. Otherwise write **only** in
 - 完成率 / 耗时偏差 / 一句话自评 / `ToImprove::`
 - Feedback numbers verbatim (first 7 days: say `review.feedback_no_analysis`; no trend argument until day 8+)
 - Publish-link notes (if any)
-- Prose in `LANGUAGE`; keep field labels (`ToImprove::`, etc.) per conventions
+- Prose in `UI_LANG`; keep field labels (`ToImprove::`, etc.) per conventions
 
 Set frontmatter `reviewed: YYYY-MM-DD` to **today** (the day review ran) — **only after Step 1b wrote at least one pair**. Optionally set `DateReviewed` to the same date if the vault uses that field.
 
@@ -89,7 +89,7 @@ If the user cannot provide counters today, skip Snapshot refresh and ladder chec
 
 **First 7 days** since capability (or objective) `DateStarted`: argue triggers using **controllable process only** (completion, time bias, goalStep movement, pub/script shipped). Do not use like/read/follower *trends* as justification. Auto-checking a ladder when a threshold is met is allowed — that is arithmetic, not trend analysis.
 
-When triggered, present **1–3** direction candidates (lead with `review.opt_prompt`). Table in `LANGUAGE` with `goalDim` + `goalStep` + one-line why. Wait for pick **0 / 1 / several**, or keep/none.
+When triggered, present **1–3** direction candidates (lead with `review.opt_prompt`). Table in `UI_LANG` with `goalDim` + `goalStep` + one-line why. Wait for pick **0 / 1 / several**, or keep/none.
 
 On confirmation only:
 

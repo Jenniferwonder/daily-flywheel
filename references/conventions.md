@@ -10,12 +10,27 @@ Paths below use the placeholders resolved from `local.config.md`: `{{DAILY_VAULT
 
 | Key | Where | Role |
 |-----|-------|------|
-| `LANGUAGE` | `local.config.md` | `zh` \| `en` — chat + generated **prose** (default `zh`) |
-| `draft_language` | `local.article.config.md` | Article/script body language; default = `LANGUAGE` |
+| `LANGUAGE` | `local.config.md` | `zh` \| `en` — **fallback** reply language when the conversation gives no signal (default `zh`) |
+| `draft_language` | `local.article.config.md` | **Fallback** article/script body language (after `--lang` and task `lang`); default = `UI_LANG` |
 
 User-facing prompt catalog: `references/i18n.md`.
 
-**Not localized** (schema stability / Dataview / Tasks): `## Actions`, `## Review`, `## Outcomes`, `ToImprove::`, `维度::`, `目标格::`, frontmatter key names, Tasks emoji dates, and fixed path footnotes like `终稿路径` / `配图目录` when already used in the vault. If `LANGUAGE=en`, agents may add an English gloss in chat but must keep those keys in files.
+### Reply language (`UI_LANG`) — resolved every turn
+
+Every mode reference that says "for `UI_LANG`" means this value:
+
+1. The language of the user's **current message**, when it contains natural-language words (`df plan 今天想写点短的` → zh; `df plan, keep it short` → en).
+2. A bare command (`df plan`, `df review`) or a reply that is only numbers / a choice / a date: the language of the user's **most recent natural-language message** in this conversation.
+3. Neither: `LANGUAGE` from `local.config.md` (default `zh`).
+4. Mixed text: the language with more words. Embedded terms (a Chinese term in English prose, or the reverse) do not switch it.
+
+`UI_LANG` picks the `i18n.md` variant for every question, table header, gate message, and closer, and it is the language of **agent-written vault prose** (task Review lines, plan headers, objective Review, week/month notes). The user's own words — problem/solution pairs, quoted answers — are written verbatim in whatever language they used. Answers are accepted in either language regardless of `UI_LANG`.
+
+### Article language (`lang`) — resolved by `df ship`
+
+`df ship` resolves the article body language once per draft, in this order: `--lang zh|en` or words in the prompt (`中文` / `英文` / `in English` / `in Chinese`) → task frontmatter `lang` → `draft_language` → `UI_LANG`. It writes the result to task frontmatter `lang` and to the export article's frontmatter `lang`. `df comment`, `df final`, and the post mirror read `lang` from there and never re-resolve it.
+
+**Not localized** (schema stability / Dataview / Tasks): `## Actions`, `## Review`, `## Outcomes`, `ToImprove::`, `维度::`, `目标格::`, frontmatter key names, Tasks emoji dates, and fixed path footnotes like `终稿路径` / `配图目录` when already used in the vault. If `UI_LANG` is `en`, agents may add an English gloss in chat but must keep those keys in files.
 
 ## Target day (`df ship` / `comment` / `final`)
 
@@ -30,7 +45,9 @@ These three modes operate on a **target day** (the daily note whose `## Actions`
 | `today` / `今天` | calendar today |
 | `yesterday` / `昨天` | calendar today − 1 day |
 
-Examples: `df ship 2026-08-07`, `df comment yesterday`, `df final 昨天`. Ignore fuzzy weekday phrases; ask for an explicit date instead.
+`df ship` also takes an optional language flag in any position: `--lang zh` / `--lang en`, or the words `中文` / `英文` / `in English` / `in Chinese` (see **Article language** above).
+
+Examples: `df ship 2026-08-07`, `df ship yesterday --lang en`, `df ship 英文`, `df comment yesterday`, `df final 昨天`. Ignore fuzzy weekday phrases; ask for an explicit date instead.
 
 **Path:** resolve the daily note under `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-MM-DD.md` for the **target** date (ISO week under Monday's month). Main task = that note's `## Actions` line `- 任务：[[...]]`.
 
@@ -149,20 +166,29 @@ Filenames only. Do not read note bodies from the Notes vault; titles plus the de
 
 ### `#share` scan (df plan Step 3)
 
-Only files modified in the last 14 days, only matching lines. Never read whole bodies.
+On demand, nothing stored between runs. `NOTES_VAULT`: **all** notes (a tag is deliberate, old tags still count; a full `rg` over ~1.6k notes takes well under a second and returns only matching lines). Daily vault: last 14 days only (problem + solution pairs are recent by nature, and almost all carry `#share` by default). Read only the matched line or section, never whole bodies.
 
 ```bash
 # POSIX (macOS / Linux)
-find "{{NOTES_VAULT}}" "{{DAILY_VAULT}}/Daily" -name '*.md' -mtime -14 -not -path '*/.obsidian/*' -print0 \
-  | xargs -0 rg -n --no-heading -e '#share\b' -e '^\s*-\s*share\s*$' -e '^tags:.*\bshare\b'
+# A real tag, not `#share` written inside backticks or quotes (documentation).
+TAG='(?<![`\w/#"'"'"'])#share\b(?![`\w"'"'"'-])'
+rg -n -P --no-heading --glob '*.md' --glob '!.obsidian/**' --glob '!node_modules/**' --glob '!dash-*.md' \
+  -e "$TAG" -e '^\s*-\s*share\s*$' -e '^tags:.*\bshare\b' "{{NOTES_VAULT}}"
+find "{{DAILY_VAULT}}/Daily" -name '*.md' -mtime -14 -print0 | xargs -0 rg -n -P --no-heading -e "$TAG"
 ```
 
 ```powershell
 # Windows
-Get-ChildItem -LiteralPath "{{NOTES_VAULT}}","{{DAILY_VAULT}}\Daily" -Recurse -Filter *.md |
+$Tag = '(?<![`\w/#"''])#share\b(?![`\w"''-])'
+Get-ChildItem -LiteralPath "{{NOTES_VAULT}}" -Recurse -Filter *.md |
+  Where-Object { $_.Name -notlike 'dash-*' } |
+  Select-String -Pattern $Tag,'^tags:.*\bshare\b'
+Get-ChildItem -LiteralPath "{{DAILY_VAULT}}\Daily" -Recurse -Filter *.md |
   Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-14) } |
-  Select-String -Pattern '#share\b','^tags:.*\bshare\b'
+  Select-String -Pattern $Tag
 ```
+
+The pattern skips `#share` inside backticks or quotes and skips dashboard notes. A hit that still sits inside a fenced code block or a long code span is documentation too: discard it when reading the span. Obsidian and Dataview don't count tags inside code either.
 
 ## Share tag
 
@@ -176,16 +202,23 @@ One manual tag, `#share`, marks material the user is willing to turn into public
 
 This is the only exception to "read filenames and frontmatter, never note bodies" (SKILL.md rule 5), and it covers only the tagged span. A tag is permission to consider, not permission to publish: every hit still goes through the privacy check and the evidence rule.
 
+**Dashboards (live, no copy):** each vault shows its own tagged material with Dataview, so nothing is mirrored between vaults and nothing can drift out of sync. The notes vault holds a `dash-work-sharable` note (`FROM #share`: tagged notes at note level, plus tagged list items as rows; tagged headings and paragraph lines show as their note, because Dataview does not index them as rows). The daily vault's problem/solution dashboard links to it with an `obsidian://open?vault=<notes vault name>&file=dash-work-sharable` link. Dataview's docs do not state that a query can read another vault, so never rely on a cross-vault query.
+
 ## Privacy check
 
-`PRIVACY_DENYLIST` (gitignored `local.config.md`) is a YAML list of case-insensitive regexes: employer, client and partner names, ticket-key patterns, internal hostnames, anything that must never appear in public text. Run it with `rg -n -i -f <tempfile of patterns> <draft>` (or the equivalent) at four points: `#share` hits quoted in `df plan` candidates, `df ship` before writing v1, `df final` Step 1, and the post mirror. Any hit stops that step and lists `line: match`. Never print the denylist itself in chat or commit it.
+`PRIVACY_DENYLIST` (gitignored `local.config.md`) is a YAML list of case-insensitive regexes: employer, client and partner names, ticket-key patterns, internal hostnames, anything that must never appear in public text. Run it with `rg -n -i -f <tempfile of patterns> <draft>` (or the equivalent).
+
+- **`df plan` candidates:** a `#share` hit that matches is **not dropped** (work-day pairs are the best raw material). Never quote the matched text; write the candidate in generic terms instead (e.g. "a travel-booking platform", "a ticket", "an internal service"), and say in the row that it was generalized.
+- **`df ship` before v1, `df final` Step 1, post mirror:** any hit **stops** that step and lists `line: match` until the user rewrites it.
+
+Never print the denylist itself in chat or commit it.
 
 ## Post mirror
 
 When `POST_MIRROR_DIR` points at a local clone of a public repository, `df review` Step 0 mirrors each newly published article:
 
 1. Privacy check on the final article (stop the mirror on any hit).
-2. Copy to `{{POST_MIRROR_DIR}}/posts/YYYY/YYYY-MM-DD-<slug>.md` (publish date). Frontmatter: `title`, `date`, the publish URL keys that are filled, `canonical: <primary publish URL>`. Body = the final article with local image links replaced by the hosted URLs `df final` already uploaded; drop vault-only syntax (wikilinks → plain text, Dataview blocks removed).
+2. Copy to `{{POST_MIRROR_DIR}}/posts/YYYY/YYYY-MM-DD-<slug>.md` (publish date). Frontmatter: `title`, `date`, `lang` (from the task), the publish URL keys that are filled, `canonical: <primary publish URL>`. Body = the final article with local image links replaced by the hosted URLs `df final` already uploaded; drop vault-only syntax (wikilinks → plain text, Dataview blocks removed).
 3. Run `python3 {{POST_MIRROR_DIR}}/scripts/build_index.py` to rebuild the README index.
 4. `git -C {{POST_MIRROR_DIR}} add posts README.md && git commit -m "post: <slug>" && git push`.
 5. One line in chat with the mirrored path. Never mirror a draft that is not final, and never mirror `script` packs.
@@ -298,7 +331,7 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b) in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`, optional ` #share`), or a single `- skipped:: true` line for a day closed by the gap rule. `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b) in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`), ending in ` #share` **by default** — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the gap rule. `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -353,6 +386,7 @@ project: CPE
 goalDim: <dimension from 维度字典>
 goalStep: <ladder cell, copied verbatim>
 deliverable: article
+lang:                # zh | en — set by df ship (article / script body language)
 blockedBy: 
 sprint: 26-03-A
 points: 

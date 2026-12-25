@@ -2,7 +2,7 @@
 
 Triggers: `df mode`, `df mode switch`, `df mode full-time`, `df mode part-time`, `df mode capacity`, "切换模式", "改时间块". Reads and writes **only** `local.config.md` (keys `TIME_MODE` and `WEEKLY_CAPACITY`). Never touches the vault, the objective note, or today's task.
 
-User-facing strings: `references/i18n.md` keys under `## mode` for `LANGUAGE`.
+User-facing strings: `references/i18n.md` keys under `## mode` for `UI_LANG`.
 
 ## The two time modes
 

@@ -34,6 +34,8 @@ Do **not** count how many posts exist on a platform per candidate. **Reject** a 
 
 **Topic gate first** (house style / memory): propose today's topic sentence + outline and wait for confirm before drafting. Then pick **one** skeleton from house style「何时用哪一套」.
 
+**Language:** both skeletons apply to `lang: zh` and `lang: en`. Slots are structural; the Chinese labels below name the slot, not the output language. For `lang: en`, write every slot in English and use English title conventions (a concrete number, contrast, or before/after; no translated Chinese idioms).
+
 ### 流程短文（默认）
 
 1. **Title** — number contrast × curiosity × low jargon (mom-test). Prefer a concrete before/after over a vague multiplier.
@@ -71,5 +73,7 @@ Score the **hand-edited** export file. Show percent + failed boxes. **Does not b
 | Body | 流程短文：3-second open；chunks；terms glossed。深度长文：跳过共识；代码/路径当证据；类比只定向 |
 | Title | number or contrast; low jargon |
 | Layout | H1–H3 only; lists paste-friendly; processes visualized (ASCII OK) |
+
+Judge each row in the draft's `lang`; the scorecard labels are shown in `UI_LANG`.
 
 ≥80% → recommend publish. 60–79% → list fixes. <60% → recommend rewrite. Always still run the four-line critique (`comment.labels`).

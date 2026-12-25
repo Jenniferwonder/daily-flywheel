@@ -13,6 +13,7 @@ local.article.config.live.md
 local.article.config.demo.md
 local.article.memory.md
 local.article.style.md
+local.article.style.en.md
 local.hot-topics.md
 
 # Private script outline bars. Never commit. Do not put this under references/.

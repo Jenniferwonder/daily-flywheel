@@ -20,7 +20,7 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 | `df review` | 昨天的问题与解法（必填）+ 可跳过的行动与计数 | 问题与解法记录、任务复盘、`reviewed` 戳记、大目标 Snapshot/阶梯勾选、已发文章镜像；可选周焦点微调 |
 | `df plan` | 今天的时间预算（full-time 当天输入 / part-time 每周时间块；须已写问题与解法）；可选更新热点 | 3–5 个文章/脚本候选（对齐大目标 + 热点笔记） |
 | `df study` | 学习资源 + 类型（book/codebase/video/tutorial，可推断） | 题单（读前一次给全）→ 回答感悟 → 逐题评价建议 → Anki 卡片（确认后写入）→ 供料文章 |
-| `df ship` | 今天实际完成的工作 | 冻结 v1 + 导出路径待改稿（漏斗骨架；读风格摘要+校准） |
+| `df ship` | 今天实际完成的工作；可加 `--lang zh/en` | 冻结 v1 + 导出路径待改稿（中文或英文；漏斗骨架；读风格摘要+校准） |
 | `df comment` | 手改后的终稿（可选） | 清单打分（不拦 final）+ 四行点评 |
 | `df final` | 确认终稿 | 文章：配图+图床回贴+校准+发布交接；脚本：跳过配图 |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | 查看或切换时间模式；修改 part-time 每周时间块 |
@@ -68,6 +68,10 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 
 它按 [`references/conventions.md`](./references/conventions.md) 描述的目录结构和 frontmatter schema 写文件。**如果你的 vault 结构不一样，先改 `conventions.md` 再跑 `df init`。**
 
+### 回复语言
+
+所有提问和回复都跟随你这条指令的语言（中文问就中文答，英文问就英文答）；只打 `df plan` 这类裸命令时沿用你上一句话的语言，都没有时用配置里的 `LANGUAGE`。
+
 ### 两种时间模式：`df mode`
 
 - **full-time**（默认）：每天早上输入今天有几小时，`df plan` 按这个时长挑一个能做完的产出。
@@ -109,7 +113,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 ### `df ship` → 手改 →（可选）`df comment` → `df final`
 
 ```
-ship：**只手动触发**；正文前必经定题（brainstorm，可借 brainstorming skill）→ 大纲确认（可借 writing-assistant skill）→ 才双写 v1（漏斗骨架；读风格摘要+校准，不重读长范文）
+ship：**只手动触发**；`--lang zh|en`（或在指令里说「英文」）选文章语言，存到任务 `lang`；正文前必经定题（brainstorm，可借 brainstorming skill）→ 大纲确认（可借 writing-assistant skill）→ 才双写 v1（漏斗骨架；读风格摘要+校准，不重读长范文）
 comment：确认终稿后清单打分（不拦 final）+ 四行点评，写 commented
 final：再确认终稿 → 配图+OSS（文章）→ 校准 → 发布交接
 ```

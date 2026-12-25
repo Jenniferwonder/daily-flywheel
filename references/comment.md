@@ -19,18 +19,18 @@ Skip entirely when `deliverable` is not `article` or `script` (and path is not `
 
 ## Step 1 — Final-draft gate
 
-Ask `final.q_is_final` for `LANGUAGE`, then wait.
+Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 - **no** → stop. Do **not** set `commented`. Show `final.not_final_stop`. Re-run after edits (or go to `df final`, which asks again).
 - **yes** → continue.
 
 ## Step 2 — Scorecard + four-line critique
 
-Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `LANGUAGE`). Show `comment.score_advisory` with the percent and list failed boxes. This score is **advisory** — it does **not** block `df final`.
+Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `UI_LANG`). Show `comment.score_advisory` with the percent and list failed boxes. This score is **advisory** — it does **not** block `df final`. Judge every bar in the draft's own `lang` (task frontmatter, set by `df ship`): an English draft is not penalized for missing Chinese title formulas, and the reverse.
 
 Then four lines (`comment.labels`). No empty praise.
 
-Offer to apply **only that single improvement** to the export-path file. Never edit frozen `## Outcomes` v1. Critique prose in `LANGUAGE`.
+Offer to apply **only that single improvement** to the export-path file. Never edit frozen `## Outcomes` v1. Critique prose in `UI_LANG`; quote the draft as written.
 
 Append a short pointer under task `## Review` (`comment: 已评 YYYY-MM-DD` + score percent) without pasting the whole critique essay if the Review section is already long — chat holds the scorecard and four lines.
 

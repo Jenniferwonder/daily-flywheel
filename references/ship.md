@@ -4,11 +4,13 @@ Marks what got done and writes the **v1 draft snapshot** plus the editable worki
 
 **Manual only:** this mode runs only on explicit user request (`df ship` / 写出来 / 收工 / 生成文章). No other mode auto-triggers article generation — `study`, `plan`, and `review` never call ship.
 
-User-facing strings: `references/i18n.md` keys under `## ship`. Draft body language: `draft_language` in article config, else `LANGUAGE`.
+User-facing strings: `references/i18n.md` keys under `## ship`, in `UI_LANG`. Draft body language: the article `lang`, resolved in Step −1 (`conventions.md` **Article language**).
 
-## Step −1 — Resolve target day
+## Step −1 — Resolve target day + article language
 
 Per `conventions.md` **Target day**: parse optional date from the trigger (`df ship`, `df ship yesterday`, `df ship 2026-08-07`). Default = calendar today. Announce `shared.target_announce`. Stop with `shared.target_missing` if that daily note / main task is absent.
+
+**Article language `lang`** (`conventions.md` **Article language**; articles and scripts): `--lang zh|en` or `中文` / `英文` / `in English` / `in Chinese` in the trigger → task frontmatter `lang` → `draft_language` in `local.article.config.md` → `UI_LANG`. Announce it in the same line as the target day (`ship.lang_announce`). Write `lang: zh|en` to the task frontmatter now. If the task already has a frozen v1 in a **different** `lang`, the **Existing v1 gate** below applies (overwrite only on explicit request).
 
 Read, in this order:
 
@@ -17,16 +19,18 @@ Read, in this order:
 
 ### Deliverable YAML gate
 
-`deliverable` must be exactly `article` | `script` | `other`. If it is empty or any other string: **STOP**. Show `ship.gate_deliverable` for `LANGUAGE`. Do **not** infer from folder names, filenames, or chat. Do **not** accept a verbal override — the user edits the task YAML and re-runs.
+`deliverable` must be exactly `article` | `script` | `other`. If it is empty or any other string: **STOP**. Show `ship.gate_deliverable` for `UI_LANG`. Do **not** infer from folder names, filenames, or chat. Do **not** accept a verbal override — the user edits the task YAML and re-runs.
 
 ### Load by `deliverable`
 
 **`article`** — same files as before, then Step 0:
 
 1. `local.article.config.md` — required (see Step 0). Also read `positioning` / `personas` / `taboos` / `term_map` when present.
-2. `local.article.style.md` (or `style_path` if it already points at a **short** distilled file). **Do not** open long sample essays on every ship. If the style file is missing, use inline `style:`. If `style_path` resolves to a full sample post (long narrative, many screenshots), ignore it and use `local.article.style.md` or inline `style:`.
+2. **House style by `lang`.**
+   - `lang: zh` — `local.article.style.md` (or `style_path` if it already points at a **short** distilled file). **Do not** open long sample essays on every ship. If the style file is missing, use inline `style:`. If `style_path` resolves to a full sample post (long narrative, many screenshots), ignore it and use `local.article.style.md` or inline `style:`.
+   - `lang: en` — `local.article.style.en.md` if it exists (copy `local.article.style.en.example.md`). If it does not: take **voice, taboos, persona, and structure** from the zh style file, and replace its language-specific rules with English conventions — no Chinese title formulas or internet-slang idioms, plain English, sentence-case headings, ASCII punctuation, `term_map` used to pick the English term rather than to gloss it. Say `ship.no_en_style` once in chat.
 3. `references/article-craft.md` — **comment/scorecard rules** (funnel, Why≥3, title formula, 3-second open, chunks). These are the same bars `df comment` scores.
-4. `local.article.memory.md` if it exists — **all** active rules (incremental; no 7-rule cap). Skip a rule that duplicates or contradicts a higher-priority source.
+4. `local.article.memory.md` if it exists — active rules for this `lang`: rules tagged `[all]` plus rules tagged with the draft's `lang` (`[zh]` / `[en]`). An **untagged** rule counts as `[zh]`. Incremental; no 7-rule cap. Skip a rule that duplicates or contradicts a higher-priority source.
 
 **Draft priority (article, high → low, on conflict):** house style → `df comment` / article-craft bars → calibration memory. Memory never overrides style or comment bars.
 
@@ -82,7 +86,7 @@ Principle: **do not sacrifice quality to fill time — compress length instead.*
 
 ## Step 1 — Collect status
 
-One question: `ship.q_status` for `LANGUAGE`. Map answers via `ship.branch_*` (accept either language).
+One question: `ship.q_status` for `UI_LANG`. Map answers via `ship.branch_*` (accept either language).
 
 Mark checkboxes in the **target day's task file only** with `✅` = **calendar today**. Leave unfinished items. Do **not** add or sync checkbox lines on the daily note (daily `## Actions` stays header-only). Record actual elapsed time under task `## Review` (short; full retro is `df review`).
 
@@ -131,7 +135,7 @@ Generating several full drafts to “see which one lands” is forbidden. Voice 
 
 Generating several full drafts to “see which one lands” is forbidden. If the `brainstorming` / `writing-assistant` skills are unavailable, run the same gates with the built-in bars (`article-craft.md`).
 
-Write markdown, first person, sized under `ship_policy`. **流程短文** prefer 1500–2500 characters of substance when time allows. **深度长文**（house style「何时用哪一套」）不压这个字数；长度 = 跳过共识后仍能指到文件的机制。
+Write markdown in the draft's `lang`, first person, sized under `ship_policy`. Export frontmatter gets `lang: zh|en`. **流程短文** prefer 1500–2500 characters of substance when time allows (`lang: en`: roughly 900–1500 words). **深度长文**（house style「何时用哪一套」）不压这个字数；长度 = 跳过共识后仍能指到文件的机制。
 
 Inject: config voice (`taboos`, `term_map`), then house style, then comment/scorecard bars, then memory (style wins on conflict).
 
@@ -155,10 +159,10 @@ Task:
 
 - `status: 🟡Doing` until `df final` (or `🟢Done` for `other` with Outcomes only)
 - `DateModified` / `DateDone` (when setting Done) = **calendar today**
-- Ensure `deliverable` is set
+- Ensure `deliverable` and `lang` are set
 
 Target-day daily: leave `## Actions` headers alone (no checkbox writes). Leave `## Review` for Dataview / `df review`.
 
-Close with `ship.closer` for `LANGUAGE` (mention same target date for follow-up `comment` / `final` when not today).
+Close with `ship.closer` for `UI_LANG` (mention same target date for follow-up `comment` / `final` when not today).
 
 Do not critique, illustrate, upload OSS, calibrate, or collect publish URLs in this mode.
