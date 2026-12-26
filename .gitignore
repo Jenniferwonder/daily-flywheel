@@ -27,3 +27,5 @@ desktop.ini
 
 # Generated illustrations. README images are hosted externally to keep clones small.
 imgs/
+
+__pycache__/

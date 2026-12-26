@@ -5,11 +5,12 @@ description: >-
   north-star objective, plans a finishable content deliverable for today, ships
   a v1 draft, optionally critiques the hand-edited final, then illustrates /
   calibrates / hands off publish. Use when the user invokes daily-flywheel, df,
-  df plan, df review, df ship, df comment, df final, df study, df mode, df ls,
-  df help, df 命令, 飞轮, 日更, or
+  df plan, df review, df ship, df comment, df final, df study, df harvest, df ps, df mode, df ls,
+  df help, df 命令, 飞轮, 日更, 记一下, 捕捉想法, or
   asks what to produce today / to close out yesterday / to ship or finalize the
   day's output / to learn a book chapter or resource with questions (学习某章 /
-  带问题读 / 读书笔记), to switch time mode or edit weekly capacity (df mode,
+  带问题读 / 读书笔记), to capture a problem + solution thought any time (df harvest, capture a
+  thought), to switch time mode or edit weekly capacity (df mode,
   切换模式), or to list the available df commands.
 ---
 
@@ -82,6 +83,7 @@ Except for `df ls` (which reads only `references/ls.md` and `i18n.md`) and `df m
 | `df comment` [`date`], "点评" | Optional; same target-day rule; confirm 终稿; advisory scorecard + critique; set `commented` | `references/comment.md` |
 | `df final` [`date`], "定稿", "配图", "校准" | Optional; same target-day rule; illustrate/OSS/calibrate/handoff | `references/final.md` |
 | `df study <资源> [--type book|codebase|video|tutorial]`, "学习", "带问题读", "读某章" | Optional question-driven reading loop routed by resource type: questions (all upfront) → answers/reflection → evaluation → Anki-ready cards → article feed | `references/study.md` |
+| `df harvest` [`"<thought>"`] [`--since <date\|Nd>`], `df ps`, "记一下", "捕捉想法", "capture a thought" | Any time: write a problem + solution pair into **today's** daily note, freely or prompted by moments mined from the user's own Claude Code prompts (evidence only, never drafts) | `references/harvest.md` |
 | `df mode` [`switch` \| `full-time` \| `part-time` \| `capacity`], "切换模式", "改时间块" | Show / switch time mode; edit part-time weekly capacity. Touches only `local.config.md` | `references/mode.md` |
 | `df ls`, `df help`, `df 命令`, "有哪些命令" | List every `df` command with its arguments and purpose; reads no vault files | `references/ls.md` |
 
@@ -96,7 +98,7 @@ If the mode is ambiguous:
 3. Else if today's task has no `## Outcomes` v1 → `ship`.
 4. Else ask whether they want `comment` or `final`.
 
-Typical day (full-time): `review` → `plan` (task links its problem + solution pair) → confirm `## Problem` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Typical week (part-time): every morning `review` (problem + solution) → `plan` for today's block; weekday evenings build the week's piece; Saturday distribute; Sunday `ship` → `final` → publish + weekly review. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`.
+Typical day (full-time): `review` → `plan` (task links its problem + solution pair) → confirm `## Problem` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Typical week (part-time): every morning `review` (problem + solution) → `plan` for today's block; weekday evenings build the week's piece; Saturday distribute; Sunday `ship` → `final` → publish + weekly review. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`. Any time: `df harvest` the moment a problem is solved, so the morning review is a one-word "done".
 
 ## Rules that apply to every mode
 
@@ -110,6 +112,7 @@ Typical day (full-time): `review` → `plan` (task links its problem + solution 
 7. **Respect the time budget as a hard ceiling.** Full-time: the hours entered today. Part-time: today's blocks from `WEEKLY_CAPACITY` (or today's one-day override).
 7b. **Problem + solution is the one review step that cannot be skipped.** Every other `df review` question accepts `skip` / `跳过`. The user writes the pair in their own words; never prefill or suggest it. Each pair also needs an `area::` (a kebab-case topic); the agent may preselect it, since it is metadata. Before writing, `df review` compares the new pair with existing ones (same area first) and, when the problem is already recorded, offers to merge into that pair instead of adding a duplicate; a merge only recombines the user's own old and new words and needs the user's confirmation.
 7c. **Privacy check before anything public.** If `PRIVACY_DENYLIST` is set, grep the draft before `ship` writes v1, before `final` locks, and before the post mirror copies. Any hit stops the step and lists each hit with its line.
+7d. **Harvest moments are evidence, never drafts.** `df harvest` may show the user's own past prompts (corrections, decisions, questions) verbatim, with reflection questions. It never turns a moment into a problem, solution, why or prevention, and never offers a pair to accept or edit. A pair written by `harvest` lands in **today's** daily note and counts for that day; the next `df review` then only asks "add more or done?".
 8. **Structured output only.** Candidate lists, plans, and reviews are tables or short bullets. Long prose is the article/script in `ship` (and image prompts inside `final`).
 9. **Edit in place, additively.** Preserve existing content; fill empty sections rather than rewriting files.
 10. **Feedback numbers are recorded, not trend-analyzed, for the first 7 days.** Auto-checking a ladder when a threshold is met is allowed. Optimization proposals in `df review` may use controllable process signals from day one; engagement *trends* unlock on day 8+.

@@ -26,6 +26,7 @@ No extra prose, no state-based suggestion (bare `df` already infers the next mod
 | `df comment` | `[date]` | Optional: advisory scorecard + critique of the hand-edited final |
 | `df final` | `[date]` | Optional: illustrate / upload / calibrate / publish handoff |
 | `df study` | `<resource> [--type book\|codebase\|video\|tutorial]` | Optional question-driven reading loop → Anki-ready cards |
+| `df harvest` | `["<thought>"] [--since <date\|Nd>]` | Any time: write a problem + solution pair into today's daily note; bare form shows moments from your own Claude Code prompts as evidence (alias `df ps`) |
 | `df mode` | `[switch \| full-time \| part-time \| capacity]` | Show or switch time mode; edit part-time weekly capacity. Config only |
 | `df ls` | — | This list (aliases `df help`, `df 命令`) |
 

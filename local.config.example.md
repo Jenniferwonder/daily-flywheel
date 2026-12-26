@@ -110,6 +110,11 @@ POST_MIRROR_DIR:
 # Optional. Read-only roadmap note; its unchecked items feed goalDim: career.
 CAREER_ROADMAP_FILE:
 
+# df harvest: Claude Code transcript root and the miner's state file.
+# Blank = defaults (~/.claude/projects, ~/.claude/state/df-harvest.json).
+TRANSCRIPTS_DIR:
+HARVEST_STATE_FILE:
+
 # Optional. Aliyun OSS image upload for `scripts/oss_upload_images.py` and df final.
 # Leave blank to skip automated image hosting. Never commit real secrets.
 OSS_ENDPOINT: oss-cn-example.aliyuncs.com
