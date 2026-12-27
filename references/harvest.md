@@ -38,7 +38,10 @@ Ask once (`harvest.q_block` for `UI_LANG`), then wait:
 1. **Compare and merge:** run `review.md` Step 1a on each pair (same area first; merge only with the user's confirmation; a merged draft recombines only the user's own old and new words).
 2. **Privacy:** when `PRIVACY_DENYLIST` is set, test every field of every pair against each regex (case-insensitive). On a hit, show `harvest.privacy_hit` with the matched words and wait for the choice: the user rewrites the wording, keeps the pair private (no `#share`), or cancels that pair. Nothing is written until they choose.
 3. **Write:** follow `review.md` Step 1b, with **today's** daily note as the target instead of yesterday's (find by name; create the minimal note when missing; create `## Review` → `### 问题与解法` when missing). Append below any existing items; never rewrite earlier items except through a confirmed merge. A merge writes the `merged::` line into today's note.
-4. Do not set `reviewed` on any task: that stays with `df review`.
+4. **Link back to the task note** (only when the pair came from work tracked in a task note that has a `### Mine` subsection under `## Lessons learned`: the note the user names, or the one the current session is filed under; ask in the Step 2 block when it is unclear, and skip when there is none). Append one line under `### Mine`, below any existing items:
+   `- <the pair's problem text, verbatim> ([<YYYY-MM-DD> pair · <area>](obsidian://open?vault=<daily vault folder name>&file=<URL-encoded vault-relative path of today's note, without .md>))`
+   This copies the user's own words; never shorten, paraphrase or add to them. A private pair (no `#share`) is linked the same way. One line per pair; a merged pair links the note that holds it.
+5. Do not set `reviewed` on any task: that stays with `df review`.
 
 ## Step 4 — Mark seen + closer
 
@@ -48,10 +51,10 @@ After the write (or a skip), mark every moment shown in Step 1 as seen, so the n
 python3 -I "<skill dir>/scripts/harvest_moments.py" --mark-seen <uuid> [<uuid> ...]
 ```
 
-Show `harvest.written` (N pairs written / merged, today's note name, area per pair). No other prose.
+Show `harvest.written` (N pairs written / merged, today's note name, area per pair), then `harvest.mine_linked` when Step 3 item 4 ran. No other prose.
 
 ## Rules
 
 - One question turn (SKILL.md rule 1); the only allowed follow-ups are the missing-part ask (`review.pair_missing`), the Step 1a merge question and the privacy-hit choice.
 - Pair text is verbatim, in the language the user wrote it in.
-- Never read note bodies beyond the `problem::` scan of Step 1a and the target daily note itself.
+- Never read note bodies beyond the `problem::` scan of Step 1a, the target daily note itself, and the `### Mine` subsection of the task note in Step 3 item 4.
