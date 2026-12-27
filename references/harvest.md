@@ -29,7 +29,7 @@ Show `harvest.moments_header`, then a table: `#` · date · session title · kin
 Ask once (`harvest.q_block` for `UI_LANG`), then wait:
 
 - With moments: the three reflection prompts (`harvest.reflect`) come first, then the four pair prompts and the area menu, exactly as `review.md` Step 1 item 1 (problem and solution required; why / prevention optional; area required, numbered menu from the area registry, preselect allowed). The user may reference moments by number ("from 2: …") but writes the pair text themselves.
-- Free capture (`df harvest "<thought>"`): show the parsed parts back in one line, then ask only for what is missing (usually the solution) plus the area. A thought with no solution yet may be written with `solution:: 待定` / `solution:: TBD` only when the user says so; never invent one.
+- Free capture (`df harvest "<thought>"`): show the parsed parts back in one line, then ask only for what is missing (usually the solution) plus the area. A thought with no solution yet may be written with `solution:: 待定` / `solution:: TBD` only when the user says so, or without asking on a minimum day (today's `## Actions` says `minimum day` / `最低日`, `plan.md` Step 1); never invent one.
 
 `skip` / `跳过` ends the mode with nothing written; moments shown in Step 1 are still marked seen (Step 4).
 

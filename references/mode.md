@@ -13,6 +13,8 @@ User-facing strings: `references/i18n.md` keys under `## mode` for `UI_LANG`.
 
 Both modes share everything else: the daily review gate with its required problem + solution pair, `#share` sourcing, the privacy check, the post mirror, and every `goalDim`.
 
+A day with 0 hours, in either mode, is a **minimum day**: one problem line counts as done (`plan.md` Step 1, "Minimum day").
+
 ## `WEEKLY_CAPACITY` shape
 
 A YAML block list in `local.config.md`. One row per block:

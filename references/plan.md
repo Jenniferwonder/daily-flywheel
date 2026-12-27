@@ -14,11 +14,11 @@ Read the north-star objective first: `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — Pu
 
 Before any candidate work. The gate checks **one thing**: yesterday's problem + solution pair (`review.md` Step 1b). Every other review step is skippable.
 
-1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, a `skipped:: true` line, or a `merged::` line.
+1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, a `skipped:: true` line, a `merged::` line, or a `gap::` line.
 2. **Day one** (no earlier daily note exists at all): skip gate; continue.
-3. **Pair, `skipped::` or `merged::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block, with the same fixed-number area menu as `review.md` Step 1 (answer by number, or `0` / a new name, which is appended to the registry), and write the area name back onto that pair; a missing area never blocks.
+3. **Pair, `skipped::`, `merged::` or `gap::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block, with the same fixed-number area menu as `review.md` Step 1 (answer by number, or `0` / a new name, which is appended to the registry), and write the area name back onto that pair; a missing area never blocks.
 4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `UI_LANG` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
-5. **After a gap** (several days with no daily note or no pair): the gate asks only for the **most recent** missed day; `df review` marks the older ones `skipped:: true`. Never ask the user to backfill a chain.
+5. **After a gap** (yesterday has no daily note, or several days have no pair): use `review.md` Step −1. A gap of 1–2 days is reviewed as usual. A longer one gets one `gap::` line in the latest daily note, and today restarts with no backfill. Never ask the user to backfill a chain.
 
 ## Step 0b — Weekly / monthly review gates
 
@@ -60,6 +60,8 @@ Item 1 branches on `TIME_MODE`:
 - **`full-time`**: `plan.q_hours_full` — hours today (hard ceiling).
 - **`part-time`**: `plan.q_hours_part` — show today's blocks and roles from `WEEKLY_CAPACITY`; ask only keep / change **today**. A change is a one-day override: note it on today's daily `## Actions` (`时间预算`) and never write it to config. Permanent changes go through `df mode capacity`.
 - **Key missing** (existing users): prepend `plan.q_mode_once` — pick full-time / part-time (default full-time). Write the answer to `local.config.md` once (only the `TIME_MODE` key, plus capacity if part-time), then never ask again. A skip writes `full-time`.
+
+**Minimum day** (since 2026-12-27): when the hours answer is `0`, "busy" or "minimum" (最低 / 忙), or today's part-time blocks total 0 hours, today is a minimum day. Write today's `## Actions` header with `今日产出: minimum day` (`最低日`), present no candidates and no task, and stop after one line: capture one problem today with `df harvest "<problem>"`. On a minimum day, a pair whose solution is `TBD` / `待定` counts as done for tomorrow's gate, and harvest doesn't ask for a solution (`harvest.md`). A routine that survives the busy week beats a perfect one that stops.
 
 Include hot-topics refresh as item 3 (`plan.q_hot`). If `HOT_TOPICS_FILE` is missing or `updated` is older than 7 days, say so in the question (`plan.hot_stale`).
 

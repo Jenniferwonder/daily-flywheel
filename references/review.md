@@ -20,11 +20,11 @@ Read, in this order:
 
 ## Step −1 — Gap check (silent)
 
-Find the most recent daily note before today that has a problem + solution pair or `skipped::` line. If more than one day lies between it and today:
+Find the **last closed day**: the most recent daily note before today whose `### 问题与解法` has a problem + solution pair, or a `skipped::`, `merged::` or `gap::` line. Count the missed days between it and today.
 
-- **Review only yesterday** (or the most recent day that has a daily note) in **fast mode**: Step 1 shows only item 1 (the pair) plus any item whose answer is already required by an empty publish slot; everything else is skipped by default.
-- For each older missed day that has a daily note, append one line under its `## Review` → `### 问题与解法`: `- skipped:: true`. Days with no daily note are left alone. Report the count in one line (`review.gap_skipped`).
-- Never ask the user to review the older days one by one.
+- **1–2 missed days:** review as usual. Review the most recent day that has a daily note. If the other missed day also has a daily note, its pair is one more item 1 in the same question block.
+- **More than 2 missed days (no backfill, since 2026-12-27):** review none of them. Append one line under `## Review` → `### 问题与解法` of the most recent daily note before today: `- gap:: <from> – <to>, not backfilled`. `<from>` is the day after the last closed day, and `<to>` is yesterday. Don't write into any other missed note. Report it in one line (`review.gap_line`), then end the review and point to `df plan`, which restarts today. No other review step runs for the gap.
+- Never ask the user to review the older days one by one, or to backfill a chain. Notes with an older `skipped:: true` line stay as they are.
 
 ## Step 0 — Sync publish links + post mirror (silent)
 
