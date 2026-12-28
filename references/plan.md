@@ -166,6 +166,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | other`
 - `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
+- `area:` the name of the problem area the task works on, from the area registry (`PAIR_AREAS_FILE`): the linked pair's `area::`, or the closest area when no pair is linked yet. Choose by the problem it solves, not the tool it touches.
 - `reviewed` / `commented` left empty
 - `## Problem` (six fields drafted from the pair and today's evidence, marked `待确认` / `to confirm`) / `## Purpose` (states the reader gain) / `## Reference` / `## Actions`
 - First action: confirm `## Problem` (~10–15 min). `df ship` will not draft until it is confirmed
