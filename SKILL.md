@@ -5,12 +5,13 @@ description: >-
   north-star objective, plans a finishable content deliverable for today, ships
   a v1 draft, optionally critiques the hand-edited final, then illustrates /
   calibrates / hands off publish. Use when the user invokes daily-flywheel, df,
-  df plan, df review, df ship, df comment, df final, df study, df harvest, df ps, df mode, df ls,
-  df help, df 命令, 飞轮, 日更, 记一下, 捕捉想法, or
+  df plan, df review, df ship, df comment, df final, df study, df harvest, df ps, df done, df progress, df mode, df ls,
+  df help, df 命令, 飞轮, 日更, 记一下, 捕捉想法, 记进度, 做完了, or
   asks what to produce today / to close out yesterday / to ship or finalize the
   day's output / to learn a book chapter or resource with questions (学习某章 /
   带问题读 / 读书笔记), to capture a problem + solution thought any time (df harvest, capture a
-  thought), to switch time mode or edit weekly capacity (df mode,
+  thought), to log finished work any time linked to a problem + solution pair and area (df done,
+  log progress), to switch time mode or edit weekly capacity (df mode,
   切换模式), or to list the available df commands.
 ---
 
@@ -87,6 +88,7 @@ Except for `df ls` (which reads only `references/ls.md` and `i18n.md`) and `df m
 | `df final` [`date`], "定稿", "配图", "校准" | Optional; same target-day rule; illustrate/OSS/calibrate/handoff | `references/final.md` |
 | `df study <资源> [--type book|codebase|video|tutorial]`, "学习", "带问题读", "读某章" | Optional question-driven reading loop routed by resource type: questions (all upfront) → answers/reflection → evaluation → Anki-ready cards → article feed | `references/study.md` |
 | `df harvest` [`"<thought>"`] [`--since <date\|Nd>`], `df ps`, "记一下", "捕捉想法", "capture a thought" | Any time: write a problem + solution pair into **today's** daily note, freely or prompted by moments mined from the user's own Claude Code prompts (evidence only, never drafts) | `references/harvest.md` |
+| `df done "<what I finished>"`, `df progress`, "记进度", "做完了", "log progress" | Any time: tick the finished work in the related task note's `## Actions` (`✅` today; a new task note when none fits), link the task to a pair (`ps:`) and area (`area:`) picked from ranked suggestions, and add the task to today's `- task::` lines | `references/done.md` |
 | `df mode` [`switch` \| `full-time` \| `part-time` \| `capacity`], "切换模式", "改时间块" | Show / switch time mode; edit part-time weekly capacity. Touches only `local.config.md` | `references/mode.md` |
 | `df ls`, `df help`, `df 命令`, "有哪些命令" | List every `df` command with its arguments and purpose; reads no vault files | `references/ls.md` |
 

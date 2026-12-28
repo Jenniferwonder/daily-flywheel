@@ -432,6 +432,7 @@ goalDim: <dimension from 维度字典>
 goalStep: <ladder cell, copied verbatim>
 deliverable: article
 ps:                  # wikilink to the source pair by block ID, e.g. "[[Daily/…/2026-03-04#^ps-time-management-20260304|2026-03-04]]"
+area:                # area(s) of the linked pair(s), kebab-case from the area registry; set by df done
 kind: task
 lang:                # zh | en — set by df ship (article / script body language)
 blockedBy: 
@@ -469,7 +470,8 @@ Field notes:
 - **`goalDim` is a hard gate.** It must be one of the dimensions the user declared in the `## 维度字典` section of `{{OBJECTIVE_FILE}}` — typically one or two result dimensions plus `leverage` (makes results cheaper or faster) and `capability` (the skill base). This repository does not define the result dimensions; read them from the note. Refuse to create a task file without a valid value.
 - **`goalStep` names the exact ladder cell or month-focus item** it advances, copied verbatim from the objective note. It must contain a number, a date, or a named artifact. A slogan or uncheckable phrase with no number/date/artifact is treated as missing: ask the user which cell, do not invent one.
 - **`deliverable`**: `article` | `script` | `other`. Set by `df plan`. Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
-- **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`.
+- **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`; `df done` adds the pair a finished piece of work answers (a list when several).
+- **`area`**: optional; the area name(s) of the pair(s) in `ps:` (or the area picked when no pair exists yet), so tasks can be counted by area. Set by `df done` (`references/done.md`); a list when several.
 - **`kind`**: `task` for every task note (template default); lets one work index group task notes with other work notes.
 - **`reviewed`**: date string set by `df review` when yesterday's close-out is written. Empty → `df plan` hard-stops. Value is the day review ran.
 - **`commented`**: date string set by a successful `df comment`. Optional; does not gate `df final`.

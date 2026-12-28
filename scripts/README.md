@@ -74,6 +74,17 @@ python3 -I scripts/check_pair.py "$DAILY_VAULT/Tasks/New/Backlog/cpe-demo.md" --
 it on the edited text whenever an edit changes a task's `## Outcomes`, and deny the edit on a
 non-zero exit. That turns the prose gate into a hook the agent cannot skip.
 
+## `done_targets.py`
+
+Read-only. List what `df done` can link a finished piece of work to, as one JSON object:
+today's daily note, open task notes in `Tasks/New/{Backlog,Todo}` (linked from today first,
+then `🟡Doing`), every pair with a block ID (newest first, with the exact `ps:` value), and the
+area registry minus retired areas. Ranking by meaning is left to the agent (`references/done.md`).
+
+```bash
+python3 -I scripts/done_targets.py --today 2030-01-02
+```
+
 ## `work_block.py`
 
 Print `on` when today (or `--date`) has a part-time `work` block and `WORK_TRACKER_JQL` is
