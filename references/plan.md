@@ -165,7 +165,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | other`
-- `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-YYYYMMDD-N|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
+- `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
 - `reviewed` / `commented` left empty
 - `## Problem` (six fields drafted from the pair and today's evidence, marked `待确认` / `to confirm`) / `## Purpose` (states the reader gain) / `## Reference` / `## Actions`
 - First action: confirm `## Problem` (~10–15 min). `df ship` will not draft until it is confirmed

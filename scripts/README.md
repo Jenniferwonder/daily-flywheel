@@ -62,7 +62,7 @@ python3 -I scripts/harvest_moments.py --mark-seen <uuid> [<uuid> ...]
 ## `check_pair.py`
 
 Check that a task note's `ps:` links one valid problem + solution pair (block ID
-`^ps-YYYYMMDD-N` on a list item with `problem::` and `solution::`). `--public` also checks
+`^ps-<area>-YYYYMMDD` on a list item with `problem::` and `solution::`). `--public` also checks
 the six `## Problem` fields and the confirm marker. One JSON line per note; exit 0 only
 when every note passes. `df ship` Step 2b and `df final` Step 1 run it.
 

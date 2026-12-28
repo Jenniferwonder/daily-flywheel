@@ -8,9 +8,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import check_pair as cp  # noqa: E402
 
-ONE = "- [problem:: slow builds] [solution:: cache deps] [area:: tooling] ^ps-20300102-1\n"
-TWO = ONE + "- [problem:: flaky test] [solution:: pin clock] [area:: testing] ^ps-20300102-2\n"
-NO_SOLUTION = "- [problem:: slow builds] [area:: tooling] ^ps-20300103-1\n"
+ONE = "- [problem:: slow builds] [solution:: cache deps] [area:: tooling] ^ps-tooling-20300102\n"
+TWO = ONE + "- [problem:: flaky test] [solution:: pin clock] [area:: testing] ^ps-testing-20300102\n"
+NO_SOLUTION = "- [problem:: slow builds] [area:: tooling] ^ps-tooling-20300103\n"
 
 SIX = """## Problem
 
@@ -48,12 +48,12 @@ class CheckPairTest(unittest.TestCase):
         return cp.check(self.task(ps, body), self.vault, public)
 
     def test_valid_anchor(self):
-        r = self.run_check('"[[Daily/2030/2030-01-02#^ps-20300102-2|2030-01-02]]"')
+        r = self.run_check('"[[Daily/2030/2030-01-02#^ps-testing-20300102|2030-01-02]]"')
         self.assertTrue(r["ok"])
         self.assertEqual(r["status"], "ok")
 
     def test_plain_ref_from_other_vault(self):
-        self.assertTrue(self.run_check("Daily/2030/2030-01-02#^ps-20300102-1")["ok"])
+        self.assertTrue(self.run_check("Daily/2030/2030-01-02#^ps-tooling-20300102")["ok"])
 
     def test_missing_anchor(self):
         r = self.run_check('"[[Daily/2030/2030-01-02#^ps-nope]]"')
@@ -61,7 +61,7 @@ class CheckPairTest(unittest.TestCase):
         self.assertEqual(r["status"], "broken")
 
     def test_pair_without_solution(self):
-        r = self.run_check('"[[Daily/2030/2030-01-03#^ps-20300103-1]]"')
+        r = self.run_check('"[[Daily/2030/2030-01-03#^ps-tooling-20300103]]"')
         self.assertEqual(r["status"], "incomplete")
 
     def test_day_level_one_pair_passes(self):
@@ -83,11 +83,11 @@ class CheckPairTest(unittest.TestCase):
 
     def test_list_value(self):
         p = self.vault / "Tasks" / "t.md"
-        p.write_text("---\nps:\n  - \"[[2030-01-01]]\"\n  - \"[[Daily/2030/2030-01-02#^ps-20300102-1]]\"\n---\n")
+        p.write_text("---\nps:\n  - \"[[2030-01-01]]\"\n  - \"[[Daily/2030/2030-01-02#^ps-tooling-20300102]]\"\n---\n")
         self.assertTrue(cp.check(p, self.vault)["ok"])
 
     def test_public_needs_six_fields(self):
-        ps = '"[[Daily/2030/2030-01-02#^ps-20300102-1]]"'
+        ps = '"[[Daily/2030/2030-01-02#^ps-tooling-20300102]]"'
         self.assertTrue(self.run_check(ps, SIX, public=True)["ok"])
         r = self.run_check(ps, SIX.replace("- 代价: lost focus every build\n", ""), public=True)
         self.assertEqual(r["status"], "problem-fields")

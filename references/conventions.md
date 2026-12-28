@@ -234,7 +234,7 @@ retired: []       # names hidden from the menu; they keep their number
 
 Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
 
-**Link:** task frontmatter `ps:` holds a wikilink to the **pair** the piece answers, by the pair's block ID (`ps: "[[Daily/…/YYYY-MM-DD#^ps-YYYYMMDD-N|YYYY-MM-DD]]"`; a list when several). After a merge, link the merged pair (same ID). A note outside the Daily vault uses the same target as plain text (`ps: "Daily/…/YYYY-MM-DD#^ps-YYYYMMDD-N"`). The linked item must hold both `problem::` and `solution::`. A legacy day-level link (`[[YYYY-MM-DD]]`) still passes when that day holds exactly one pair. `scripts/check_pair.py <task.md> [--public]` is the check; the `df-pair-gate` hook runs it before `df ship` / `df final` write `## Outcomes` (when installed; see README).
+**Link:** task frontmatter `ps:` holds a wikilink to the **pair** the piece answers, by the pair's block ID (`ps: "[[Daily/…/YYYY-MM-DD#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"`; a list when several). After a merge, link the merged pair (same ID). A note outside the Daily vault uses the same target as plain text (`ps: "Daily/…/YYYY-MM-DD#^ps-<area>-YYYYMMDD"`). The linked item must hold both `problem::` and `solution::`. A legacy day-level link (`[[YYYY-MM-DD]]`) still passes when that day holds exactly one pair. `scripts/check_pair.py <task.md> [--public]` is the check; the `df-pair-gate` hook runs it before `df ship` / `df final` write `## Outcomes` (when installed; see README).
 
 **Well-defined problem:** the task's `## Problem` section has all six fields, one line each:
 
@@ -374,7 +374,7 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-YYYYMMDD-N` (`review.md` Step 1b) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-<area>-YYYYMMDD` (`review.md` Step 1b) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -431,7 +431,7 @@ project: CPE
 goalDim: <dimension from 维度字典>
 goalStep: <ladder cell, copied verbatim>
 deliverable: article
-ps:                  # wikilink to the source pair by block ID, e.g. "[[Daily/…/2026-03-04#^ps-20260304-1|2026-03-04]]"
+ps:                  # wikilink to the source pair by block ID, e.g. "[[Daily/…/2026-03-04#^ps-time-management-20260304|2026-03-04]]"
 kind: task
 lang:                # zh | en — set by df ship (article / script body language)
 blockedBy: 

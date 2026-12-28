@@ -67,10 +67,10 @@ Run after the Step 1 reply, before Step 1b writes anything.
 Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (create the heading if missing; create a minimal fully rendered daily note from the template shape in `conventions.md` if the file is missing, with no Templater syntax). One list item per pair, inline fields in bracket syntax, user's words verbatim:
 
 ```markdown
-- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>] #share ^ps-YYYYMMDD-N
+- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>] #share ^ps-<area>-YYYYMMDD
 ```
 
-**Block ID (required, since 2026-12-28):** end every pair with ` ^ps-YYYYMMDD-N`, an Obsidian block ID, after ` #share` when present. `YYYYMMDD` is the date of the note that holds the pair and `N` is the next free number in that note (1, 2, …). It lets a task's `ps:` point at exactly one pair (`conventions.md` **Problem link**). A merge keeps the original pair's ID. Never renumber an existing ID.
+**Block ID (required, since 2026-12-28):** end every pair with ` ^ps-<area>-YYYYMMDD`, an Obsidian block ID, after ` #share` when present. `<area>` is the pair's `area::` value and `YYYYMMDD` is the date of the note that holds the pair, so the ID says what the pair is about and when, and searching `ps-<area>` finds every pair in that area. When the same note already has that ID (a second pair in the same area that day), append `-2`, `-3`, …. It lets a task's `ps:` point at exactly one pair (`conventions.md` **Problem link**). A merge keeps the original pair's ID; never rename an existing ID, because `ps:` links point at it.
 
 End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to.
 
