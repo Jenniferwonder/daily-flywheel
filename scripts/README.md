@@ -58,3 +58,28 @@ python3 -I scripts/harvest_moments.py --mark-seen <uuid> [<uuid> ...]
 `TRANSCRIPTS_DIR` / `HARVEST_STATE_FILE` (env vars or `--dir` / `--state`) override the defaults
 `~/.claude/projects` and `~/.claude/state/df-harvest.json`. Stdlib only. Tests:
 `python3 -I -m unittest discover -s tests`.
+
+## `check_pair.py`
+
+Check that a task note's `ps:` links one valid problem + solution pair (block ID
+`^ps-YYYYMMDD-N` on a list item with `problem::` and `solution::`). `--public` also checks
+the six `## Problem` fields and the confirm marker. One JSON line per note; exit 0 only
+when every note passes. `df ship` Step 2b and `df final` Step 1 run it.
+
+```bash
+python3 -I scripts/check_pair.py "$DAILY_VAULT/Tasks/New/Backlog/cpe-demo.md" --public
+```
+
+**Hard gate (optional):** a Claude Code `PreToolUse` hook on `Edit|Write|MultiEdit` can run
+it on the edited text whenever an edit changes a task's `## Outcomes`, and deny the edit on a
+non-zero exit. That turns the prose gate into a hook the agent cannot skip.
+
+## `work_block.py`
+
+Print `on` when today (or `--date`) has a part-time `work` block and `WORK_TRACKER_JQL` is
+set; otherwise `off`. Full-time mode is always `off`. `df plan` Step 4 and `df review` Step 1
+read it before planning or asking about day-job items.
+
+```bash
+python3 -I scripts/work_block.py --date 2030-01-02 --json
+```

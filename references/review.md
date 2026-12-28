@@ -40,6 +40,8 @@ Find the **last closed day**: the most recent daily note before today whose `###
 
 Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional. **Never prefill, suggest, or draft the pair** from notes, tasks, or sessions; the step exists for the user's own thinking. If the reply lacks a problem or a solution, ask again for just that part (one short follow-up is allowed here). The Step 1a merge question is the only other follow-up; these two are the only exceptions to the one-turn rule in this mode. **Area** (prompt e) is required too. Before asking, build the **numbered area menu** from the area registry (`conventions.md` **Area registry**): active areas with their **fixed** numbers in number order, each with its pair count from the Step 1a scan, then `0. 新领域 / new area: type a name`. Preselect the likely one from the user's own words and show its number as the default. The user answers with a number (`e 2`, or just `2` when there is one pair; `e 2, 1` for several pairs in order) or `0 <name>` / just a new name; a reply without an area takes the default. Map the number back to the area name before writing; never write the number. A new name is appended to the registry with the next number in the same step. An area is a kebab-case topic (e.g. `time-management`); reuse an existing one whenever it fits, add a new one only when none does, and never use a name that matches `PRIVACY_DENYLIST`. Area is metadata, not part of the pair, so preselecting it does not break the no-prefill rule. The user may give several pairs.
 
+**Work item (part-time workdays only):** run `python3 -I scripts/work_block.py --date <yesterday>`. When it prints `on`, add one item after item 1: list yesterday's work issues (the ones `df plan` listed under `### Work` in yesterday's `## Actions`, or a fresh `WORK_TRACKER_JQL` query when none were listed) and ask the status and next step of each. Write the answers into yesterday's daily note under `## Review` → `### Work`, one line per issue: `- [jira:: <KEY>] [status:: <user's words>] [next:: <user's words>]`. The tracker is only read, never written. When it prints `off` (full-time mode, a weekend, or no `work` block), ask nothing about work.
+
 Every other item ends with `（可跳过）` / `(skippable)`.
 
 Day one / no publishable output: drop items that do not apply rather than forcing “none”.
@@ -65,8 +67,10 @@ Run after the Step 1 reply, before Step 1b writes anything.
 Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (create the heading if missing; create a minimal fully rendered daily note from the template shape in `conventions.md` if the file is missing, with no Templater syntax). One list item per pair, inline fields in bracket syntax, user's words verbatim:
 
 ```markdown
-- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>]
+- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>] #share ^ps-YYYYMMDD-N
 ```
+
+**Block ID (required, since 2026-12-28):** end every pair with ` ^ps-YYYYMMDD-N`, an Obsidian block ID, after ` #share` when present. `YYYYMMDD` is the date of the note that holds the pair and `N` is the next free number in that note (1, 2, …). It lets a task's `ps:` point at exactly one pair (`conventions.md` **Problem link**). A merge keeps the original pair's ID. Never renumber an existing ID.
 
 End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to.
 

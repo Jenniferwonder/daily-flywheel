@@ -43,6 +43,7 @@ Values above are invented placeholders. `days` accepts `Mon`…`Sun`, ranges (`M
 
 | Role | What `df plan` schedules into it |
 |------|----------------------------------|
+| `work` | Day-job time. Only when `WORK_TRACKER_JQL` is set and the mode is `part-time`: `df plan` lists the tracker's open items (`plan.md` Step 4) plus one content-sharing and one career slice; `df review` asks their status (`review.md` Step 1). `scripts/work_block.py` decides. Full-time mode never plans work, so `df mode full-time` turns it off for any day |
 | `capture` | Nothing to draft. A slot for noticing problems/solutions and tagging `#share` lines; may be inside work hours, so never public drafting |
 | `build` | A slice of the week's main piece, or a product / career slice that feeds it |
 | `distribute` | Cross-posts and short derivatives of the week's main piece; replies; no new topic |

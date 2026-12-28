@@ -234,7 +234,7 @@ retired: []       # names hidden from the menu; they keep their number
 
 Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
 
-**Link:** task frontmatter `ps:` holds a wikilink to each daily note whose pair the piece answers (`ps: "[[YYYY-MM-DD]]"`; a list when several). After a merge, link the note that holds the merged pair (its original date). Use the full path (`[[Daily/…/YYYY-MM-DD|YYYY-MM-DD]]`) when the date name is not unique in the vault. The linked note must hold a list item with both `problem::` and `solution::`.
+**Link:** task frontmatter `ps:` holds a wikilink to the **pair** the piece answers, by the pair's block ID (`ps: "[[Daily/…/YYYY-MM-DD#^ps-YYYYMMDD-N|YYYY-MM-DD]]"`; a list when several). After a merge, link the merged pair (same ID). A note outside the Daily vault uses the same target as plain text (`ps: "Daily/…/YYYY-MM-DD#^ps-YYYYMMDD-N"`). The linked item must hold both `problem::` and `solution::`. A legacy day-level link (`[[YYYY-MM-DD]]`) still passes when that day holds exactly one pair. `scripts/check_pair.py <task.md> [--public]` is the check; the `df-pair-gate` hook runs it before `df ship` / `df final` write `## Outcomes` (when installed; see README).
 
 **Well-defined problem:** the task's `## Problem` section has all six fields, one line each:
 
@@ -374,7 +374,7 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), in the user's own words, one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-YYYYMMDD-N` (`review.md` Step 1b) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -431,7 +431,8 @@ project: CPE
 goalDim: <dimension from 维度字典>
 goalStep: <ladder cell, copied verbatim>
 deliverable: article
-ps:                  # wikilink(s) to the daily note(s) holding the source problem + solution pair, e.g. "[[2026-03-04]]"
+ps:                  # wikilink to the source pair by block ID, e.g. "[[Daily/…/2026-03-04#^ps-20260304-1|2026-03-04]]"
+kind: task
 lang:                # zh | en — set by df ship (article / script body language)
 blockedBy: 
 sprint: 26-03-A
@@ -468,7 +469,8 @@ Field notes:
 - **`goalDim` is a hard gate.** It must be one of the dimensions the user declared in the `## 维度字典` section of `{{OBJECTIVE_FILE}}` — typically one or two result dimensions plus `leverage` (makes results cheaper or faster) and `capability` (the skill base). This repository does not define the result dimensions; read them from the note. Refuse to create a task file without a valid value.
 - **`goalStep` names the exact ladder cell or month-focus item** it advances, copied verbatim from the objective note. It must contain a number, a date, or a named artifact. A slogan or uncheckable phrase with no number/date/artifact is treated as missing: ask the user which cell, do not invent one.
 - **`deliverable`**: `article` | `script` | `other`. Set by `df plan`. Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
-- **`ps`**: required for public deliverables (`article`, `script`, public-repo `other`); see **Problem link**. Set by `df plan`.
+- **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`.
+- **`kind`**: `task` for every task note (template default); lets one work index group task notes with other work notes.
 - **`reviewed`**: date string set by `df review` when yesterday's close-out is written. Empty → `df plan` hard-stops. Value is the day review ran.
 - **`commented`**: date string set by a successful `df comment`. Optional; does not gate `df final`.
 

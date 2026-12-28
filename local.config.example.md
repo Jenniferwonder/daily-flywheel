@@ -89,11 +89,19 @@ WEEKLY_CAPACITY:
   - days: Mon-Fri
     slot: evening
     hours: 1.5
-    role: build          # capture | build | distribute | ship+review
+    role: build          # work | capture | build | distribute | ship+review
   - days: Sun
     slot: any
     hours: 3
     role: ship+review
+
+# Optional. Day-job items for `work` blocks (part-time only; scripts/work_block.py).
+# Empty = df plan / df review never mention work. Values below are invented.
+WORK_TRACKER_JQL:
+# e.g. project = DEMO AND sprint in openSprints() AND (assignee = currentUser() OR assignee is EMPTY) AND statusCategory != Done
+WORK_TRACKER_TOOL:
+# Optional. Command df plan Step 0c runs to rebuild a work index note.
+WORK_INDEX_CMD:
 
 # Optional. Case-insensitive regexes that must never appear in public drafts
 # (employer / client / partner names, ticket-key patterns, internal hosts).

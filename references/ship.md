@@ -103,7 +103,8 @@ Never draft a deliverable not backed by the **target day's** work.
 
 Runs for `article`, `script`, and `other` when it ships a public repository or project (SKILL.md rule 13b, `conventions.md` **Problem link**). Check, in order:
 
-1. Task `ps:` is set and each linked daily note holds a list item with both `problem::` and `solution::`.
+0. Run `python3 -I scripts/check_pair.py <task file> --public` (drop `--public` for `other`). A non-zero exit is a failure; show its `reasons`.
+1. Task `ps:` is set and each linked pair (block ID) holds both `problem::` and `solution::`.
 2. Task `## Problem` has all six fields filled (reader, symptom, cost, why, solution, reader gain).
 3. The `待确认` / `to confirm` marker is gone, so the user has confirmed the definition.
 

@@ -50,6 +50,7 @@ If neither gate applies, skip Step 0b.
 3. Refresh a stale Focus mirror from `## This Month` / `## This Week` (objective wins; never merge).
 4. Leave Baseline immutable; net growth uses Baseline + Latest Snapshot.
 5. Report in one line only when a mirror actually changed.
+6. When `WORK_INDEX_CMD` is set in `local.config.md`, run it (it rebuilds the work index note). Silent unless it fails; a failure is one line and never stops the plan.
 
 ## Step 1 — One question block
 
@@ -92,7 +93,7 @@ Scoped scans from `conventions.md`. Refresh Covered Topics when new notes appear
 
 ## Step 4 — Build candidates
 
-**Part-time day roles** (from today's `WEEKLY_CAPACITY` blocks): `capture` → no candidate table; remind the user to note problems / tag `#share`, then stop. `build` → a slice of the week's main piece, or a product / career slice that feeds it. `distribute` → cross-posts and short derivatives of the week's main piece only, no new topic. `ship+review` → finish the week's main piece; default archetype **本周构建日志**. Several blocks today → plan the highest-role block and note the others in one line.
+**Part-time day roles** (from today's `WEEKLY_CAPACITY` blocks): `work` → only when `python3 -I scripts/work_block.py` prints `on`: run `WORK_TRACKER_JQL` with the tool named in `WORK_TRACKER_TOOL` (read only), then write a `### Work` list in today's `## Actions`: one line per issue, `- [ ] <KEY> <summary> · <status> · <assignee or unassigned>`, linked to its note when the work index lists one. Add one content-sharing slice (a `#share` line or problem worth a post from that work) and one career slice (from `CAREER_ROADMAP_FILE`), each ≤ the block's hours. A query error is one line, then plan the block as `capture`. `capture` → no candidate table; remind the user to note problems / tag `#share`, then stop. `build` → a slice of the week's main piece, or a product / career slice that feeds it. `distribute` → cross-posts and short derivatives of the week's main piece only, no new topic. `ship+review` → finish the week's main piece; default archetype **本周构建日志**. Several blocks today → plan the highest-role block and note the others in one line.
 
 Produce 3 to 5 candidates. **Re-read the objective note immediately before building** so Snapshot, ladder checks, and any `df review` edits to This Week are included. Apply the **three-way filter** in `article-craft.md` (who × situation × information increment vs Covered Topics). Drop slogan rows.
 
@@ -164,7 +165,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | other`
-- `ps:` wikilink to the source pair's daily note (public deliverables; `conventions.md` **Problem link**)
+- `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-YYYYMMDD-N|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
 - `reviewed` / `commented` left empty
 - `## Problem` (six fields drafted from the pair and today's evidence, marked `待确认` / `to confirm`) / `## Purpose` (states the reader gain) / `## Reference` / `## Actions`
 - First action: confirm `## Problem` (~10–15 min). `df ship` will not draft until it is confirmed

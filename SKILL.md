@@ -49,6 +49,9 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `SCRIPT_PACK_DIR` | Optional. Root folder for video packs when `deliverable: script`. Set only in gitignored `local.config.md`. Never write the resolved OS path into this repository, examples, or chat. |
 | `TIME_MODE` | Optional. `full-time` (default when missing) sizes each day to hours entered that morning; `part-time` plans from `WEEKLY_CAPACITY`. Change with `df mode`. See `references/mode.md` |
 | `WEEKLY_CAPACITY` | Optional. Part-time block table (days, slot, hours, role). Edit with `df mode capacity` |
+| `WORK_TRACKER_JQL` | Optional. Query for the day job's open items (e.g. a Jira JQL for the current sprint). Empty = no work planning. Read only in part-time `work` blocks (`scripts/work_block.py`) |
+| `WORK_TRACKER_TOOL` | Optional. Name of the tool that runs `WORK_TRACKER_JQL` (an issue-tracker MCP search tool) |
+| `WORK_INDEX_CMD` | Optional. Shell command `df plan` Step 0c runs to rebuild a work index note |
 | `PRIVACY_DENYLIST` | Optional. Regex list checked against drafts before `ship` / `final` / post mirror (employer, client, partner names, ticket keys, internal hosts). Real list only in gitignored config |
 | `POST_MIRROR_DIR` | Optional. Local clone of a public repo that mirrors each published article (`posts/YYYY/YYYY-MM-DD-<slug>.md`). Blank disables mirroring |
 | `CAREER_ROADMAP_FILE` | Optional. Read-only roadmap note whose unchecked items feed `goalDim: career` candidates |
