@@ -247,7 +247,7 @@ Every public deliverable answers a real problem someone else also has. The sourc
 | 解法 / Solution | What the author actually did, and the result so far. A plan alone does not count. `result pending until <date>` is allowed for a draft, never at `df final` |
 | 读者收获 / Reader gain | One sentence: what the reader can do after reading. This is the piece's purpose |
 
-**Who writes it:** `df plan` drafts the six fields from the pair and the day's evidence and marks the section `待确认` / `to confirm`. Only the user confirms, by editing the fields and removing the marker. The pair in the daily note stays verbatim and is never prefilled (SKILL.md rule 7b).
+**Who writes it:** `df plan` drafts the six fields from the pair and the day's evidence and marks the section `待确认` / `to confirm`. Only the user confirms, by editing the fields and removing the marker. The pair in the daily note stays as the user accepted or wrote it (SKILL.md rule 7b).
 
 **Gate (SKILL.md rule 13b):** `df ship` Step 2b and `df final` Step 1 stop when `ps` is missing, the linked pair lacks `problem::` or `solution::`, any field is empty, or the marker is still there. `df final` also stops while 解法 says the result is pending.
 
@@ -470,7 +470,7 @@ Field notes:
 - **`goalDim` is a hard gate.** It must be one of the dimensions the user declared in the `## 维度字典` section of `{{OBJECTIVE_FILE}}` — typically one or two result dimensions plus `leverage` (makes results cheaper or faster) and `capability` (the skill base). This repository does not define the result dimensions; read them from the note. Refuse to create a task file without a valid value.
 - **`goalStep` names the exact ladder cell or month-focus item** it advances, copied verbatim from the objective note. It must contain a number, a date, or a named artifact. A slogan or uncheckable phrase with no number/date/artifact is treated as missing: ask the user which cell, do not invent one.
 - **`deliverable`**: `article` | `script` | `other`. Set by `df plan`. Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
-- **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`; `df done` adds the pair a finished piece of work answers (a list when several).
+- **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`; `df done` adds the pair a finished piece of work answers, and `df review` adds each accepted draft pair to the notes it was drafted from (a req note's link goes on its `-idx` note); a list when several.
 - **`area`**: optional; the area name(s) of the pair(s) in `ps:` (or the area picked when no pair exists yet), so tasks can be counted by area. Set by `df done` (`references/done.md`); a list when several.
 - **`kind`**: `task` for every task note (template default); lets one work index group task notes with other work notes.
 - **`reviewed`**: date string set by `df review` when yesterday's close-out is written. Empty → `df plan` hard-stops. Value is the day review ran.

@@ -124,6 +124,16 @@ class YesterdayWorkTest(unittest.TestCase):
         self.assertEqual(len(done), 1)
         self.assertIn("outline the post", done[0])
 
+    def test_link_note_is_task_itself_or_req_idx(self):
+        req, task = self.rows()
+        self.assertEqual(task["link"], "write-demo-post")
+        self.assertTrue(task["link_note"].endswith("Tasks/New/write-demo-post.md"))
+        self.assertEqual(req["link"], "")  # no req-demo-build-idx.md in the fixture
+        (self.daily / "Tasks" / "Req" / "req-demo-build-idx.md").write_text(IDX, encoding="utf-8")
+        req = self.rows()[0]
+        self.assertEqual(req["link"], "req-demo-build-idx")
+        self.assertEqual(req["area"], "recurring-friction")  # the note's own area wins over the idx area
+
     def test_date_started_counts(self):
         self.assertEqual([r["note"] for r in self.rows(date(2030, 1, 1))], ["req-demo-build"])
 

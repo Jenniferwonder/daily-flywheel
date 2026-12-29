@@ -21,7 +21,9 @@ Evidence is the *why* of the work, in the owner's terms: the `**Goal:**`, `**Out
 Findings, Actual result details and the agent's own lessons are left out on purpose.
 
 Prints a JSON list, one row per note:
-  {"n", "note", "path", "title", "area", "status", "evidence": [str, ...]}
+  {"n", "note", "path", "title", "link_note", "link", "area", "status", "evidence": [str, ...]}
+`link_note` is the Daily-vault note that gets the pair's `ps:` link (a task note itself, or a req
+note's `<stem>-idx.md` under Tasks; "" when none exists), and `link` its wikilink name.
 `area` is the note's `area`, else the area of its `<stem>-idx.md` under Tasks, else its
 `epic_title`, else "". The agent drafts one pair per row from `evidence` only.
 No date -> yesterday. Read-only. Exit code 0, or 2 if the config file is unreadable.
@@ -121,13 +123,17 @@ def title_of(fm, body, stem):
     return m.group(1).strip() if m else stem
 
 
-def idx_area(tasks_dir, stem):
-    for p in tasks_dir.rglob(f"{stem}-idx.md"):
-        try:
-            return scalar(split_note(p.read_text(encoding="utf-8"))[0], "area")
-        except OSError:
-            return None
-    return None
+def idx_note(tasks_dir, stem):
+    return next(iter(sorted(tasks_dir.rglob(f"{stem}-idx.md"))), None)
+
+
+def idx_area(idx):
+    if not idx:
+        return None
+    try:
+        return scalar(split_note(idx.read_text(encoding="utf-8"))[0], "area")
+    except OSError:
+        return None
 
 
 def collect(day, notes_vault, daily_vault, dirs):
@@ -153,8 +159,14 @@ def collect(day, notes_vault, daily_vault, dirs):
             if not ev:  # nothing to draft from, e.g. a linter-only DateModified bump
                 continue
             seen.add(p.resolve())
-            area = scalar(fm, "area") or idx_area(tasks_dir, stem) or scalar(fm, "epic_title") or ""
+            idx = idx_note(tasks_dir, stem)
+            area = scalar(fm, "area") or idx_area(idx) or scalar(fm, "epic_title") or ""
+            # The Daily-vault note whose `ps:` links the pair: the task note itself, or a req
+            # note's index note. "" when a req note has no index note yet.
+            link_note = p if task_note else idx
             rows.append({"note": stem, "path": str(p), "title": title_of(fm, body, stem),
+                         "link_note": str(link_note) if link_note else "",
+                         "link": link_note.stem if link_note else "",
                          "area": area, "status": scalar(fm, "status") or scalar(fm, "ticket_status") or "",
                          "evidence": ev})
     for i, r in enumerate(rows, 1):
