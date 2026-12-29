@@ -49,7 +49,7 @@ Each draft is one generalized pair that is worth something to the user, a person
 - Match, and the draft adds something new (another attempt, a result, a cause, a prevention) → an **Adds to** row that holds the existing pair and only the new part.
 - Match, and nothing new → no row.
 
-Two drafts with the same problem become one row that keeps all their sources. Test every draft against `PRIVACY_DENYLIST` (case-insensitive) before showing it, and reword on a hit.
+Two drafts with the same problem become one row that keeps all their sources. One source whose goal covers several distinct problems (e.g. a set of guards for a list of problems) becomes several rows, one per shared solution: problems one solution fixes share a row, and problems with different solutions don't (decided 2026-12-29). Test every draft against `PRIVACY_DENYLIST` (case-insensitive) before showing it, and reword on a hit.
 
 ## 3. Show and ask
 
