@@ -104,7 +104,7 @@ If the mode is ambiguous:
 
 1. Explicit `df review` / `comment` / `final` / `plan` / `ship` / `ls` wins (parse any date arg for `ship` / `comment` / `final`).
 2. Else if today's `## Actions` is empty → `plan` (after reminding about `review` if the gate would fail).
-3. Else if today's task has no frozen v1 (`## Outcomes`, or the `draft` file in the two-file layout) → `ship`.
+3. Else if today's task has no frozen v1 (`## Outcomes`; in the tracking note in the two-file layout) → `ship`.
 4. Else ask whether they want `comment` or `final`.
 
 Typical day (full-time): `review` → `plan` (task links its problem + solution pair) → confirm `## Problem` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Typical week (part-time): every morning `review` (problem + solution) → `plan` for today's block; weekday evenings build the week's piece; Saturday distribute; Sunday `ship` → `final` → publish + weekly review. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`. Any time: `df harvest` the moment a problem is solved, so the morning review is a one-word "done".

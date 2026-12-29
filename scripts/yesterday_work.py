@@ -13,7 +13,7 @@ Skipped: index notes (`*-idx.md`), monthly ad-hoc notes (`*-adhoc-*`), anything 
 
 In the two-file layout (task_paths.py) a content note's index note also counts: an item ticked that
 day (`✅ <date>`) or a `## Progress` line starting with that date. Its ticked items are added to the
-evidence and its `status` is used. The `drafts` folder is skipped.
+evidence and its `status` is used.
 
 Folders scanned:
   - every folder in REVIEW_DRAFT_DIRS (comma-separated; relative to NOTES_VAULT, or absolute);
@@ -167,7 +167,7 @@ def collect(day, notes_vault, daily_vault, dirs, layout=None):
         for p in sorted(folder.rglob("*.md")):
             stem = p.stem
             if (stem.endswith("-idx") or "-adhoc-" in stem or "Archive" in p.parts
-                    or (two and p.parent.name == "drafts") or p.resolve() in seen):
+                    or p.resolve() in seen):
                 continue
             try:
                 fm, body = split_note(p.read_text(encoding="utf-8"))

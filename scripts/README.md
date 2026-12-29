@@ -83,7 +83,7 @@ python3 -I scripts/check_pair.py "$DAILY_VAULT/Tasks/New/Backlog/cpe-demo.md" --
 ```
 
 **Hard gate (optional):** a Claude Code `PreToolUse` hook on `Edit|Write|MultiEdit` can run
-it on the edited text whenever an edit changes a task's `## Outcomes` or writes its `drafts/<slug>-v1.md`, and deny the edit on a
+it on the edited text whenever an edit changes a task's `## Outcomes`, and deny the edit on a
 non-zero exit. That turns the prose gate into a hook the agent cannot skip.
 
 ## `done_targets.py`

@@ -411,7 +411,7 @@ A task has a **tracking note** (what is its state, what is next) and a **content
 python3 -I scripts/task_paths.py "<task name, wikilink, or path of any of its files>"
 ```
 
-It prints `layout`, `tracking`, `content`, `draft`, `template` and which of them exist. In the `single` layout `tracking` and `content` are the same path and `draft` is empty. A task file that still exists under `Tasks\New` resolves as `single` even when the keys are set, so old and new tasks work side by side.
+It prints `layout`, `tracking`, `content`, `template` and which of them exist. In the `single` layout `tracking` and `content` are the same path. A task file that still exists under `Tasks\New` resolves as `single` even when the keys are set, so old and new tasks work side by side.
 
 Every mode names task parts by their single-file place (`task ## Outcomes`, `task ## Review`, "the task frontmatter"). In the `two-file` layout read and write them here instead:
 
@@ -421,8 +421,8 @@ Every mode names task parts by their single-file place (`task ## Outcomes`, `tas
 | `## Problem` (six fields) and `## Purpose` | content note `## Problem & goal` → `### Goal` |
 | `## Reference` | content note `## Ref` (table rows, or bullets under the table) |
 | `## Actions` | tracking note `## Actions` |
-| `## Outcomes`: frozen v1 of an article or script | the `draft` file, plus a `shipped` row in the content note's `## Ref` that links it. "Outcomes v1 exists" means the `draft` file exists |
-| `## Outcomes`: `终稿路径:` / `配图目录:` / repo link | content note `## Ref`, `shipped` row (with its state: draft / final / published) |
+| `## Outcomes`: frozen v1 of an article or script | tracking note `## Outcomes`, the only copy. It is always the **last** section and runs to the end of the file, because an article has its own `##` headings; insert `## Actions` and `## Progress` text above it. `df final` compares it with the final file, which the content note's `## Ref` links |
+| `## Outcomes`: `终稿路径:` / `配图目录:` / repo link | content note `## Ref`, `shipped` row (with its state: working / final / published) |
 | `## Outcomes`: any other result | content note `## Results`, under `### <date> <topic>` |
 | `## Review`: feedback numbers | content note `## Impact`, `Content:` bullet |
 | `## Review`: `ToImprove::` | tracking note `## Actions`, one open checkbox each, starting with `ToImprove::` |

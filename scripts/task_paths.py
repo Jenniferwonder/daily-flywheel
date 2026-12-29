@@ -6,14 +6,14 @@ Usage:
 
 <task> is a task name, a wikilink, or a path to any of its files. With no <task>, only the layout is
 printed. Prints one JSON object:
-  {"layout": "single" | "two-file", "name", "tracking", "content", "draft", "template", "exists": {...}}
+  {"layout": "single" | "two-file", "name", "tracking", "content", "template", "exists": {...}}
 
 Layout (references/conventions.md **Task layout**):
   single    TASK_NOTES_DIR or TASK_INDEX_DIR is empty. One file in {{DAILY_VAULT}}/Tasks/New holds
-            everything: tracking == content, and the frozen v1 draft stays in `## Outcomes` (draft "").
-  two-file  Both are set. tracking = <TASK_INDEX_DIR>/<name>-idx.md, content = <TASK_NOTES_DIR>/<name>.md,
-            draft = <TASK_NOTES_DIR>/drafts/<slug>-v1.md. <name> starts with TASK_NOTE_PREFIX (may be
-            empty) and <slug> is <name> without it.
+            everything: tracking == content.
+  two-file  Both are set. tracking = <TASK_INDEX_DIR>/<name>-idx.md, content = <TASK_NOTES_DIR>/<name>.md.
+            <name> starts with TASK_NOTE_PREFIX (may be empty). The frozen v1 draft is the tracking
+            note's last section, `## Outcomes`.
 A task file that still exists under Tasks/New resolves as single in either layout, so both can be used
 side by side. An index note whose content note lives in another folder is followed through its
 `source_path` (relative to NOTES_VAULT). Read-only. Exit 0, or 2 when the config is unreadable.
@@ -82,27 +82,22 @@ class Layout:
         one = given if given.is_file() else None
         if self.two_file:
             base = stem[:-len(IDX)] if stem.endswith(IDX) else stem
-            in_drafts = given.parent.name == "drafts" and base.endswith("-v1")
-            if in_drafts:
-                base = base[:-3]
             known = [n for n in (base, self.prefix + base)
                      if (self.index_dir / f"{n}{IDX}.md").is_file() or (self.notes_dir / f"{n}.md").is_file()]
-            single = None if stem.endswith(IDX) or in_drafts else self._single(stem)
-            outside = one and not stem.endswith(IDX) and not in_drafts and one.resolve().parent != self.notes_dir.resolve()
+            single = None if stem.endswith(IDX) else self._single(stem)
+            outside = one and not stem.endswith(IDX) and one.resolve().parent != self.notes_dir.resolve()
             if known and not single:
                 return self._two(known[0])
             if not single and not outside:
                 return self._two(base if base.startswith(self.prefix) else self.prefix + base)
             one = single or one
         one = one or self._single(stem) or (self.daily or Path(".")) / SINGLE_DIR / "Backlog" / f"{stem}.md"
-        return {"layout": "single", "name": stem, "tracking": one, "content": one, "draft": None}
+        return {"layout": "single", "name": stem, "tracking": one, "content": one}
 
     def _two(self, name):
         tracking = self.index_dir / f"{name}{IDX}.md"
-        slug = name[len(self.prefix):] if self.prefix and name.startswith(self.prefix) else name
         return {"layout": "two-file", "name": name, "tracking": tracking,
-                "content": self._content_for(name, tracking),
-                "draft": self.notes_dir / "drafts" / f"{slug}-v1.md"}
+                "content": self._content_for(name, tracking)}
 
 
 def load(config=SKILL_DIR / "local.config.md", daily_vault=None):
@@ -127,7 +122,7 @@ def main(argv=None):
     if a.task:
         r = lay.resolve(a.task)
         out = {k: (str(v) if v else "") for k, v in r.items()}
-        out["exists"] = {k: bool(r[k] and Path(r[k]).is_file()) for k in ("tracking", "content", "draft")}
+        out["exists"] = {k: bool(r[k] and Path(r[k]).is_file()) for k in ("tracking", "content")}
     out["template"] = str(lay.template) if lay.template else ""
     print(json.dumps(out, ensure_ascii=False))
     return 0

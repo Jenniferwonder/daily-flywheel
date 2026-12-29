@@ -83,7 +83,7 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 
 ## Step 3 — Calibrate (article and script)
 
-1. Diff frozen `## Outcomes` v1 (two-file: the `draft` file) against the export-path file (script: same if v1 exists; if Outcomes has no prose body, skip with one line).
+1. Diff frozen `## Outcomes` v1 (two-file: the tracking note's `## Outcomes`, to the end of that file) against the export-path file (script: same if v1 exists; if Outcomes has no prose body, skip with one line).
 2. Derive **at most 5** executable rewrite rules (not an essay). Rules must stay abstract — **no private goal totals, account names, or ladder thresholds** in `local.article.memory.md`.
 3. Append to `local.article.memory.md` with today's date, each rule prefixed with a language tag: `[zh]` or `[en]` when the rule depends on that language (title idioms, punctuation, word choice), `[all]` when it is about structure, evidence, or voice. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
 4. Tell the user they may edit or delete rules in that gitignored file.

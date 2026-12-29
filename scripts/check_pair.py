@@ -165,7 +165,10 @@ def problem_fields(text, heading="Problem"):
 def check(note_path, vault, public=False, layout=None):
     task = layout.resolve(note_path) if layout and layout.two_file else None
     two = bool(task) and task["layout"] == "two-file"
-    text = Path(task["tracking"] if two else note_path).read_text(encoding="utf-8").replace("\r\n", "\n")
+    # An index note given by path is read from there: a hook passes a temp copy of the edited text.
+    given = Path(note_path)
+    own = not two or (given.name == task["tracking"].name and given.is_file())
+    text = (given if own else task["tracking"]).read_text(encoding="utf-8").replace("\r\n", "\n")
     refs = fm_values(frontmatter(text), "ps")
     if not refs:
         res = {"ok": False, "status": "none", "reasons": ["ps: is empty"], "pairs": []}

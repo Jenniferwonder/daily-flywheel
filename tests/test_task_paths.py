@@ -82,15 +82,14 @@ class ResolveTest(Base):
         self.assertFalse(self.single.two_file)
         self.assertFalse(tp.Layout(self.cfg_text + "TASK_INDEX_DIR: Tasks/Idx\nTASK_NOTES_DIR:\n").two_file)
         r = self.single.resolve("old")
-        self.assertEqual((r["layout"], r["tracking"], r["content"], r["draft"]), ("single", self.old, self.old, None))
+        self.assertEqual((r["layout"], r["tracking"], r["content"]), ("single", self.old, self.old))
         self.assertEqual(self.single.resolve("new-one")["tracking"].name, "new-one.md")
 
     def test_any_file_of_a_two_file_task_resolves_to_the_same_paths(self):
-        draft = self.notes / "work" / "drafts" / "demo-v1.md"
-        for ref in ("demo", "post-demo", "post-demo-idx", "[[post-demo-idx|demo]]", self.idx, self.content, draft):
+        for ref in ("demo", "post-demo", "post-demo-idx", "[[post-demo-idx|demo]]", self.idx, self.content):
             r = self.two.resolve(ref)
-            self.assertEqual((r["layout"], r["name"], r["tracking"], r["content"], r["draft"]),
-                             ("two-file", "post-demo", self.idx, self.content, draft), ref)
+            self.assertEqual((r["layout"], r["name"], r["tracking"], r["content"]),
+                             ("two-file", "post-demo", self.idx, self.content), ref)
 
     def test_new_task_gets_the_prefix_once(self):
         for ref in ("fresh", "post-fresh"):
@@ -122,7 +121,18 @@ class CheckPairTest(Base):
         self.assertEqual(cp.check(self.content, self.daily, False, self.two)["status"], "none")
 
 
+    def test_an_edited_copy_of_the_index_note_is_checked_not_the_saved_one(self):
+        self.w(self.idx, INDEX.replace(PS, ""))
+        copy = self.w(Path(self.tmp.name) / "edit" / self.idx.name, INDEX)
+        self.assertTrue(cp.check(copy, self.daily, True, self.two)["ok"])
+
+
 class DoneTargetsTest(Base):
+    def test_frozen_draft_headings_do_not_leak_into_actions(self):
+        self.w(self.idx, INDEX + "\n## Outcomes\n\n# Demo\n\n## Actions\n\n- [ ] a box quoted in the article\n")
+        t = dt.collect(self.daily, "2030-01-03", layout=self.two)["tasks"][0]
+        self.assertEqual(t["open_actions"], ["write the outline"])
+
     def test_index_notes_listed_only_in_two_file(self):
         names = lambda lay: [t["title"] for t in dt.collect(self.daily, "2030-01-03", layout=lay)["tasks"]]
         self.assertEqual(names(self.single), ["old"])
@@ -146,9 +156,8 @@ class YesterdayWorkTest(Base):
         self.assertIn("Done: [x] pick the topic ✅ 2030-01-02", r["evidence"])
         self.assertTrue(r["evidence"][0].startswith("Context: Cut the demo build"))
 
-    def test_progress_line_counts_and_drafts_are_skipped(self):
+    def test_progress_line_counts(self):
         self.w(self.idx, INDEX + "\n- 2030-01-05: 1.5 h, outline done\n")
-        self.w(self.notes / "work" / "drafts" / "demo-v1.md", "---\nDateStarted: 2030-01-05\n---\n## Goal\n\nx\n")
         self.assertEqual([r["note"] for r in self.rows(self.two, date(2030, 1, 5))], ["post-demo"])
 
 
@@ -159,7 +168,7 @@ class CliTest(Base):
         with contextlib.redirect_stdout(out):
             self.assertEqual(tp.main(["old", "--config", str(cfg)]), 0)
         r = json.loads(out.getvalue())
-        self.assertEqual((r["layout"], r["draft"], r["exists"]["content"]), ("single", "", True))
+        self.assertEqual((r["layout"], r["exists"]["content"]), ("single", True))
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(tp.main(["--config", "/nope.md"]), 2)
 
