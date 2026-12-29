@@ -9,6 +9,8 @@ Read-only. Prints one JSON object:
   today:  {"date", "note"}  vault-relative path of today's daily note (without .md), or null
   tasks:  open task notes (status not Done) under <tasks-dir>/Backlog and <tasks-dir>/Todo:
           {"path", "title", "status", "tags", "ps", "area", "open_actions", "linked_today"}
+          In the two-file layout (task_paths.py), also every open index note in TASK_INDEX_DIR;
+          `path` is then the tracking note, which holds status, ps, area and actions.
   pairs:  every problem + solution pair that has a block ID:
           {"ref", "date", "block", "area", "problem", "has_solution", "share"}
           `ref` is the value to put in a task's `ps:` ("[[<path>#^<block>|<date>]]")
@@ -26,6 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import task_paths  # noqa: E402
 from check_pair import fm_values, frontmatter, read_config_key  # noqa: E402
 
 DONE_STATUS = "Done"
@@ -78,23 +81,21 @@ def linked_task_names(note_text):
     return names
 
 
-def tasks(vault, tasks_dir, today_links):
+def tasks(vault, tasks_dir, today_links, index_notes=()):
     out = []
-    for sub in TASK_SUBDIRS:
-        d = Path(vault) / tasks_dir / sub
-        if not d.is_dir():
-            continue
-        for p in sorted(d.glob("*.md")):
+    folders = [Path(vault) / tasks_dir / sub for sub in TASK_SUBDIRS]
+    for files in [sorted(d.glob("*.md")) for d in folders if d.is_dir()] + [index_notes]:
+        for p in files:
             text = read(p)
             fm = frontmatter(text)
             status = (fm_values(fm, "status") or [""])[0]
             status = LEGACY_STATUS.get(status, status)
-            if status == DONE_STATUS:
+            if status == DONE_STATUS or fm_values(fm, "source_missing"):
                 continue
             actions = section(text, "Actions")
             out.append({
                 "path": rel(vault, p),
-                "title": (fm_values(fm, "title") or [p.stem])[0],
+                "title": (fm_values(fm, "source_title") or fm_values(fm, "title") or [p.stem])[0],
                 "status": status,
                 "tags": fm_values(fm, "tags"),
                 "ps": fm_values(fm, "ps"),
@@ -143,13 +144,13 @@ def areas(vault, areas_file, pair_list):
             for i, a in enumerate(fm_values(fm, "areas"), 1) if a not in retired]
 
 
-def collect(vault, date, tasks_dir="Tasks/New", areas_file="Daily/ref-ps-pair-areas.md"):
+def collect(vault, date, tasks_dir="Tasks/New", areas_file="Daily/ref-ps-pair-areas.md", layout=None):
     today = find_today(vault, date)
     links = linked_task_names(read(today)) if today else set()
     pair_list = pairs(vault)
     return {
         "today": {"date": date, "note": rel(vault, today) if today else None},
-        "tasks": tasks(vault, tasks_dir, links),
+        "tasks": tasks(vault, tasks_dir, links, layout.index_notes() if layout else ()),
         "pairs": pair_list,
         "areas": areas(vault, areas_file, pair_list),
     }
@@ -162,13 +163,14 @@ def main(argv=None):
     ap.add_argument("--today", default=_date.today().isoformat())
     ap.add_argument("--tasks-dir", default="Tasks/New")
     ap.add_argument("--areas-file")
+    ap.add_argument("--config", default=str(task_paths.SKILL_DIR / "local.config.md"))
     a = ap.parse_args(argv)
-    vault = a.daily_vault or read_config_key("DAILY_VAULT")
+    vault = a.daily_vault or read_config_key("DAILY_VAULT", a.config)
     if not vault:
         print(json.dumps({"error": "DAILY_VAULT not set"}))
         return 2
-    areas_file = a.areas_file or read_config_key("PAIR_AREAS_FILE") or "Daily/ref-ps-pair-areas.md"
-    print(json.dumps(collect(vault, a.today, a.tasks_dir, areas_file), ensure_ascii=False))
+    areas_file = a.areas_file or read_config_key("PAIR_AREAS_FILE", a.config) or "Daily/ref-ps-pair-areas.md"
+    print(json.dumps(collect(vault, a.today, a.tasks_dir, areas_file, task_paths.load(a.config, vault)), ensure_ascii=False))
     return 0
 
 

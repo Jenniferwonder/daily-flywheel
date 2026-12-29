@@ -4,6 +4,8 @@ One round of first-reader critique on the **hand-edited working copy**. Optional
 
 User-facing strings: `references/i18n.md` (`final.q_is_final`, `comment.labels`, `comment.score_advisory`, `comment.scorecard`, `final.not_final_stop`). Craft checklist: `references/article-craft.md`.
 
+Task parts (`## Outcomes`, `## Review`, frontmatter, …) are named by their single-file place; when `scripts/task_paths.py` says `two-file`, use the map in `conventions.md` **Task layout**.
+
 ## Step −1 — Resolve target day
 
 Same rule as `df ship` (`conventions.md` **Target day**): `df comment [date]`; default calendar today. Announce `shared.target_announce`. Stop on `shared.target_missing`.

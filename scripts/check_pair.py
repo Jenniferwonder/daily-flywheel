@@ -13,6 +13,9 @@ Accepted `ps:` values (a string or a YAML list of strings):
   [[<daily path>|alias]]               legacy day-level link; passes only when that day
                                        holds exactly one pair (status "day-level")
 
+In the two-file layout (task_paths.py), <note.md> may be any file of the task: `ps:` is read from its
+tracking note and the six fields from the content note's `## Problem & goal`.
+
 A pair is a list item holding both `problem::` and `solution::` (inline fields).
 `--public` also requires the six `## Problem` fields and no `待确认` / `to confirm` marker
 (SKILL.md rule 13b, conventions.md **Problem link**).
@@ -26,6 +29,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import task_paths  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 
@@ -141,10 +147,10 @@ def check_ref(vault, raw):
     return {"ref": raw, "status": "day-level"}
 
 
-def problem_fields(text):
-    m = re.search(r"^## Problem\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+def problem_fields(text, heading="Problem"):
+    m = re.search(rf"^## {re.escape(heading)}\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not m:
-        return ["## Problem section missing"]
+        return [f"## {heading} section missing"]
     sec = m.group(1)
     missing = []
     for zh, en in SIX_FIELDS:
@@ -156,8 +162,10 @@ def problem_fields(text):
     return missing
 
 
-def check(note_path, vault, public=False):
-    text = Path(note_path).read_text(encoding="utf-8").replace("\r\n", "\n")
+def check(note_path, vault, public=False, layout=None):
+    task = layout.resolve(note_path) if layout and layout.two_file else None
+    two = bool(task) and task["layout"] == "two-file"
+    text = Path(task["tracking"] if two else note_path).read_text(encoding="utf-8").replace("\r\n", "\n")
     refs = fm_values(frontmatter(text), "ps")
     if not refs:
         res = {"ok": False, "status": "none", "reasons": ["ps: is empty"], "pairs": []}
@@ -170,7 +178,11 @@ def check(note_path, vault, public=False):
         res = {"ok": bool(good) and not bad, "status": status,
                "reasons": [p["reason"] for p in bad], "pairs": pairs}
     if public and res["ok"]:
-        missing = problem_fields(text)
+        if two:
+            content = Path(task["content"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+            missing = problem_fields(content, "Problem & goal")
+        else:
+            missing = problem_fields(text)
         if missing:
             res.update(ok=False, status="problem-fields", reasons=missing)
     return res
@@ -181,15 +193,17 @@ def main(argv=None):
     ap.add_argument("notes", nargs="+")
     ap.add_argument("--daily-vault")
     ap.add_argument("--public", action="store_true")
+    ap.add_argument("--config", default=str(SKILL_DIR / "local.config.md"))
     a = ap.parse_args(argv)
-    vault = a.daily_vault or read_config_key("DAILY_VAULT")
+    vault = a.daily_vault or read_config_key("DAILY_VAULT", a.config)
     if not vault:
         print(json.dumps({"ok": False, "status": "config", "reasons": ["DAILY_VAULT not set"]}))
         return 2
+    layout = task_paths.load(a.config, vault)
     ok = True
     for note in a.notes:
         try:
-            res = check(note, vault, a.public)
+            res = check(note, vault, a.public, layout)
         except OSError as e:
             res = {"ok": False, "status": "broken", "reasons": [str(e)], "pairs": []}
         ok = ok and res["ok"]

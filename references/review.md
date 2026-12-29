@@ -6,6 +6,8 @@ Closes out **yesterday** before any morning planning. Owns the daily problem + s
 
 User-facing strings: `references/i18n.md` keys under `## review` for `UI_LANG`.
 
+Task parts (`## Outcomes`, `## Review`, frontmatter, …) are named by their single-file place; when `scripts/task_paths.py` says `two-file`, use the map in `conventions.md` **Task layout**.
+
 Read, in this order:
 
 1. `local.config.md` (vault paths, `PUBLISH_SLOTS`)
@@ -64,8 +66,8 @@ If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（�
 
 Skip this step when there is no yesterday main task. Otherwise write **only** into yesterday's main task (items the user skipped are simply left out):
 
-- 完成率 / 耗时偏差 / 一句话自评 / `ToImprove::`
-- Feedback numbers verbatim (first 7 days: say `review.feedback_no_analysis`; no trend argument until day 8+)
+- 完成率 / 耗时偏差 / 一句话自评 / `ToImprove::` (two-file: tracking note `## Progress`; each `ToImprove::` becomes an open box in its `## Actions`)
+- Feedback numbers verbatim (two-file: content note `## Impact`; first 7 days: say `review.feedback_no_analysis`; no trend argument until day 8+)
 - Publish-link notes (if any)
 - Prose in `UI_LANG`; keep field labels (`ToImprove::`, etc.) per conventions
 

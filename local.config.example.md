@@ -109,6 +109,19 @@ WORK_INDEX_CMD:
 REVIEW_DRAFT_DIRS:
 # e.g. projects/req, notes/req
 
+# Optional. Two-file task layout: a tracking note (status, actions, progress) in the
+# daily vault and a content note (sources, goal, outcomes, impact) elsewhere. Needs
+# the first two; blank = one file per task in Tasks/New. See references/conventions.md
+# "Task layout". Examples are invented.
+TASK_NOTES_DIR:
+# e.g. work/posts          (relative to NOTES_VAULT, or absolute)
+TASK_INDEX_DIR:
+# e.g. Tasks/Index         (relative to DAILY_VAULT)
+TASK_NOTE_PREFIX:
+# e.g. post-
+TASK_NOTE_TEMPLATE:
+# e.g. templates/post.md   (relative to NOTES_VAULT)
+
 # Optional. Case-insensitive regexes that must never appear in public drafts
 # (employer / client / partner names, ticket-key patterns, internal hosts).
 # Checked before df ship v1, df final, and the post mirror. Keep the real list

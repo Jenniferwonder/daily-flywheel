@@ -66,8 +66,8 @@ Always say one line at start: `Target day: YYYY-MM-DD` (`shared.target_announce`
 
 | Vault | Placeholder | Role |
 |-------|-------------|------|
-| Daily | `{{DAILY_VAULT}}` | All flywheel state: daily notes, tasks, projects, output. Everything this skill writes goes here. |
-| Notes | `{{NOTES_VAULT}}` | An existing body of technical notes. **Read-only for this skill.** Used only to avoid recommending a topic already written. Optional — skip dedup if unset. |
+| Daily | `{{DAILY_VAULT}}` | All flywheel state: daily notes, tasks, projects, output. Everything this skill writes goes here, except the folders named in the next row. |
+| Notes | `{{NOTES_VAULT}}` | An existing body of technical notes. **Read-only for this skill**, except `STUDY_CARDS_DIR` and `TASK_NOTES_DIR` when they are set. Used only to avoid recommending a topic already written. Optional — skip dedup if unset. |
 
 ## Study mode (optional)
 
@@ -374,7 +374,9 @@ SORT modified ASC
 ```
 ````
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions`; the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), as the user accepted, edited or wrote them (`pairs.md`), one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-<area>-YYYYMMDD` (`pairs.md` 5) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+In the two-file layout (**Task layout**), the `问题与解法` query reads `FROM "Tasks/New" OR "<TASK_INDEX_DIR>"`.
+
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions` (its tracking note, **Task layout**); the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), as the user accepted, edited or wrote them (`pairs.md`), one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-<area>-YYYYMMDD` (`pairs.md` 5) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -399,7 +401,40 @@ The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos li
 
 **A live Obsidian instance rewrites agent edits.** Linter strips trailing whitespace after empty YAML values; `update-time-on-edit` rewrites `DateModified`. A one-line change can show up as a twenty-line diff. This is normal, not corruption.
 
+## Task layout (one file or two)
+
+A task has a **tracking note** (what is its state, what is next) and a **content note** (why, sources, outcomes, value). By default they are the same file, the task file below. When `TASK_NOTES_DIR` and `TASK_INDEX_DIR` are both set in `local.config.md`, they are two files, usually in two vaults, and no fact is kept in both.
+
+**Resolve paths with the script; never build them by hand:**
+
+```bash
+python3 -I scripts/task_paths.py "<task name, wikilink, or path of any of its files>"
+```
+
+It prints `layout`, `tracking`, `content`, `draft`, `template` and which of them exist. In the `single` layout `tracking` and `content` are the same path and `draft` is empty. A task file that still exists under `Tasks\New` resolves as `single` even when the keys are set, so old and new tasks work side by side.
+
+Every mode names task parts by their single-file place (`task ## Outcomes`, `task ## Review`, "the task frontmatter"). In the `two-file` layout read and write them here instead:
+
+| Single-file place | Two-file place |
+|---|---|
+| Frontmatter: `status`, `DateDone`, `reviewed`, `commented`, `ps`, `goalDim`, `goalStep`, `deliverable`, `lang`, sprint / points, `PUBLISH_SLOTS` keys | tracking note frontmatter. **Never** write a status or finish date into the content note |
+| `## Problem` (six fields) and `## Purpose` | content note `## Problem & goal` → `### Goal` |
+| `## Reference` | content note `## Ref` (table rows, or bullets under the table) |
+| `## Actions` | tracking note `## Actions` |
+| `## Outcomes`: frozen v1 of an article or script | the `draft` file, plus a `shipped` row in the content note's `## Ref` that links it. "Outcomes v1 exists" means the `draft` file exists |
+| `## Outcomes`: `终稿路径:` / `配图目录:` / repo link | content note `## Ref`, `shipped` row (with its state: draft / final / published) |
+| `## Outcomes`: any other result | content note `## Results`, under `### <date> <topic>` |
+| `## Review`: feedback numbers | content note `## Impact`, `Content:` bullet |
+| `## Review`: `ToImprove::` | tracking note `## Actions`, one open checkbox each, starting with `ToImprove::` |
+| `## Review`: everything else (completion, elapsed time, self-rating, `comment:` score, pending markers) | tracking note `## Progress`, one line per entry: `- YYYY-MM-DD: <text>` |
+
+Create a missing section in place. Links to a task (`- task::`, `- 任务：[[…]]`) point at its **tracking note**.
+
+**New task in the two-file layout:** name it `<TASK_NOTE_PREFIX><prefix>-<slug>`. (1) Copy `template` to `content` (when it is empty, create the sections in the table) and fill it. (2) Run `WORK_INDEX_CMD` when set; it may create the tracking note. (3) If the tracking note still does not exist, create it with the frontmatter below and `## Actions` / `## Progress`. (4) Fill its frontmatter and actions. A key that `WORK_INDEX_CMD` syncs from the content note (such as `area`) is set in the content note only.
+
 ## Task file
+
+The single-file layout. For two files, see **Task layout** above.
 
 Path: `{{DAILY_VAULT}}\Tasks\New\Backlog\<prefix>-<slug>.md`
 Source template: `{{DAILY_VAULT}}\Templates\tp-task.md`

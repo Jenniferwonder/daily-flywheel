@@ -160,7 +160,8 @@ cp local.config.example.md local.config.md
 | `PUBLISH_SLOTS` | Frontmatter keys that store publish URLs, comma-separated, in the order you want to be asked |
 | `HOT_TOPICS_FILE` | Last-7-day URL-backed topics note (gitignored). Defaults to `local.hot-topics.md` |
 | `EXTRA_ARCHETYPES` | Optional private candidate rows that never enter the open docs |
-| `STUDY_CARDS_DIR` | Optional. `df study` cards + theme-note directory (the only write-allowed `NOTES_VAULT` exception); blank disables study |
+| `STUDY_CARDS_DIR` | Optional. `df study` cards + theme-note directory (a write-allowed `NOTES_VAULT` exception, like `TASK_NOTES_DIR`); blank disables study |
+| `TASK_NOTES_DIR` / `TASK_INDEX_DIR` | Optional two-file task layout: content notes (goal, sources, outcomes, impact) and tracking notes (status, actions, progress). Both blank = one file per task. Also `TASK_NOTE_PREFIX`, `TASK_NOTE_TEMPLATE` |
 | `STUDY_DECK_PREFIX` | Optional. Anki deck prefix, e.g. `AI-Engineering` |
 | `STUDY_TYPES` | Optional. Supported learning kinds: `book, tutorial, codebase, video`; extensible |
 

@@ -161,7 +161,7 @@ Present the table, wait for a choice (or user-named alternative with goalDim + g
 
 ## Step 6 — Write the plan
 
-Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
+Create `Tasks\New\Backlog\<prefix>-<slug>.md`. In the two-file layout (`python3 -I scripts/task_paths.py` prints `"layout": "two-file"`), create the content note and the tracking note instead, and put each part below where the map in `conventions.md` **Task layout** says:
 
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | other`

@@ -31,7 +31,7 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 |-----|---------|
 | `ROOT_DIR` | Parent directory shared by the vaults, used to expand the two below |
 | `DAILY_VAULT` | Vault holding daily notes, tasks, and projects. Everything this skill writes goes here. Defaults to `{{ROOT_DIR}}/Daily` |
-| `NOTES_VAULT` | Optional second vault of existing notes, read-only, used only for dedup. Defaults to `{{ROOT_DIR}}/Notes` |
+| `NOTES_VAULT` | Optional second vault of existing notes, read-only, used only for dedup (`STUDY_CARDS_DIR` and `TASK_NOTES_DIR` are the write-allowed exceptions). Defaults to `{{ROOT_DIR}}/Notes` |
 | `OWNER` | Value written into the `owner` frontmatter field |
 | `LANGUAGE` | Fallback reply language `zh` \| `en` (default `zh`), used only when the conversation gives no language signal. Replies follow the user's prompt language (`UI_LANG`, see `references/conventions.md` **Reply language**) |
 | `OBJECTIVE_FILE` | Path, relative to `DAILY_VAULT`, of the north-star objective note holding the goal, its milestones, and the year/month/week focus |
@@ -42,7 +42,7 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `HOT_TOPICS_FILE` | Optional gitignored markdown of last-7-day sourced topics for `df plan`. Defaults to `local.hot-topics.md` in this skill directory |
 | `CODESPACE_DIR` | Local clone root for third-party repos. **Always** clone here (never elsewhere). |
 | `TRENDRADAR_DIR` | Path of the [TrendRadar](https://github.com/sansan0/TrendRadar) clone. Defaults to `{{CODESPACE_DIR}}/TrendRadar`. Used by `df plan` hot-topic refresh. |
-| `STUDY_CARDS_DIR` | Optional. Write-allowed dir for study cards + theme note (sole exception to read-only `NOTES_VAULT`). Blank disables `df study`. |
+| `STUDY_CARDS_DIR` | Optional. Write-allowed dir for study cards + theme note (an exception to read-only `NOTES_VAULT`). Blank disables `df study`. |
 | `STUDY_DECK_PREFIX` | Optional. Anki deck prefix for study cards, e.g. `AI-Engineering`. |
 | `STUDY_TYPES` | Optional. Comma list of supported learning kinds: `book, tutorial, codebase, video`. Extend by editing this key. |
 | `SCRIPT_STYLE_PATH` | Optional. Distilled **video** house style for `df ship` when `deliverable: script`. Absolute path. Blank → script ship refuses. Never read this on article days. |
@@ -53,6 +53,10 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `WORK_TRACKER_JQL` | Optional. Query for the day job's open items (e.g. a Jira JQL for the current sprint). Empty = no work planning. Read only in part-time `work` blocks (`scripts/work_block.py`) |
 | `WORK_TRACKER_TOOL` | Optional. Name of the tool that runs `WORK_TRACKER_JQL` (an issue-tracker MCP search tool) |
 | `WORK_INDEX_CMD` | Optional. Shell command `df plan` Step 0c runs to rebuild a work index note |
+| `TASK_NOTES_DIR` | Optional, with `TASK_INDEX_DIR`. Folder for task **content notes**, relative to `NOTES_VAULT` or absolute; write-allowed. Both set = two-file task layout; either blank = one file per task in `Tasks/New` (`references/conventions.md` **Task layout**) |
+| `TASK_INDEX_DIR` | Optional. Folder for task **tracking notes** (`<name>-idx.md`: status, dates, actions, progress), relative to `DAILY_VAULT` |
+| `TASK_NOTE_PREFIX` | Optional. File-name prefix of two-file tasks, e.g. `post-` |
+| `TASK_NOTE_TEMPLATE` | Optional. Template copied for a new content note, relative to `NOTES_VAULT` |
 | `PRIVACY_DENYLIST` | Optional. Regex list checked against drafts before `ship` / `final` / post mirror (employer, client, partner names, ticket keys, internal hosts). Real list only in gitignored config |
 | `POST_MIRROR_DIR` | Optional. Local clone of a public repo that mirrors each published article (`posts/YYYY/YYYY-MM-DD-<slug>.md`). Blank disables mirroring |
 | `CAREER_ROADMAP_FILE` | Optional. Read-only roadmap note whose unchecked items feed `goalDim: career` candidates |
@@ -100,7 +104,7 @@ If the mode is ambiguous:
 
 1. Explicit `df review` / `comment` / `final` / `plan` / `ship` / `ls` wins (parse any date arg for `ship` / `comment` / `final`).
 2. Else if today's `## Actions` is empty → `plan` (after reminding about `review` if the gate would fail).
-3. Else if today's task has no `## Outcomes` v1 → `ship`.
+3. Else if today's task has no frozen v1 (`## Outcomes`, or the `draft` file in the two-file layout) → `ship`.
 4. Else ask whether they want `comment` or `final`.
 
 Typical day (full-time): `review` → `plan` (task links its problem + solution pair) → confirm `## Problem` → work → `ship` → hand-edit → optional `comment` → `final` → publish → next morning `review`. Typical week (part-time): every morning `review` (problem + solution) → `plan` for today's block; weekday evenings build the week's piece; Saturday distribute; Sunday `ship` → `final` → publish + weekly review. Study day: `review` → `plan` → study (questions given upfront → read → answers) → confirm cards → next morning `review`. Backfill: `df ship yesterday` then `df comment yesterday` / `df final yesterday`. Any time: `df harvest` the moment a problem is solved, so the morning review is a one-word "done".
@@ -122,6 +126,6 @@ Typical day (full-time): `review` → `plan` (task links its problem + solution 
 9. **Edit in place, additively.** Preserve existing content; fill empty sections rather than rewriting files.
 10. **Feedback numbers are recorded, not trend-analyzed, for the first 7 days.** Auto-checking a ladder when a threshold is met is allowed. Optimization proposals in `df review` may use controllable process signals from day one; engagement *trends* unlock on day 8+.
 11. **Privacy.** Goal text, ladder thresholds, baselines, Latest Snapshot totals, and account names stay in the vault / gitignored configs. Open-source skill files and public README examples use placeholders only.
-12. **Study is optional and card-writing is gated.** `df study` runs only on request. Cards are drafted, confirmed with the user, then written to `STUDY_CARDS_DIR` (the only write exception to read-only `NOTES_VAULT`). Cards are internal review material — no goal numbers, no counters. Articles must rephrase card content; citation goes at the end, never inline pasted cards.
+12. **Study is optional and card-writing is gated.** `df study` runs only on request. Cards are drafted, confirmed with the user, then written to `STUDY_CARDS_DIR` (a write exception to read-only `NOTES_VAULT`). Cards are internal review material — no goal numbers, no counters. Articles must rephrase card content; citation goes at the end, never inline pasted cards.
 13. **Articles are manual-ship and topic-gated.** `df ship` runs only on explicit user request — no mode auto-triggers article generation. Before drafting an article body: brainstorm the topic (use the `brainstorming` skill when available) → confirm; build the outline (use the `writing-assistant` skill when available) → confirm; only then write v1. Both gates are hard; no multi-draft fishing.
 13b. **Public output is problem-first.** Every public deliverable (`article`, `script`, and `other` when it is a public repository or project) links at least one problem + solution pair through task `ps:` and carries a confirmed `## Problem` section (six fields: reader, symptom, cost, why, solution, reader gain; `conventions.md` **Problem link**). `ship` does not draft and `final` does not lock until the problem is well defined: the purpose and the value to readers with the same problem must be clear. The agent may draft the six fields; only the user confirms them. The review pair is drafted only as rule 7b allows: written only after the user accepts or edits it.

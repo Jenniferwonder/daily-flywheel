@@ -6,6 +6,8 @@ The done item goes into the related **task note**, never into the daily note: ch
 
 The agent suggests the task, the pair and the area: that is metadata, so it may preselect them. It never writes a pair's problem or solution text; a new pair is written by the user through the `df harvest` flow (SKILL.md rules 7b, 7d).
 
+Task parts are named by their single-file place; when `scripts/task_paths.py` says `two-file`, use the map in `conventions.md` **Task layout** (actions, `ps:`, `status` and `DateDone` are in the tracking note).
+
 ## Step 1 — Gather (read-only)
 
 ```bash
@@ -15,7 +17,7 @@ python3 -I "<skill dir>/scripts/done_targets.py" [--today YYYY-MM-DD]
 `DAILY_VAULT` and `PAIR_AREAS_FILE` come from `local.config.md` (or `--daily-vault` / `--areas-file`). The JSON holds:
 
 - `today`: the date and today's daily note path (null when missing).
-- `tasks`: open task notes (status not `Done`) in `Tasks/New/Backlog` and `Tasks/New/Todo`, with `title`, `status`, `tags`, `ps`, `area`, `open_actions` (unchecked `## Actions` items) and `linked_today`. Already ordered: linked from today first, then `In Progress`, then by name.
+- `tasks`: open task notes (status not `Done`) in `Tasks/New/Backlog` and `Tasks/New/Todo`, plus every open tracking note in `TASK_INDEX_DIR` in the two-file layout, with `title`, `status`, `tags`, `ps`, `area`, `open_actions` (unchecked `## Actions` items) and `linked_today`. Already ordered: linked from today first, then `In Progress`, then by name.
 - `pairs`: every pair with a block ID: `ref` (the exact `ps:` value), `date`, `area`, `problem`, `has_solution`, `share`. Newest first.
 - `areas`: the registry menu, `n` = fixed number, retired areas left out, with pair counts.
 
@@ -40,14 +42,14 @@ A reply of defaults (`ok`, `好`) takes every preselect. `skip` / `跳过` ends 
 Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (and a new task name) case-insensitively; on a hit, show `pair.privacy_hit` and wait. Then:
 
 1. **New pair** ((b) = `0`): run `harvest.md` Step 2 as a free capture (no drafts; the done text is context, not the pair) and Step 3. Use the block ID it writes as the pair `ref`.
-2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**), with `DateStarted: <today>`, `status: In Progress`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
+2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**; two-file: the **New task** steps in **Task layout**), with `DateStarted: <today>`, `status: In Progress`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
 3. **Done item**, in the task's `## Actions` (create the heading when missing):
    - matched open checkbox → change `- [ ]` to `- [x]` and append ` ✅ <today>` (keep its `🛫` date);
    - otherwise append `- [x] <the user's text, verbatim> 🛫 <today> ✅ <today>` below the last item.
    The `✅ YYYY-MM-DD` date is what the daily note's Done query reads; always calendar today (`conventions.md` **Tasks plugin syntax**).
 4. **Links**, in the task's frontmatter:
    - `ps:`: add the pair `ref` when it is not there. One value stays a string; a second turns `ps:` into a YAML list. Never remove or reorder an existing value.
-   - `area:`: add the pair's area (or the (c) choice) when not there; a list when several.
+   - `area:` (two-file: in the content note when `WORK_INDEX_CMD` syncs it): add the pair's area (or the (c) choice) when not there; a list when several.
    - (b) = `-` writes `area:` only.
 5. **Finish** ((e) = yes): `status: Done`, `DateDone: <today>`.
 6. **Daily note**: find today's note by name; when missing, create it fully rendered (`conventions.md` **Daily note** shape). If no `- task::` line links this task, write `- task:: [<file name>](<relative path>)`: fill an empty `- task::` placeholder when there is one, else add the line after the last `- task::` line (or after `- Prev::`). Never add a second line for the same task.

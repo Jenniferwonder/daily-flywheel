@@ -61,6 +61,16 @@ python3 -I scripts/harvest_moments.py --mark-session <session id>   # one sessio
 `~/.claude/projects` and `~/.claude/state/df-harvest.json`. Stdlib only. Tests:
 `python3 -I -m unittest discover -s tests`.
 
+## `task_paths.py`
+
+Print where a task's parts live: its tracking note, content note and frozen v1 draft, for the single-file
+layout (default) or the two-file one (`TASK_NOTES_DIR` + `TASK_INDEX_DIR` set). Accepts a task name, a
+wikilink or the path of any of its files. `check_pair.py`, `done_targets.py` and `yesterday_work.py` use it.
+
+```bash
+python3 -I scripts/task_paths.py cpe-demo
+```
+
 ## `check_pair.py`
 
 Check that a task note's `ps:` links one valid problem + solution pair (block ID
@@ -73,7 +83,7 @@ python3 -I scripts/check_pair.py "$DAILY_VAULT/Tasks/New/Backlog/cpe-demo.md" --
 ```
 
 **Hard gate (optional):** a Claude Code `PreToolUse` hook on `Edit|Write|MultiEdit` can run
-it on the edited text whenever an edit changes a task's `## Outcomes`, and deny the edit on a
+it on the edited text whenever an edit changes a task's `## Outcomes` or writes its `drafts/<slug>-v1.md`, and deny the edit on a
 non-zero exit. That turns the prose gate into a hook the agent cannot skip.
 
 ## `done_targets.py`

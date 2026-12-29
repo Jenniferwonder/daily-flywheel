@@ -4,6 +4,8 @@ Locks the working copy as final, then (for articles) illustrates + uploads image
 
 User-facing strings: `references/i18n.md` keys under `## comment / final`.
 
+Task parts (`## Outcomes`, `## Review`, frontmatter, …) are named by their single-file place; when `scripts/task_paths.py` says `two-file`, use the map in `conventions.md` **Task layout**.
+
 ## Step −1 — Resolve target day
 
 Same rule as `df ship` (`conventions.md` **Target day**): `df final [date]`; default calendar today. Announce `shared.target_announce`. Stop on `shared.target_missing`.
@@ -81,7 +83,7 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 
 ## Step 3 — Calibrate (article and script)
 
-1. Diff frozen `## Outcomes` v1 against the export-path file (script: same if v1 exists; if Outcomes has no prose body, skip with one line).
+1. Diff frozen `## Outcomes` v1 (two-file: the `draft` file) against the export-path file (script: same if v1 exists; if Outcomes has no prose body, skip with one line).
 2. Derive **at most 5** executable rewrite rules (not an essay). Rules must stay abstract — **no private goal totals, account names, or ladder thresholds** in `local.article.memory.md`.
 3. Append to `local.article.memory.md` with today's date, each rule prefixed with a language tag: `[zh]` or `[en]` when the rule depends on that language (title idioms, punctuation, word choice), `[all]` when it is about structure, evidence, or voice. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
 4. Tell the user they may edit or delete rules in that gitignored file.
@@ -99,6 +101,6 @@ Append under task `## Outcomes` (do not overwrite v1 body):
 - `终稿路径:` pack folder + filename (vault-relative / `SCRIPT_PACK_DIR/<folder>`). **No OS path.**
 - `配图目录:` when relevant (articles only)
 
-Set `status: Done` / `DateDone` when the deliverable path exists; else leave `In Progress`.
+In the tracking note, set `status: Done` / `DateDone` when the deliverable path exists; else leave `In Progress`.
 
 Close with `final.closer` for `UI_LANG`.

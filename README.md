@@ -162,7 +162,8 @@ cp local.config.example.md local.config.md
 | `PUBLISH_SLOTS` | 任务 frontmatter 里存发布链接的字段名，逗号分隔，按你希望被询问的顺序 |
 | `HOT_TOPICS_FILE` | 近 7 天带 URL 的热点笔记（gitignore）。默认 `local.hot-topics.md` |
 | `EXTRA_ARCHETYPES` | 可选，只给自己用的候选类型，不进开源文档 |
-| `STUDY_CARDS_DIR` | 可选。`df study` 卡片与主题笔记目录（唯一写允许的 `NOTES_VAULT` 例外）；留空禁用 study |
+| `STUDY_CARDS_DIR` | 可选。`df study` 卡片与主题笔记目录（和 `TASK_NOTES_DIR` 一样，是允许写入 `NOTES_VAULT` 的例外）；留空禁用 study |
+| `TASK_NOTES_DIR` / `TASK_INDEX_DIR` | 可选，任务拆成两个文件：内容笔记（目标、来源、产出、影响）和跟踪笔记（状态、待办、进展）。留空 = 每个任务一个文件。另有 `TASK_NOTE_PREFIX`、`TASK_NOTE_TEMPLATE` |
 | `STUDY_DECK_PREFIX` | 可选。Anki deck 前缀，如 `AI-Engineering` |
 | `STUDY_TYPES` | 可选。支持的学习类型：`book, tutorial, codebase, video`，可扩展 |
 

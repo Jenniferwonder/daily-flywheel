@@ -6,6 +6,8 @@ Marks what got done and writes the **v1 draft snapshot** plus the editable worki
 
 User-facing strings: `references/i18n.md` keys under `## ship`, in `UI_LANG`. Draft body language: the article `lang`, resolved in Step −1 (`conventions.md` **Article language**).
 
+Task parts (`## Outcomes`, `## Review`, frontmatter, …) are named by their single-file place; when `scripts/task_paths.py` says `two-file`, use the map in `conventions.md` **Task layout**.
+
 ## Step −1 — Resolve target day + article language
 
 Per `conventions.md` **Target day**: parse optional date from the trigger (`df ship`, `df ship yesterday`, `df ship 2026-08-07`). Default = calendar today. Announce `shared.target_announce`. Stop with `shared.target_missing` if that daily note / main task is absent.
@@ -49,7 +51,7 @@ Do not read further back than needed for that day.
 
 ### Existing v1 gate
 
-If the target task `## Outcomes` already has frozen v1 prose: **stop** unless the user explicitly said overwrite / 重写 v1. Show `ship.v1_exists` and point them to `df comment <same date>` / `df final <same date>`. On explicit overwrite: replace Outcomes v1, append one Review line that prior v1 was discarded, then continue.
+If the target task already has a frozen v1 (`## Outcomes` prose, or the `draft` file in the two-file layout): **stop** unless the user explicitly said overwrite / 重写 v1. Show `ship.v1_exists` and point them to `df comment <same date>` / `df final <same date>`. On explicit overwrite: replace Outcomes v1, append one Review line that prior v1 was discarded, then continue.
 
 ## Step 0 — Load article config (articles only)
 
@@ -105,7 +107,7 @@ Runs for `article`, `script`, and `other` when it ships a public repository or p
 
 0. Run `python3 -I scripts/check_pair.py <task file> --public` (drop `--public` for `other`). A non-zero exit is a failure; show its `reasons`.
 1. Task `ps:` is set and each linked pair (block ID) holds both `problem::` and `solution::`.
-2. Task `## Problem` has all six fields filled (reader, symptom, cost, why, solution, reader gain).
+2. Task `## Problem` (two-file: `### Goal` in the content note) has all six fields filled (reader, symptom, cost, why, solution, reader gain).
 3. The `待确认` / `to confirm` marker is gone, so the user has confirmed the definition.
 
 Any failure: **stop**. Show `ship.gate_problem` for `UI_LANG` with the failing items. Offer to draft the missing fields from the linked pair; the user still confirms them. Never draft around a missing problem, and never fill the review pair itself.
@@ -133,7 +135,7 @@ The topic gate (Step 3) then builds on the confirmed fields: the topic sentence 
    writes `{id}-project.md` + `{id}-script.md` (v1 spoken lines / shot types /
    CTA). Stub shot-list / editing / publishing checklists if the sample has
    them; do not invent a second schema. Dual-write the **script** bytes to
-   task `## Outcomes` as frozen v1. Task Purpose / chat may name
+   task `## Outcomes` (two-file: the `draft` file) as frozen v1. Task Purpose / chat may name
    `SCRIPT_PACK_DIR/<folder>` or the pack folder — **never** an OS path.
 
 Generating several full drafts to “see which one lands” is forbidden. Voice from `SCRIPT_STYLE_PATH` only.
@@ -161,7 +163,7 @@ Hard rules: no 随着…的发展 / 在当今…时代 / 众所周知; every cla
 
 **Dual-write (same bytes, once):**
 
-1. Task `## Outcomes` — **v1 frozen**. Do not edit the prose again (later modes may only append 终稿路径 / 配图目录 / 发布链接).
+1. Task `## Outcomes` (two-file: the `draft` file, linked from a `shipped` row) — **v1 frozen**. Do not edit the prose again (later modes may only append 终稿路径 / 配图目录 / 发布链接).
 2. Export path — **only working copy** for human edits, `df comment`, and `df final`.
 
 Show the draft in chat. State the export path as the edit target.

@@ -9,7 +9,7 @@ via `STUDY_TYPES` (default `book`; add `tutorial`, `codebase`, `video`).
 
 | Key | Meaning |
 |-----|---------|
-| `STUDY_CARDS_DIR` | Directory holding theme note + cards. Write-allowed (the only exception to read-only `NOTES_VAULT`). Blank disables study. |
+| `STUDY_CARDS_DIR` | Directory holding theme note + cards. Write-allowed (an exception to read-only `NOTES_VAULT`). Blank disables study. |
 | `STUDY_DECK_PREFIX` | Anki deck route prefix, e.g. `AI-Engineering` → cards route `AI-Engineering::Ch-02`. |
 | `STUDY_TYPES` | Comma list of supported learning kinds: `book, tutorial, codebase, video`. Append new kinds here. |
 

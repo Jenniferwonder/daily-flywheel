@@ -11,8 +11,13 @@ A note counts as worked on that day when its frontmatter has:
 Skipped: index notes (`*-idx.md`), monthly ad-hoc notes (`*-adhoc-*`), anything under an
 `Archive` folder, and notes with no evidence to draft from (e.g. a linter-only DateModified bump).
 
+In the two-file layout (task_paths.py) a content note's index note also counts: an item ticked that
+day (`✅ <date>`) or a `## Progress` line starting with that date. Its ticked items are added to the
+evidence and its `status` is used. The `drafts` folder is skipped.
+
 Folders scanned:
   - every folder in REVIEW_DRAFT_DIRS (comma-separated; relative to NOTES_VAULT, or absolute);
+  - TASK_NOTES_DIR, in the two-file layout;
   - {{DAILY_VAULT}}/Tasks (recursive).
 
 Evidence is the *why* of the work, in the owner's terms: the `**Goal:**`, `**Outcome:**` and
@@ -34,6 +39,9 @@ import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import task_paths  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 CAP = 300
@@ -107,8 +115,7 @@ def evidence(body, day):
         para = next((p for p in ctx.split("\n\n") if p.strip() and not p.strip().startswith("#")), "")
         if para:
             out.append("Context: " + clip(para))
-    _, text = section(body, r"Actions\b")
-    out += ["Done: " + b for b in bullets(text, 50) if f"✅ {day.isoformat()}" in b][:3]
+    out += done_items(body, day)
     _, text = section(body, r"Outcomes\b")
     out += ["Outcome: " + b for b in bullets(text, 2)]
     return [e for e in out if e.split(": ", 1)[-1]]
@@ -127,6 +134,16 @@ def idx_note(tasks_dir, stem):
     return next(iter(sorted(tasks_dir.rglob(f"{stem}-idx.md"))), None)
 
 
+def done_items(body, day):
+    _, text = section(body, r"Actions\b")
+    return ["Done: " + b for b in bullets(text, 50) if f"✅ {day.isoformat()}" in b][:3]
+
+
+def progressed(body, day):
+    _, text = section(body, r"Progress\b")
+    return bool(re.search(rf"^\s*[-*]\s+\**{day.isoformat()}\b", text, re.M))
+
+
 def idx_area(idx):
     if not idx:
         return None
@@ -136,9 +153,12 @@ def idx_area(idx):
         return None
 
 
-def collect(day, notes_vault, daily_vault, dirs):
+def collect(day, notes_vault, daily_vault, dirs, layout=None):
+    two = bool(layout and layout.two_file)
     tasks_dir = daily_vault / "Tasks"
     sources = [(Path(d) if Path(d).is_absolute() else notes_vault / d, False) for d in dirs]
+    if two:
+        sources.append((layout.notes_dir, False))
     sources.append((tasks_dir, True))
     rows, seen = [], set()
     for folder, task_note in sources:
@@ -147,19 +167,22 @@ def collect(day, notes_vault, daily_vault, dirs):
         for p in sorted(folder.rglob("*.md")):
             stem = p.stem
             if (stem.endswith("-idx") or "-adhoc-" in stem or "Archive" in p.parts
-                    or p.resolve() in seen):
+                    or (two and p.parent.name == "drafts") or p.resolve() in seen):
                 continue
             try:
                 fm, body = split_note(p.read_text(encoding="utf-8"))
             except (OSError, UnicodeDecodeError):
                 continue
-            if not fm or not worked_on(fm, day, task_note):
+            idx = idx_note(tasks_dir, stem) if two and not task_note else None
+            ifm, ibody = split_note(idx.read_text(encoding="utf-8")) if idx else ("", "")
+            ticked = done_items(ibody, day)
+            if not fm or not (worked_on(fm, day, task_note) or ticked or progressed(ibody, day)):
                 continue
-            ev = evidence(body, day)
+            ev = evidence(body, day) + ticked
             if not ev:  # nothing to draft from, e.g. a linter-only DateModified bump
                 continue
             seen.add(p.resolve())
-            idx = idx_note(tasks_dir, stem)
+            idx = idx or idx_note(tasks_dir, stem)
             area = scalar(fm, "area") or idx_area(idx) or scalar(fm, "epic_title") or ""
             # The Daily-vault note whose `ps:` links the pair: the task note itself, or a req
             # note's index note. "" when a req note has no index note yet.
@@ -167,7 +190,7 @@ def collect(day, notes_vault, daily_vault, dirs):
             rows.append({"note": stem, "path": str(p), "title": title_of(fm, body, stem),
                          "link_note": str(link_note) if link_note else "",
                          "link": link_note.stem if link_note else "",
-                         "area": area, "status": scalar(fm, "status") or scalar(fm, "ticket_status") or "",
+                         "area": area, "status": scalar(ifm, "status") or scalar(fm, "status") or scalar(fm, "ticket_status") or "",
                          "evidence": ev})
     for i, r in enumerate(rows, 1):
         r["n"] = i
@@ -188,7 +211,8 @@ def main(argv=None):
     notes_vault = Path(scalar(cfg, "NOTES_VAULT") or ".").expanduser()
     daily_vault = Path(scalar(cfg, "DAILY_VAULT") or ".").expanduser()
     dirs = [d.strip() for d in (scalar(cfg, "REVIEW_DRAFT_DIRS") or "").split(",") if d.strip()]
-    print(json.dumps(collect(day, notes_vault, daily_vault, dirs), ensure_ascii=False, indent=1))
+    layout = task_paths.Layout(cfg.replace("\r\n", "\n"))
+    print(json.dumps(collect(day, notes_vault, daily_vault, dirs, layout), ensure_ascii=False, indent=1))
     return 0
 
 
