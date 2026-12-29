@@ -37,9 +37,9 @@ A reply of defaults (`ok`, `好`) takes every preselect. `skip` / `跳过` ends 
 
 ## Step 3 — Write
 
-Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (and a new task name) case-insensitively; on a hit, show `harvest.privacy_hit` and wait. Then:
+Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (and a new task name) case-insensitively; on a hit, show `pair.privacy_hit` and wait. Then:
 
-1. **New pair** ((b) = `0`): run `harvest.md` Step 2 (free capture, with the done text as context but not as the pair) and Step 3. Use the block ID it writes as the pair `ref`.
+1. **New pair** ((b) = `0`): run `harvest.md` Step 2 as a free capture (no drafts; the done text is context, not the pair) and Step 3. Use the block ID it writes as the pair `ref`.
 2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**), with `DateStarted: <today>`, `status: 🟡Doing`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
 3. **Done item**, in the task's `## Actions` (create the heading when missing):
    - matched open checkbox → change `- [ ]` to `- [x]` and append ` ✅ <today>` (keep its `🛫` date);

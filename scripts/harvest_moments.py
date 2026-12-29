@@ -13,6 +13,7 @@ Stdlib only. Run with `python3 -I`.
     python3 -I scripts/harvest_moments.py --since 2026-01-05 --max 10
     python3 -I scripts/harvest_moments.py --count          # print only the number of unseen moments
     python3 -I scripts/harvest_moments.py --mark-seen <uuid> [<uuid> ...]
+    python3 -I scripts/harvest_moments.py --mark-session <session id>   # all of one session's moments
 
 Output: one JSON object per line:
     {"uuid", "ts", "session_title", "cwd_tail", "kind", "quote"}
@@ -181,6 +182,14 @@ def mine(root: Path, since: datetime, seen: set[str]) -> list[dict]:
     return uniq
 
 
+def session_moments(root: Path, session_id: str) -> list[str]:
+    """Uuids of every moment in one session's transcript ([] when it isn't found)."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", session_id):
+        return []
+    epoch = datetime.fromtimestamp(0, timezone.utc)
+    return [m["uuid"] for path in root.glob(f"*/{session_id}.jsonl") for m in scan_file(path, epoch) if m["uuid"]]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dir", default=os.environ.get("TRANSCRIPTS_DIR", DEFAULT_DIR))
@@ -189,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max", type=int, default=5)
     ap.add_argument("--count", action="store_true", help="print only the number of unseen moments")
     ap.add_argument("--mark-seen", nargs="+", metavar="UUID", help="mark moments seen and update last_run")
+    ap.add_argument("--mark-session", metavar="ID",
+                    help="mark every moment of one session seen; last_run stays, so other sessions' moments still show")
     args = ap.parse_args(argv)
 
     state_path = Path(os.path.expanduser(args.state))
@@ -199,6 +210,14 @@ def main(argv: list[str] | None = None) -> int:
         state["seen"].extend(u for u in args.mark_seen if u not in state["seen"])
         state["last_run"] = now.isoformat()
         save_state(state_path, state)
+        return 0
+
+    if args.mark_session is not None:
+        seen = set(state["seen"])
+        new = [u for u in session_moments(Path(os.path.expanduser(args.dir)), args.mark_session) if u not in seen]
+        if new:
+            state["seen"].extend(new)
+            save_state(state_path, state)
         return 0
 
     since = parse_since(args.since, state["last_run"], now)

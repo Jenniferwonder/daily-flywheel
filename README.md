@@ -23,6 +23,7 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 | `df ship` | 今天实际完成的工作；可加 `--lang zh/en` | 冻结 v1 + 导出路径待改稿（中文或英文；漏斗骨架；读风格摘要+校准） |
 | `df comment` | 手改后的终稿（可选） | 清单打分（不拦 final）+ 四行点评 |
 | `df final` | 确认终稿 | 文章：配图+图床回贴+校准+发布交接；脚本：跳过配图 |
+| `df harvest` | 不填，或用引号写一个想法 | 根据本次会话的目标建议问题与解法，或给旧的那组做补充；可采用、修改、跳过或自己写，记进今天的日记 |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | 查看或切换时间模式；修改 part-time 每周时间块 |
 
 忘了命令？输入 `df ls`（或 `df help`、`df 命令`）列出全部命令、参数和作用，不读 vault。
@@ -212,6 +213,8 @@ references/
   i18n.md                           中英用户可见文案（LANGUAGE）
   init.md                           一次性引导
   review.md                         昨日复盘（问题与解法 + 文章镜像）
+  harvest.md                        随时记录问题与解法（取自本次会话，或自己写）
+  pairs.md                          review 与 harvest 共用：问题与解法怎么起草、提问、写入、链接
   mode.md                           时间模式与每周时间块（df mode）
   plan.md                           今日计划（三维过滤 + 热点笔记）
   study.md                          可选问答式学习（按资源类型路由 + 卡片模板）
@@ -227,7 +230,7 @@ local.hot-topics.example.md         近 7 天热点笔记模板（私有）
 scripts/                            OSS 图床上传（df final）
 ```
 
-`SKILL.md` 只做路由，按阶段只加载一个 mode reference。这是刻意的上下文控制：一次对话不需要把全部文档读进去。想改行为就改对应那一份。
+`SKILL.md` 只做路由，按阶段只加载一个 mode reference（`review` 和 `harvest` 另外共用 `pairs.md`）。这是刻意的上下文控制：一次对话不需要把全部文档读进去。想改行为就改对应那一份。
 
 ## 更多 skill 使用技巧
 

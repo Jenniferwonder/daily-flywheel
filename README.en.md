@@ -21,6 +21,7 @@ Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hou
 | `df ship` | What you actually completed; optional `--lang zh/en` | Frozen v1 + editable export draft (Chinese or English; funnel skeleton; style abstract + memory) |
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
 | `df final` | Confirmed final draft | Article: images + OSS + calibrate + handoff; script: skip images |
+| `df harvest` | Nothing, or a thought in quotes | Suggested problem + solution pairs from the current session's goal, or additions to earlier ones; accept, edit, skip or write your own, saved to today's note |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | Show or switch time mode; edit part-time weekly blocks |
 
 Forgot a command? Type `df ls` (or `df help`) to list every command with its arguments and purpose; it reads no vault files.
@@ -212,6 +213,8 @@ references/
   i18n.md                         bilingual user-facing strings (LANGUAGE)
   init.md                         one-time bootstrap
   review.md                       yesterday review (problem + solution, post mirror)
+  harvest.md                      capture pairs any time (from the current session, or your own words)
+  pairs.md                        shared by review + harvest: how a pair is drafted, asked, written, linked
   mode.md                         time mode + weekly capacity (df mode)
   plan.md                         morning (three-way filter + hot-topics note)
   study.md                        optional question-driven study (resource-type routing + card template)
@@ -227,7 +230,7 @@ local.hot-topics.example.md       last-7-day hot-topics template (private)
 scripts/                          OSS image upload (df final)
 ```
 
-`SKILL.md` only routes, and loads exactly one mode reference per phase. That is deliberate context control — no conversation needs every reference at once. To change behaviour, edit the one file that owns it.
+`SKILL.md` only routes, and loads exactly one mode reference per phase (`review` and `harvest` also share `pairs.md`). That is deliberate context control — no conversation needs every reference at once. To change behaviour, edit the one file that owns it.
 
 ## More tips
 

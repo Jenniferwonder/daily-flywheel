@@ -46,13 +46,15 @@ Stdlib only. Invoked by `df final` after illustrations and before publish handof
 
 List "moments" from Claude Code transcripts for `df harvest`: the user's own corrections,
 decisions (answers to multiple-choice questions) and questions, newest first. Evidence only:
-it never writes to a vault and never drafts a problem + solution pair.
+it never writes to a vault and never drafts a problem + solution pair (`df harvest` drafts from the
+current session itself, `references/pairs.md`).
 
 ```bash
 python3 -I scripts/harvest_moments.py                # since the last harvest (first run: 1 day)
 python3 -I scripts/harvest_moments.py --since 7d --max 10
 python3 -I scripts/harvest_moments.py --count        # number of unseen moments (used by reminders)
 python3 -I scripts/harvest_moments.py --mark-seen <uuid> [<uuid> ...]
+python3 -I scripts/harvest_moments.py --mark-session <session id>   # one session, last run unchanged
 ```
 
 `TRANSCRIPTS_DIR` / `HARVEST_STATE_FILE` (env vars or `--dir` / `--state`) override the defaults

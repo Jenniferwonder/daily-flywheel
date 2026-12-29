@@ -38,18 +38,11 @@ Find the **last closed day**: the most recent daily note before today whose `###
 
 **Already harvested:** if yesterday's `### 问题与解法` already holds at least one pair or `merged::` line (written during the day by `df harvest`), item 1 becomes `review.pair_already`: list those pairs (date, area, problem) and ask "add more or done?". `done` (or no answer to item 1) satisfies the required step; any new pair follows the normal item 1 rules below.
 
-Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**: four prompts, where problem and solution are required and why / prevention are optional.
+Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**, and its drafting, table, reply syntax and area menu all come from `pairs.md`.
 
-**Draft table (since 2026-12-29):** before asking, run `python3 -I scripts/yesterday_work.py --date <yesterday>`. It lists the notes worked on that day (`REVIEW_DRAFT_DIRS` plus `{{DAILY_VAULT}}/Tasks`), each with its `title`, `area` and `evidence`. For **each row, draft one generalized pair** that is worth something to the user, a person, rather than to the agent:
-- **Build it from the note's goal**, the `Goal`, `Outcome` and `Request` lines in `evidence`: why the user started this work. Never build it from implementation detail or the agent's own lessons (test runners, parsers, reserved words, hook names); the script leaves those out on purpose.
-- **problem** is the situation that cost the user time, clarity or confidence before this work, in plain words a reader with the same problem would recognize (e.g. "I can't see in one place what is open, done, and when", not "checkboxes live in two vaults"). Generalize: name the pattern, not the ticket, file or field.
-- **solution** is what the user now has or can do, the Outcome in plain words (e.g. "one view answers what's open and done; reference notes hold only knowledge"), not how it was built. A note that isn't Done yet gets a solution phrased as the plan ("plan: …").
-- No file names, field names, commands or tool names in either field, unless the user's own goal line uses them as the point of the work.
-- Use only what the row's `evidence` says: never invent a cause, a result or a number. Leave why / prevention empty unless a goal line states them.
-- **area** comes from the row's `area` when it is in the registry, else the closest registry area by the problem it names.
-Render the rows with `review.draft_table` in `{draft_table}` (one short line per cell). Two rows whose drafts describe the same problem become one row that keeps **all** their notes. The Notes cell holds each row note's wikilink, `[[<link>]]` (the script's `link`; the note name when `link` is empty), so you can open the note before you accept. With no rows, show `review.draft_empty` instead.
+**Drafts:** run `python3 -I scripts/yesterday_work.py --date <yesterday>`. It lists the notes worked on that day (`REVIEW_DRAFT_DIRS` plus `{{DAILY_VAULT}}/Tasks`), each with its `title`, `area`, `link`, `link_note` and `evidence` (the note's Goal, Outcome and Request lines). Follow `pairs.md` 1–3 with each row's `evidence` as the source: up to one draft per note. With no drafts, show `review.draft_empty` in place of the table.
 
-**Parse the reply** item by item (one per line or `;`-separated): `<n> ok` takes draft `n` as is; `<n> edit: <fields>` replaces only the fields written (`a` problem, `b` why, `c` solution, `d` prevention, `e` area number) and keeps the rest of the draft; `<n> skip` drops it; `new: a … c … e <n>` is a pair in the user's own words, as before (`new <n>: …` also links it to row `n`'s notes); a free-text reply with no row number is a `new:` pair. A row the reply doesn't mention counts as skip. **Only `ok`, `edit` and `new` pairs go on** to Step 1a and Step 1b; they are written like any other pair (no draft marker; an accepted draft is the user's pair). If nothing is accepted, edited or added, or a `new:` pair lacks a problem or a solution, ask once more for just that part (one short follow-up is allowed here). The Step 1a merge question is the only other follow-up; these two are the only exceptions to the one-turn rule in this mode. **Area** (prompt e) is required too. Before asking, build the **numbered area menu** from the area registry (`conventions.md` **Area registry**): active areas with their **fixed** numbers in number order, each with its pair count from the Step 1a scan, then `0. 新领域 / new area: type a name`. Each draft row shows its preselected area number; a `new:` pair gets the likely one from the user's own words as its default. The user changes an area with `e <number>` inside that item (`2 edit: e 3`, `new: … e 4`) or `e 0 <name>` for a new area; an item without `e` keeps its default. Map the number back to the area name before writing; never write the number. A new name is appended to the registry with the next number in the same step. An area is a kebab-case topic (e.g. `time-management`); reuse an existing one whenever it fits, add a new one only when none does, and never use a name that matches `PRIVACY_DENYLIST`. The user may give several pairs.
+**Required:** at least one pair accepted, edited or added. When the reply gives none, ask once more for just that. That ask, `pair.missing`, `pair.similar` and the privacy-hit choice are the only exceptions to the one-turn rule in this mode.
 
 **Work item (part-time workdays only):** run `python3 -I scripts/work_block.py --date <yesterday>`. When it prints `on`, add one item after item 1: list yesterday's work issues (the ones `df plan` listed under `### Work` in yesterday's `## Actions`, or a fresh `WORK_TRACKER_JQL` query when none were listed) and ask the status and next step of each. Write the answers into yesterday's daily note under `## Review` → `### Work`, one line per issue: `- [jira:: <KEY>] [status:: <user's words>] [next:: <user's words>]`. The tracker is only read, never written. When it prints `off` (full-time mode, a weekend, or no `work` block), ask nothing about work.
 
@@ -61,33 +54,11 @@ If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（�
 
 ## Step 1a — Compare with existing pairs (before writing)
 
-Run after the Step 1 reply, before Step 1b writes anything.
-
-1. Scan existing pairs: `rg -n 'problem::' "{{DAILY_VAULT}}/Daily" --glob '*.md'`. Read only the matched lines.
-2. For each new pair, look for an existing pair with the **same underlying problem**: the same situation and root cause, or the same question asked again. Judge by meaning, not shared keywords. Compare within the **same area** first; a pair in another area counts only when the problem is near-identical.
-3. **No match** → Step 1b writes a new pair.
-4. **Match** → show `review.pair_similar` for `UI_LANG`: the existing pair (date, area, text) and a **merged draft** built only from the user's own words, old and new:
-   - problem: the original wording, sharpened with the new words;
-   - solution: the original, plus the new attempt or result with its date (`YYYY-MM-DD：…`);
-   - why / prevention: the union of both, without repeats.
-   Ask once: `merge` (default) / `keep separate` / an edited version.
-5. `keep separate` → Step 1b writes a new pair. `merge` or an edit → Step 1b **merge write**.
+`pairs.md` 1 and 2 compare every draft before it is shown; `pairs.md` 4 compares `new:` pairs and edited problems after the reply, and runs the privacy check.
 
 ## Step 1b — Write the problem + solution pair (always)
 
-Into **yesterday's daily note**, under `## Review` → `### 问题与解法` (create the heading if missing; create a minimal fully rendered daily note from the template shape in `conventions.md` if the file is missing, with no Templater syntax). One list item per pair, inline fields in bracket syntax, user's words verbatim:
-
-```markdown
-- [problem:: <user's words>] [solution:: <user's words>] [why:: <optional>] [prevention:: <optional>] [area:: <required, kebab-case topic, e.g. time-management>] #share ^ps-<area>-YYYYMMDD
-```
-
-**Block ID (required, since 2026-12-28):** end every pair with ` ^ps-<area>-YYYYMMDD`, an Obsidian block ID, after ` #share` when present. `<area>` is the pair's `area::` value and `YYYYMMDD` is the date of the note that holds the pair, so the ID says what the pair is about and when, and searching `ps-<area>` finds every pair in that area. When the same note already has that ID (a second pair in the same area that day), append `-2`, `-3`, …. It lets a task's `ps:` point at exactly one pair (`conventions.md` **Problem link**). A merge keeps the original pair's ID; never rename an existing ID, because `ps:` links point at it.
-
-**Link the notes to the pair (since 2026-12-29):** for every pair that came from a draft row (`ok` or `edit`), add the pair to the `ps:` frontmatter of each of that row's `link_note`s, right after the pair is written. The value is the block link from `conventions.md` **Problem link**: `"[[<daily note path without .md>#^<block ID>|<YYYY-MM-DD>]]"`. An empty `ps:` gets that value; a non-empty one becomes a list with the new link appended; a link already there is not added twice. Change no other key. A row whose `link_note` is empty (a req note with no index note yet) gets no link: name it in `review.pair_linked` so the user can create the index note and link it later. A merge (Step 1a) links the existing pair's block ID. `new:` pairs link nothing unless the user names a row number in them (`new 2: a … c …`). This is what fills the **Linked tasks** / **Tasks** columns of the problem-solution dashboard, which matches each `ps:` block link to its own pair. Then show `review.pair_linked`.
-
-End every item with ` #share` **by default**. Leave it off only for a pair the user explicitly keeps private (`不分享` / `私密` / `no share` / `private`); with several pairs, an opt-out covers only the pair it is attached to.
-
-**Merge write** (Step 1a confirmed a merge): rewrite the existing list item **in place**, in the daily note that holds it, with the confirmed merged text. Keep its area and its `#share` state. Set that note's frontmatter `DateModified` to today. Then, in yesterday's note under `### 问题与解法`, write `- [merged:: [[<full path of that note>|<its date>]]]` so the day still counts as reviewed. Show `review.pair_merged`. Earlier pairs are edited **only** through this merge, after the user confirms; never otherwise.
+`pairs.md` 5 (write or merge write), with **yesterday's daily note** as the target, then `pairs.md` 6 (link each row's `link_note` through `ps:`).
 
 ## Step 2 — Write task `## Review` (SSOT)
 

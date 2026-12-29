@@ -73,6 +73,24 @@ class HarvestMomentsTest(unittest.TestCase):
         self.assertEqual(self.run_cli("--count").strip(), "2")
         self.assertNotIn("u-correction", self.run_cli())
 
+    def test_mark_session_hides_only_that_session(self):
+        other = Path(self.dir) / "-tmp-demo-project" / "s2.jsonl"
+        other.write_text(json.dumps(user("u-other", "no, use the other layout for this page instead")) + "\n", encoding="utf-8")
+        t = datetime(2030, 1, 3, tzinfo=timezone.utc).timestamp()
+        os.utime(other, (t, t))
+        Path(self.state).write_text(json.dumps({"last_run": "2030-01-01T00:00:00+00:00", "seen": ["u-old"]}), encoding="utf-8")
+        self.assertEqual(self.run_cli("--count").strip(), "4")
+        self.assertEqual(hm.main(["--dir", self.dir, "--state", self.state, "--mark-session", "s1"]), 0)
+        self.assertEqual([json.loads(line)["uuid"] for line in self.run_cli().splitlines()], ["u-other"])
+        state = json.loads(Path(self.state).read_text(encoding="utf-8"))
+        self.assertEqual(state["last_run"], "2030-01-01T00:00:00+00:00")
+        self.assertIn("u-old", state["seen"])
+
+    def test_mark_session_unknown_or_unsafe_id_changes_nothing(self):
+        for sid in ("no-such-session", "", "*", "../s1"):
+            self.assertEqual(hm.main(["--dir", self.dir, "--state", self.state, "--mark-session", sid]), 0)
+        self.assertFalse(Path(self.state).exists())
+
     def test_since_filters_old_turns(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
