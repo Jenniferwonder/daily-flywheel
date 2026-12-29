@@ -17,7 +17,7 @@ How a pair is drafted, shown, answered, compared, written and linked is defined 
 Source: the conversation already in context. Don't parse transcripts for it.
 
 1. **Name the goal** in one line for yourself: what the user was trying to achieve and why, from their requests, corrections, choices and approvals. Tool output, code and debugging may support a solution (was it done, did it work); they are never where a problem comes from.
-2. **Find the session's task note** (for `From`, `ps:` and `### Mine`): the note whose frontmatter `claude_sessions` lists `$CLAUDE_CODE_SESSION_ID` (`rg -l "$CLAUDE_CODE_SESSION_ID"` in the `REVIEW_DRAFT_DIRS` folders and `{{DAILY_VAULT}}/Tasks`; skip monthly ad-hoc notes), else the note the user worked on by name in this session. None → `From` is `this session` / `本次会话`. Its link note is defined in `pairs.md` 6.
+2. **Find the session's task note** (for `From`, `ps:` and `## Lessons learned`): the note whose frontmatter `claude_sessions` lists `$CLAUDE_CODE_SESSION_ID` (`rg -l "$CLAUDE_CODE_SESSION_ID"` in the `REVIEW_DRAFT_DIRS` folders and `{{DAILY_VAULT}}/Tasks`; skip monthly ad-hoc notes), else the note the user worked on by name in this session. None → `From` is `this session` / `本次会话`. Its link note is defined in `pairs.md` 6.
 3. **Draft 0–3 pairs** with `pairs.md` 1 and 2. A session that served several goals may give one draft per goal; don't split one goal into several drafts to fill the table. With nothing that passes the value check, show `harvest.draft_empty` in place of the table.
 
 A session with no usable work in it (just started, or only this command) goes to Step 1b instead.
@@ -47,7 +47,7 @@ Ask once (`harvest.q_block` for `UI_LANG`, which holds the shared `pair.block`),
 
 1. `pairs.md` 4 (compare, privacy) and 5 (write), with **today's** daily note as the target.
 2. `pairs.md` 6: link accepted rows to the session's task note through `ps:`.
-3. **`### Mine` line** (only when the pair came from work tracked in a note that has a `### Mine` subsection under `## Lessons learned`: the note the user names, else the session's task note; skip when there is none). Append one line under `### Mine`, below any existing items:
+3. **Lessons learned line** (only when the pair came from work tracked in a note that has a `## Lessons learned` section: the note the user names, else the session's task note; skip when there is none). Append one line straight under `## Lessons learned` (no sub-heading since 2026-12-29; an old note that still has `### Mine` gets the line under it), below any existing items:
    `- <the pair's problem text, verbatim> ([<YYYY-MM-DD> pair · <area>](obsidian://open?vault=<daily vault folder name>&file=<URL-encoded vault-relative path of the daily note that holds the pair, without .md>))`
    This copies the pair as the user accepted or wrote it; never shorten, paraphrase or add to it. A private pair (no `#share`) is linked the same way. One line per pair; skip a pair that already has its line there.
 4. Do not set `reviewed` on any task: that stays with `df review`.
@@ -71,4 +71,4 @@ When something was written, show `harvest.written` (N pairs written or added to,
 
 - One question turn (SKILL.md rule 1); the only allowed follow-ups are the missing-part ask (`pair.missing`), `pair.similar` and the privacy-hit choice.
 - `new:` text and free captures are verbatim, in the language the user wrote them in. Drafts follow `UI_LANG`.
-- Never read note bodies beyond the `problem::` scan, the target daily note itself, and the `### Mine` subsection of the task note.
+- Never read note bodies beyond the `problem::` scan, the target daily note itself, and the `## Lessons learned` section of the task note.
