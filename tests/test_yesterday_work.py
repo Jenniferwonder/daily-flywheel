@@ -24,8 +24,12 @@ claude_sessions:
 
 ## Approved Plan
 
+#### First principles
+1. **Goal:** stop waiting on slow builds before every demo.
+
 ### Goal
 - **Request:** make the demo build take under a minute.
+- **Outcome:** so that I can rehearse a demo without a coffee break.
 
 ## Actual result (2030-01-02)
 
@@ -34,6 +38,11 @@ claude_sessions:
 ## Findings & rejected
 
 - Caching node_modules was rejected: stale installs.
+
+## Lessons learned
+
+### Claude
+- I ran the wrong test runner. Prevention → hooks/check.js
 """
 
 TASK = """---
@@ -97,9 +106,16 @@ class YesterdayWorkTest(unittest.TestCase):
         r = self.rows()[0]
         self.assertEqual(r["title"], "Speed up the demo build")
         self.assertEqual(r["area"], "recurring-friction")
-        self.assertIn("Request: make the demo build take under a minute.", r["evidence"])
-        self.assertTrue(any(e.startswith("Actual result (2030-01-02): Build takes 40 s.") for e in r["evidence"]))
-        self.assertTrue(any(e.startswith("Finding: Caching") for e in r["evidence"]))
+        self.assertEqual(r["evidence"], [
+            "Goal: stop waiting on slow builds before every demo.",
+            "Outcome: so that I can rehearse a demo without a coffee break.",
+            "Request: make the demo build take under a minute.",
+        ])
+
+    def test_agent_lessons_and_findings_left_out(self):
+        text = " ".join(self.rows()[0]["evidence"])
+        for detail in ("Caching", "test runner", "40 s"):
+            self.assertNotIn(detail, text)
 
     def test_task_row_only_that_days_done_items_and_idx_area(self):
         r = self.rows()[1]
