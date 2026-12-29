@@ -103,6 +103,12 @@ WORK_TRACKER_TOOL:
 # Optional. Command df plan Step 0c runs to rebuild a work index note.
 WORK_INDEX_CMD:
 
+# Optional. Folders (comma-separated, relative to NOTES_VAULT or absolute) whose notes
+# df review scans for yesterday's work, to draft problem + solution pairs
+# (scripts/yesterday_work.py). {{DAILY_VAULT}}/Tasks is always scanned. Example is invented.
+REVIEW_DRAFT_DIRS:
+# e.g. projects/req, notes/req
+
 # Optional. Case-insensitive regexes that must never appear in public drafts
 # (employer / client / partner names, ticket-key patterns, internal hosts).
 # Checked before df ship v1, df final, and the post mirror. Keep the real list

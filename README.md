@@ -82,7 +82,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 ### `df review` — 每天早上先跑
 
 ```
-（断档时只复盘最近一天）→ 问题与解法（必填，你自己写）→ 扫发布链接 + 镜像已发文章 → 其余可跳过：计数与反馈、任务 Review → reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
+（断档时只复盘最近一天）→ 问题与解法（必填；从昨天笔记生成的草稿可采用、修改或跳过，也可自己写）→ 扫发布链接 + 镜像已发文章 → 其余可跳过：计数与反馈、任务 Review → reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
 ```
 
 问题与解法写进日记 `### 问题与解法`，用 Dataview 行内字段，可以做成每日问题-解法看板。值得写成文章的加 `#share`，`df plan` 会把它当选题素材。

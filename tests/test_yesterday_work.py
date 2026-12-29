@@ -1,0 +1,127 @@
+"""Tests for scripts/yesterday_work.py. Fixtures are invented; run with
+`python3 -I -m unittest discover -s tests` from the skill directory."""
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import yesterday_work as yw  # noqa: E402
+
+DAY = date(2030, 1, 2)
+
+REQ = """---
+DateStarted: 2030-01-01
+task_title: Speed up the demo build
+area: recurring-friction
+claude_sessions:
+  - id: abc
+    title: demo
+    date: 2030-01-02
+---
+# req-demo-build
+
+## Approved Plan
+
+### Goal
+- **Request:** make the demo build take under a minute.
+
+## Actual result (2030-01-02)
+
+- Build takes 40 s.
+
+## Findings & rejected
+
+- Caching node_modules was rejected: stale installs.
+"""
+
+TASK = """---
+title: write-demo-post
+DateModified: 2030-01-02
+---
+# write-demo-post
+
+## Actions
+- [x] outline the post ✅ 2030-01-02
+- [x] old item ✅ 2029-12-30
+
+## Outcomes
+- Draft v1 saved.
+"""
+
+LINTER_ONLY = """---
+title: untouched
+DateModified: 2030-01-02
+---
+# untouched
+
+## Actions
+"""
+
+IDX = """---
+area: time-management
+---
+"""
+
+
+class YesterdayWorkTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.notes, self.daily = root / "notes", root / "daily"
+        (self.notes / "req").mkdir(parents=True)
+        (self.daily / "Tasks" / "New").mkdir(parents=True)
+        (self.daily / "Tasks" / "Req").mkdir(parents=True)
+        (self.daily / "Tasks" / "Archive").mkdir(parents=True)
+        (self.notes / "req" / "req-demo-build.md").write_text(REQ, encoding="utf-8")
+        (self.notes / "req" / "req-eb-adhoc-2030-01.md").write_text(REQ, encoding="utf-8")
+        (self.notes / "req" / "req-old.md").write_text(
+            REQ.replace("2030-01-02", "2029-12-01").replace("2030-01-01", "2029-12-01"), encoding="utf-8")
+        (self.daily / "Tasks" / "New" / "write-demo-post.md").write_text(TASK, encoding="utf-8")
+        (self.daily / "Tasks" / "New" / "untouched.md").write_text(LINTER_ONLY, encoding="utf-8")
+        (self.daily / "Tasks" / "Archive" / "archived.md").write_text(TASK, encoding="utf-8")
+        (self.daily / "Tasks" / "Req" / "write-demo-post-idx.md").write_text(IDX, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def rows(self, day=DAY):
+        return yw.collect(day, self.notes, self.daily, ["req"])
+
+    def test_picks_session_dated_req_and_done_task(self):
+        self.assertEqual([r["note"] for r in self.rows()], ["req-demo-build", "write-demo-post"])
+        self.assertEqual([r["n"] for r in self.rows()], [1, 2])
+
+    def test_req_row_fields(self):
+        r = self.rows()[0]
+        self.assertEqual(r["title"], "Speed up the demo build")
+        self.assertEqual(r["area"], "recurring-friction")
+        self.assertIn("Request: make the demo build take under a minute.", r["evidence"])
+        self.assertTrue(any(e.startswith("Actual result (2030-01-02): Build takes 40 s.") for e in r["evidence"]))
+        self.assertTrue(any(e.startswith("Finding: Caching") for e in r["evidence"]))
+
+    def test_task_row_only_that_days_done_items_and_idx_area(self):
+        r = self.rows()[1]
+        self.assertEqual(r["area"], "time-management")
+        done = [e for e in r["evidence"] if e.startswith("Done:")]
+        self.assertEqual(len(done), 1)
+        self.assertIn("outline the post", done[0])
+
+    def test_date_started_counts(self):
+        self.assertEqual([r["note"] for r in self.rows(date(2030, 1, 1))], ["req-demo-build"])
+
+    def test_empty_day(self):
+        self.assertEqual(self.rows(date(2031, 5, 5)), [])
+
+    def test_date_modified_ignored_for_req_notes(self):
+        p = self.notes / "req" / "req-mod.md"
+        p.write_text("---\nDateModified: 2030-01-02\n---\n# x\n\n### Context\n\nSome context.\n", encoding="utf-8")
+        self.assertNotIn("req-mod", [r["note"] for r in self.rows()])
+
+    def test_clip(self):
+        self.assertEqual(len(yw.clip("x" * 500)), yw.CAP)
+
+
+if __name__ == "__main__":
+    unittest.main()

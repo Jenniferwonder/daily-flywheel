@@ -80,7 +80,7 @@ Every question and reply follows the language of your prompt. A bare command lik
 ### `df review` — first each morning
 
 ```
-(after a gap, review only the latest day) -> problem + solution (required, your own words) -> sync publish URLs + mirror published posts -> skippable: counters/feedback, task Review -> reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
+(after a gap, review only the latest day) -> problem + solution (required; accept, edit or skip drafts from yesterday's notes, or write your own) -> sync publish URLs + mirror published posts -> skippable: counters/feedback, task Review -> reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
 ```
 
 Pairs go into the daily note's `### 问题与解法` as Dataview inline fields, ready for a daily problem/solution dashboard. Tag one `#share` and `df plan` treats it as post material.
