@@ -32,11 +32,11 @@ class DoneTargetsTest(unittest.TestCase):
         b = v / "Tasks" / "New" / "Backlog"
         b.mkdir(parents=True)
         (v / "Tasks" / "New" / "Completed").mkdir()
-        (b / "alpha.md").write_text(task("⚪Todo", "- [ ] write tests\n- [x] done one ✅ 2030-01-01\n"))
-        (b / "beta.md").write_text(task("🟡Doing", ps='"[[Daily/2030/W1/2030-01-01#^ps-tooling-20300101|2030-01-01]]"',
+        (b / "alpha.md").write_text(task("To Do", "- [ ] write tests\n- [x] done one ✅ 2030-01-01\n"))
+        (b / "beta.md").write_text(task("In Progress", ps='"[[Daily/2030/W1/2030-01-01#^ps-tooling-20300101|2030-01-01]]"',
                                         extra="area: tooling\n"))
-        (b / "gamma.md").write_text(task("🟢Done"))
-        (v / "Tasks" / "New" / "Completed" / "delta.md").write_text(task("⚪Todo"))
+        (b / "gamma.md").write_text(task("Done"))
+        (v / "Tasks" / "New" / "Completed" / "delta.md").write_text(task("To Do"))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -53,6 +53,14 @@ class DoneTargetsTest(unittest.TestCase):
     def test_tasks_open_only_and_ordered(self):
         names = [t["path"].rsplit("/", 1)[1] for t in self.run_collect()["tasks"]]
         self.assertEqual(names, ["alpha", "beta"])  # linked today first; done and Completed left out
+
+    def test_legacy_emoji_statuses_still_read(self):
+        b = self.vault / "Tasks" / "New" / "Backlog"
+        (b / "old-done.md").write_text(task("🟢Done"))
+        (b / "old-doing.md").write_text(task("🟡Doing"))
+        ts = {t["path"].rsplit("/", 1)[1]: t["status"] for t in self.run_collect()["tasks"]}
+        self.assertNotIn("old-done", ts)
+        self.assertEqual(ts["old-doing"], "In Progress")
 
     def test_task_fields(self):
         ts = {t["path"].rsplit("/", 1)[1]: t for t in self.run_collect()["tasks"]}

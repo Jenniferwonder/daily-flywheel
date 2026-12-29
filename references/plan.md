@@ -170,7 +170,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`:
 - `reviewed` / `commented` left empty
 - `## Problem` (six fields drafted from the pair and today's evidence, marked `待确认` / `to confirm`) / `## Purpose` (states the reader gain) / `## Reference` / `## Actions`
 - First action: confirm `## Problem` (~10–15 min). `df ship` will not draft until it is confirmed
-- `status: 🟡Doing`, `DateStarted` today
+- `status: In Progress`, `DateStarted` today
 - Budget writing (or script packaging) as its own checkbox (~¼ of time)
 
 Action items need `🛫 YYYY-MM-DD`.

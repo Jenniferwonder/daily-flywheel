@@ -162,7 +162,7 @@ Templates: `Templates\Tp-Daily\tp-Weekly.md`, `Templates\Tp-Daily\tp-Monthly.md`
 
 Filenames only. Do not read note bodies from the Notes vault; titles plus the dedup list are enough to tell whether a topic is already covered.
 
-`draft: true` is the default in most templates and is therefore **not** a signal of an unfinished stub. To find real stubs, use `status` (empty or `🟡Doing`) and file size, not `draft`. Check this assumption against your own vault before relying on any frontmatter field as a signal — a field that is always the same value carries no information.
+`draft: true` is the default in most templates and is therefore **not** a signal of an unfinished stub. To find real stubs, use `status` (empty or `In Progress`) and file size, not `draft`. Check this assumption against your own vault before relying on any frontmatter field as a signal — a field that is always the same value carries no information.
 
 ### `#share` scan (df plan Step 3)
 
@@ -442,7 +442,7 @@ priority:
 DateStarted: 2026-03-05
 DateDone: 
 DateModified: 2026-03-05
-status: 🟡Doing
+status: In Progress
 PointsDone: ""
 ---
 
@@ -461,7 +461,7 @@ PointsDone: ""
 
 Field notes:
 
-- `status` uses the Kanban board's exact values: `⚪Todo`, `🟡Doing`, `🟢Done`, `🟤Blocked`. Any other string breaks the board.
+- `status` is one of four plain-text values: `To Do`, `In Progress`, `In Review`, `Done`. Never add an emoji or another word.
 - `tags` drives every Dataview rollup. Tag with the subject area to surface under that area's hub note; tag with the content-publishing area to surface under the publishing project. A daily deliverable usually wants both.
 - `category` and `project` are matched by the same Dataview queries.
 - `DateStarted` set to today makes the task appear in the daily note's "New Notes" table.
@@ -526,7 +526,7 @@ tags:
   - <area tag>
   - <publishing tag>
 DateStarted: YYYY-MM-DD
-status: 🟡Doing
+status: In Progress
 ---
 ```
 

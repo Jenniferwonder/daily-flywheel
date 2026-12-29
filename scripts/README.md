@@ -80,7 +80,7 @@ non-zero exit. That turns the prose gate into a hook the agent cannot skip.
 
 Read-only. List what `df done` can link a finished piece of work to, as one JSON object:
 today's daily note, open task notes in `Tasks/New/{Backlog,Todo}` (linked from today first,
-then `🟡Doing`), every pair with a block ID (newest first, with the exact `ps:` value), and the
+then `In Progress`), every pair with a block ID (newest first, with the exact `ps:` value), and the
 area registry minus retired areas. Ranking by meaning is left to the agent (`references/done.md`).
 
 ```bash

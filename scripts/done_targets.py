@@ -7,7 +7,7 @@ Usage:
 
 Read-only. Prints one JSON object:
   today:  {"date", "note"}  vault-relative path of today's daily note (without .md), or null
-  tasks:  open task notes (status not 🟢Done) under <tasks-dir>/Backlog and <tasks-dir>/Todo:
+  tasks:  open task notes (status not Done) under <tasks-dir>/Backlog and <tasks-dir>/Todo:
           {"path", "title", "status", "tags", "ps", "area", "open_actions", "linked_today"}
   pairs:  every problem + solution pair that has a block ID:
           {"ref", "date", "block", "area", "problem", "has_solution", "share"}
@@ -16,7 +16,7 @@ Read-only. Prints one JSON object:
           {"n", "area", "pairs"}
 
 Ranking by meaning is the agent's job (references/done.md); this script only lists, in a
-fixed order: tasks linked from today's note first, then 🟡Doing, then the rest by name;
+fixed order: tasks linked from today's note first, then In Progress, then the rest by name;
 pairs newest first.
 """
 import argparse
@@ -28,8 +28,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_pair import fm_values, frontmatter, read_config_key  # noqa: E402
 
-DONE_STATUS = "🟢Done"
-DOING_STATUS = "🟡Doing"
+DONE_STATUS = "Done"
+DOING_STATUS = "In Progress"
+# Values written before the plain-text statuses. Still read, never written.
+LEGACY_STATUS = {"🟢Done": DONE_STATUS, "🟡Doing": DOING_STATUS, "⚪Todo": "To Do"}
 TASK_SUBDIRS = ("Backlog", "Todo")
 DATE_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 BLOCK = re.compile(r"\s\^(ps-[A-Za-z0-9-]+)\s*$")
@@ -86,6 +88,7 @@ def tasks(vault, tasks_dir, today_links):
             text = read(p)
             fm = frontmatter(text)
             status = (fm_values(fm, "status") or [""])[0]
+            status = LEGACY_STATUS.get(status, status)
             if status == DONE_STATUS:
                 continue
             actions = section(text, "Actions")

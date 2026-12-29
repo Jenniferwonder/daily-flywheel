@@ -170,7 +170,7 @@ Show the draft in chat. State the export path as the edit target.
 
 Task:
 
-- `status: 🟡Doing` until `df final` (or `🟢Done` for `other` with Outcomes only)
+- `status: In Progress` until `df final` (or `Done` for `other` with Outcomes only)
 - `DateModified` / `DateDone` (when setting Done) = **calendar today**
 - Ensure `deliverable` and `lang` are set
 

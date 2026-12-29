@@ -99,6 +99,6 @@ Append under task `## Outcomes` (do not overwrite v1 body):
 - `终稿路径:` pack folder + filename (vault-relative / `SCRIPT_PACK_DIR/<folder>`). **No OS path.**
 - `配图目录:` when relevant (articles only)
 
-Set `status: 🟢Done` / `DateDone` when the deliverable path exists; else leave `🟡Doing`.
+Set `status: Done` / `DateDone` when the deliverable path exists; else leave `In Progress`.
 
 Close with `final.closer` for `UI_LANG`.

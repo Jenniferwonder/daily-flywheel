@@ -15,7 +15,7 @@ python3 -I "<skill dir>/scripts/done_targets.py" [--today YYYY-MM-DD]
 `DAILY_VAULT` and `PAIR_AREAS_FILE` come from `local.config.md` (or `--daily-vault` / `--areas-file`). The JSON holds:
 
 - `today`: the date and today's daily note path (null when missing).
-- `tasks`: open task notes (status not `🟢Done`) in `Tasks/New/Backlog` and `Tasks/New/Todo`, with `title`, `status`, `tags`, `ps`, `area`, `open_actions` (unchecked `## Actions` items) and `linked_today`. Already ordered: linked from today first, then `🟡Doing`, then by name.
+- `tasks`: open task notes (status not `Done`) in `Tasks/New/Backlog` and `Tasks/New/Todo`, with `title`, `status`, `tags`, `ps`, `area`, `open_actions` (unchecked `## Actions` items) and `linked_today`. Already ordered: linked from today first, then `In Progress`, then by name.
 - `pairs`: every pair with a block ID: `ref` (the exact `ps:` value), `date`, `area`, `problem`, `has_solution`, `share`. Newest first.
 - `areas`: the registry menu, `n` = fixed number, retired areas left out, with pair counts.
 
@@ -29,7 +29,7 @@ Rank by meaning, not shared keywords, and show `done.q_block` (`i18n.md`) once, 
 - **(b) Pair:** the 3 most related pairs (`problem` text and area per row), then `0. new pair (df harvest)` and `-. no pair yet`. Rank pairs in the chosen task's current `area` first. Preselect the pair already in the task's `ps:` when it fits.
 - **(c) Area:** asked only when (b) is `0` or `-`: the registry menu (`conventions.md` **Area registry**), with a preselect. With an existing pair the area is that pair's `area::`.
 - **(d) New task** (only when (a) is `0`): a file name `<prefix>-<kebab-slug>` (suggest one), and `goalDim` / `goalStep` from the objective's `## 维度字典`, preselected. `goalDim` is a hard gate (`conventions.md` field notes); never create a task without it.
-- **(e) Finish the task?** "Mark the whole task 🟢Done too?" Default **no**.
+- **(e) Finish the task?** "Mark the whole task Done too?" Default **no**.
 
 **Nothing related:** when no task or pair is clearly about the same work, say `done.no_match`, still show the closest ones (so the user can pick one that fits better than it looked), and keep `0` / `-` as the default. Never pick for the user silently.
 
@@ -40,7 +40,7 @@ A reply of defaults (`ok`, `好`) takes every preselect. `skip` / `跳过` ends 
 Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (and a new task name) case-insensitively; on a hit, show `pair.privacy_hit` and wait. Then:
 
 1. **New pair** ((b) = `0`): run `harvest.md` Step 2 as a free capture (no drafts; the done text is context, not the pair) and Step 3. Use the block ID it writes as the pair `ref`.
-2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**), with `DateStarted: <today>`, `status: 🟡Doing`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
+2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**), with `DateStarted: <today>`, `status: In Progress`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
 3. **Done item**, in the task's `## Actions` (create the heading when missing):
    - matched open checkbox → change `- [ ]` to `- [x]` and append ` ✅ <today>` (keep its `🛫` date);
    - otherwise append `- [x] <the user's text, verbatim> 🛫 <today> ✅ <today>` below the last item.
@@ -49,7 +49,7 @@ Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (
    - `ps:`: add the pair `ref` when it is not there. One value stays a string; a second turns `ps:` into a YAML list. Never remove or reorder an existing value.
    - `area:`: add the pair's area (or the (c) choice) when not there; a list when several.
    - (b) = `-` writes `area:` only.
-5. **Finish** ((e) = yes): `status: 🟢Done`, `DateDone: <today>`.
+5. **Finish** ((e) = yes): `status: Done`, `DateDone: <today>`.
 6. **Daily note**: find today's note by name; when missing, create it fully rendered (`conventions.md` **Daily note** shape). If no `- task::` line links this task, write `- task:: [<file name>](<relative path>)`: fill an empty `- task::` placeholder when there is one, else add the line after the last `- task::` line (or after `- Prev::`). Never add a second line for the same task.
 
 New areas follow the registry rules (append with the next number, in the same write).

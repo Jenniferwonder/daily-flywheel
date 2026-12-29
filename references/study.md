@@ -75,7 +75,7 @@ tags:
   - <DECK_TAG>
 DateStarted: YYYY-MM-DD
 DateModified: YYYY-MM-DD
-status: 🟡Doing
+status: In Progress
 draft: true
 ---
 
