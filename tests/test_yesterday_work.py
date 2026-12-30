@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import yesterday_work as yw  # noqa: E402
@@ -136,6 +137,21 @@ class YesterdayWorkTest(unittest.TestCase):
 
     def test_date_started_counts(self):
         self.assertEqual([r["note"] for r in self.rows(date(2030, 1, 1))], ["req-demo-build"])
+
+    def test_two_file_layout_reads_session_dates_from_the_index_note(self):
+        (self.notes / "req" / "req-moved.md").write_text(
+            "---\nDateStarted: 2029-12-01\n---\n# x\n\n### Context\n\nSome context.\n", encoding="utf-8")
+        idx = self.daily / "Tasks" / "Req" / "req-moved-idx.md"
+        layout = SimpleNamespace(two_file=True, notes_dir=self.notes / "req")
+        got = lambda: [r["note"] for r in yw.collect(DAY, self.notes, self.daily, ["req"], layout)]
+        for item in ('  - {id: "a", title: "x", date: "2030-01-02", cost: 1}', "  - id: a\n    date: 2030-01-02"):
+            idx.write_text(f"---\nstatus: To Do\nclaude_sessions:\n{item}\n---\n", encoding="utf-8")
+            self.assertIn("req-moved", got())
+        idx.write_text('---\nclaude_sessions:\n  - {id: "a", date: "2029-12-30"}\n---\n', encoding="utf-8")
+        self.assertNotIn("req-moved", got())
+        # Single-note layout: an index note's sessions are not looked at.
+        idx.write_text("---\nclaude_sessions:\n  - id: a\n    date: 2030-01-02\n---\n", encoding="utf-8")
+        self.assertNotIn("req-moved", [r["note"] for r in self.rows()])
 
     def test_empty_day(self):
         self.assertEqual(self.rows(date(2031, 5, 5)), [])

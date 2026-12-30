@@ -11,8 +11,9 @@ A note counts as worked on that day when its frontmatter has:
 Skipped: index notes (`*-idx.md`), monthly ad-hoc notes (`*-adhoc-*`), anything under an
 `Archive` folder, and notes with no evidence to draft from (e.g. a linter-only DateModified bump).
 
-In the two-file layout (task_paths.py) a content note's index note also counts: an item ticked that
-day (`✅ <date>`) or a `## Progress` line starting with that date. Its ticked items are added to the
+In the two-file layout (task_paths.py) a content note's index note also counts: a `claude_sessions`
+item with that date, an item ticked that day (`✅ <date>`) or a `## Progress` line starting with that
+date. Its ticked items are added to the
 evidence and its `status` is used.
 
 Folders scanned:
@@ -61,14 +62,19 @@ def split_note(text):
     return (m.group(1), m.group(2)) if m else ("", text)
 
 
+def session_on(fm, day):
+    """True when a `claude_sessions` item has this date (block or one-line `{...}` items)."""
+    m = re.search(r"^claude_sessions:[ \t]*\n((?:[ \t]+.*\n?)*)", fm + "\n", re.M)
+    return bool(m and re.search(rf"(?:^\s+(?:-\s+)?|[{{,]\s*)date:\s*['\"]?{day.isoformat()}\b", m.group(1), re.M))
+
+
 def worked_on(fm, day, task_note):
     d = day.isoformat()
     if scalar(fm, "DateStarted") == d:
         return True
     if task_note and scalar(fm, "DateModified") == d:
         return True
-    m = re.search(r"^claude_sessions:[ \t]*\n((?:[ \t]+.*\n?)*)", fm + "\n", re.M)
-    return bool(m and re.search(rf"^\s+-?\s*date:\s*['\"]?{d}\b", m.group(1), re.M))
+    return session_on(fm, day)
 
 
 def clip(s):
@@ -176,7 +182,8 @@ def collect(day, notes_vault, daily_vault, dirs, layout=None):
             idx = idx_note(tasks_dir, stem) if two and not task_note else None
             ifm, ibody = split_note(idx.read_text(encoding="utf-8")) if idx else ("", "")
             ticked = done_items(ibody, day)
-            if not fm or not (worked_on(fm, day, task_note) or ticked or progressed(ibody, day)):
+            if not fm or not (worked_on(fm, day, task_note) or session_on(ifm, day) or ticked
+                              or progressed(ibody, day)):
                 continue
             ev = evidence(body, day) + ticked
             if not ev:  # nothing to draft from, e.g. a linter-only DateModified bump

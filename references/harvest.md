@@ -17,7 +17,7 @@ How a pair is drafted, shown, answered, compared, written and linked is defined 
 Source: the conversation already in context. Don't parse transcripts for it.
 
 1. **Name the goal** in one line for yourself: what the user was trying to achieve and why, from their requests, corrections, choices and approvals. Tool output, code and debugging may support a solution (was it done, did it work); they are never where a problem comes from.
-2. **Find the session's task note** (for `From`, `ps:` and `## Lessons learned`): the note whose frontmatter `claude_sessions` lists `$CLAUDE_CODE_SESSION_ID` (`rg -l "$CLAUDE_CODE_SESSION_ID"` in the `REVIEW_DRAFT_DIRS` folders and `{{DAILY_VAULT}}/Tasks`; skip monthly ad-hoc notes), else the note the user worked on by name in this session. None → `From` is `this session` / `本次会话`. Its link note is defined in `pairs.md` 6.
+2. **Find the session's task note** (for `From`, `ps:` and `## Lessons learned`): the note whose frontmatter `claude_sessions` lists `$CLAUDE_CODE_SESSION_ID`; in the two-file layout the list may be in the index note, whose content note is then the task note (`rg -l "$CLAUDE_CODE_SESSION_ID"` in the `REVIEW_DRAFT_DIRS` folders and `{{DAILY_VAULT}}/Tasks`; skip monthly ad-hoc notes), else the note the user worked on by name in this session. None → `From` is `this session` / `本次会话`. Its link note is defined in `pairs.md` 6.
 3. **Draft 0–3 pairs** with `pairs.md` 1 and 2. A session that served several goals may give one draft per goal; don't split one goal into several drafts to fill the table. With nothing that passes the value check, show `harvest.draft_empty` in place of the table.
 
 A session with no usable work in it (just started, or only this command) goes to Step 1b instead.
