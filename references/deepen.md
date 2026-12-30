@@ -26,7 +26,7 @@ Read the whole pair note. Ask **one** question at a time, chosen by what is miss
 | plan | what will you try? | `plan` |
 | result | what did you do, did it work? | `tried` |
 | solution after a try worked | accept or edit the one-sentence draft | `solve` |
-| cause | why does it happen? | `why` |
+| cause | the last time it happened, what was missing or wrongly assumed at that moment? | `why` |
 | proof | what shows this hurts you, and others? (offer a public search; write only linked items the user accepts) | `evidence` |
 | lasting fix | what check, rule or habit now stops it? | `prevention` |
 | outside proof | who else has used it, and did it work? | `proven` |
