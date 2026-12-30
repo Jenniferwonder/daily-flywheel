@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pair_store  # noqa: E402
 import task_paths  # noqa: E402
 from check_pair import fm_values, frontmatter, read_config_key  # noqa: E402
 
@@ -127,6 +128,16 @@ def pairs(vault):
                 "has_solution": bool(fields.get("solution", "").strip()),
                 "share": "#share" in line,
             })
+    for x in pair_store.all_pairs(pair_store.pairs_dir(vault)):
+        out.append({
+            "ref": f"[[{x['id']}]]",
+            "date": x["started"],
+            "block": x["id"],
+            "area": x["area"],
+            "problem": x["problem"],
+            "has_solution": bool(x["solution"]),
+            "share": x["share"],
+        })
     out.sort(key=lambda x: (x["date"], x["block"]), reverse=True)
     return out
 

@@ -16,7 +16,8 @@ Accepted `ps:` values (a string or a YAML list of strings):
 In the two-file layout (task_paths.py), <note.md> may be any file of the task: `ps:` is read from its
 tracking note and the six fields from the content note's `## Problem & goal`.
 
-A pair is a list item holding both `problem::` and `solution::` (inline fields).
+A pair is a pair note ([[ps-NNNN-slug]], pair_store.py) with a problem and a plan, tried, solution
+or evidence; or, in a daily note, a list item holding both `problem::` and `solution::` (inline fields).
 `--public` also requires the six `## Problem` fields and no `待确认` / `to confirm` marker
 (SKILL.md rule 13b, conventions.md **Problem link**).
 
@@ -122,11 +123,23 @@ def pair_lines(text):
     return [ln for ln in text.split("\n") if re.match(r"^\s*-\s", ln) and "problem::" in ln]
 
 
+def note_pair_status(note, raw):
+    """A pair note (pair_store.py) is complete with a problem and something on it to act on."""
+    import pair_store
+    pair = pair_store.load(note)
+    acted = pair["solution"] or any(pair["records"][k] for k in ("plan", "tried", "evidence"))
+    if pair["problem"] and acted:
+        return {"ref": raw, "status": "ok"}
+    return {"ref": raw, "status": "incomplete", "reason": f"{note.stem} lacks a problem, or any plan / tried / solution / evidence"}
+
+
 def check_ref(vault, raw):
     path, block = parse_ref(raw)
     note = resolve_note(vault, path)
     if not note:
         return {"ref": raw, "status": "broken", "reason": f"note not found: {path}"}
+    if not block and re.match(r"^ps-\d{4,}-", note.stem):
+        return note_pair_status(note, raw)
     text = note.read_text(encoding="utf-8").replace("\r\n", "\n")
     if block:
         hit = [ln for ln in text.split("\n") if re.search(rf"\s\^{re.escape(block)}\s*$", ln)]

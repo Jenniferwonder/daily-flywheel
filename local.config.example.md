@@ -47,6 +47,11 @@ PUBLISH_SLOTS: pub_a, pub_b, pub_c
 # Frontmatter `areas:` list (number = position) + `retired:` list. Created on first use.
 PAIR_AREAS_FILE: Daily\ref-ps-pair-areas.md
 
+# Pair notes (one per problem + solution pair), relative to DAILY_VAULT.
+PAIRS_DIR: Pairs
+# Evidence entries a problem piece needs (at least one own and one from others).
+PROBLEM_EVIDENCE_MIN: 3
+
 # Optional. Last-7-day sourced topics for df plan (gitignored).
 # Copy local.hot-topics.example.md → local.hot-topics.md
 HOT_TOPICS_FILE: local.hot-topics.md
