@@ -155,7 +155,7 @@ python3 -I scripts/work_block.py --date 2030-01-02 --json
 
 List the notes worked on yesterday (or `--date`): notes under `REVIEW_DRAFT_DIRS` and
 `{{DAILY_VAULT}}/Tasks` whose `DateStarted`, `claude_sessions` date or (task notes only)
-`DateModified` matches, with title, area and short evidence. `df review` Step 1 drafts one
+`DateModified` matches (in the two-file layout, also a session date in the index note), with title, area and short evidence. `df review` Step 1 drafts one
 problem + solution pair per row from it. Read-only; prints a JSON list (`[]` for a quiet day).
 
 ```bash
