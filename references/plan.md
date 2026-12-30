@@ -54,7 +54,7 @@ If neither gate applies, skip Step 0b.
 
 ## Pairs in the plan
 
-Read `python3 -I scripts/pair_depth.py`. Show one line per pair not shared or new since last share (level, next step), changed first. Candidates show the pair's level and the record the day should fill; include one deepen candidate (`--suggest`) and every ready problem, solution or re-share piece. A task's `ps:` is the pair note link. Monthly pair and post counts are a direction, not pass/fail. **Scope:** part-time workdays include Jira sprint and backlog tickets (mine or unassigned) and related pairs; full-time plans only career, content and their pairs, with no Jira call. **Sunday:** also list the week's new records (`--since`), pairs ready to share, and pick one pair to deepen next week.
+Read `python3 -I scripts/pair_depth.py`. Show one line per pair not shared or new since last share (level, next step), changed first. Candidates show the pair's level and the record the day should fill; include one deepen candidate (`--suggest`) and every ready problem, solution or re-share piece. A task's `ps:` is the pair note link. Monthly pair and post counts are a direction, not pass/fail. **Scope:** part-time workdays include Jira sprint and backlog tickets (mine or unassigned) and related pairs; full-time plans only career, content and their pairs, with no Jira call. The backlog can hold hundreds of tickets: list at most the 10 most relevant (in the open sprint first, then those tied to a pair or career goal) and say how many are left. **Sunday:** also list the week's new records (`--since`), pairs ready to share, and pick one pair to deepen next week.
 
 The yesterday gate accepts a `pair::` line as well as `skipped::`, `merged::`, `gap::` and old pair lines.
 
