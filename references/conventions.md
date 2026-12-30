@@ -255,7 +255,7 @@ Every public deliverable answers a real problem someone else also has. The sourc
 
 For a pair note, `ps: "[[ps-NNNN-slug]]"` needs a problem and a plan, tried, solution or evidence.
 
-**Gate (SKILL.md rule 13b):** `df ship` Step 2b and `df final` Step 1 stop when `ps` is missing, the linked pair lacks `problem::` or `solution::`, any field is empty, or the marker is still there. `df final` also stops while 解法 says the result is pending.
+**Gate (SKILL.md rule 13b):** `df ship` Step 2b and `df final` Step 1 stop when `ps` is missing, `check_pair.py` rejects the linked pair (a pair note with no problem, or no plan, tried, solution or evidence; an old block-ID pair without `problem::` or `solution::`), any field is empty, or the marker is still there. `df final` also stops while 解法 says the result is pending.
 
 **Public repository:** a public personal project (deliverable `other`, or a repo the task ships) uses the same task fields. Its README opens with Problem (reader, symptom, cost) → Solution → who it is for, written from the six fields, before the repo is made public or tagged for release.
 

@@ -14,7 +14,7 @@ Read the north-star objective first: `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — Pu
 
 Before any candidate work. The gate checks **one thing**: yesterday's problem + solution pair (`review.md` Step 1b). Every other review step is skippable.
 
-1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a list item with both `problem::` and `solution::`, a `skipped:: true` line, a `merged::` line, or a `gap::` line.
+1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a `pair::` line, an old list item with both `problem::` and `solution::`, a `skipped:: true` line, a `merged::` line, or a `gap::` line.
 2. **Day one** (no earlier daily note exists at all): skip gate; continue.
 3. **Pair, `skipped::`, `merged::` or `gap::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block, with the same fixed-number area menu as `review.md` Step 1 (answer by number, or `0` / a new name, which is appended to the registry), and write the area name back onto that pair; a missing area never blocks.
 4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `UI_LANG` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
