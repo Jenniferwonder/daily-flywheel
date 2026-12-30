@@ -71,10 +71,53 @@ wikilink or the path of any of its files. `check_pair.py`, `done_targets.py` and
 python3 -I scripts/task_paths.py cpe-demo
 ```
 
+## `pair_store.py`
+
+Read and write pair notes: one note per problem + solution pair in `{{DAILY_VAULT}}/{{PAIRS_DIR}}`
+(default `Pairs`), named `ps-NNNN-<slug>.md`. The number is never reused and the name never changes,
+so links survive wording and area changes. Every addition is a dated record (`plan`, `tried`,
+`evidence`, `why`, `explained`, `shared`, `proven`, …; `references/pairs.md`); `solve` sets the
+current solution and keeps its history. `<pair>` is a note name, a `[[wikilink]]` or a path. Every
+write prints JSON.
+
+```bash
+python3 -I scripts/pair_store.py new --problem "..." --area time-management [--plan "..."] [--private]
+python3 -I scripts/pair_store.py add ps-0001-slug tried "did X → worked"
+python3 -I scripts/pair_store.py solve ps-0001-slug "what works now"
+python3 -I scripts/pair_store.py list
+```
+
+## `pair_depth.py`
+
+Read-only. Work out each pair's level (0 Captured → 5 Proven), share state and readiness (problem
+piece, solution piece, re-share) from its records. Default prints every pair as JSON; `--since
+YYYY-MM-DD` lists pairs with a counting record since that day; `--suggest` picks the pair to deepen
+next; `--check` lists anything out of sync (empty list = fine). `df review`, `df plan` and
+`df deepen` use it; the vault's problem-solution dashboard mirrors the same level rule.
+
+```bash
+python3 -I scripts/pair_depth.py --check
+```
+
+## `migrate_pairs.py`
+
+One-time move of old daily-note pair lines (`problem::` / `solution::`) into pair notes, in two
+steps. `plan` writes a proposal and changes nothing: each old solution is split into plans (parts
+starting `plan:` / `I'll` / `计划`) and tried entries marked `→ worked`, which you check. `apply`
+backs up every file it changes, creates the notes, replaces each daily line with a `pair::` link
+(keeping `merged::` lines) and repoints `ps:` block links. A `ps:` that links a whole daily note
+rather than a block is not repointed: fix it by hand (`check_pair.py` reports it).
+
+```bash
+python3 -I scripts/migrate_pairs.py plan  /tmp/pair-migration.json
+python3 -I scripts/migrate_pairs.py apply /tmp/pair-migration.json ~/backups/pair-migration/
+```
+
 ## `check_pair.py`
 
-Check that a task note's `ps:` links one valid problem + solution pair (block ID
-`^ps-<area>-YYYYMMDD` on a list item with `problem::` and `solution::`). `--public` also checks
+Check that a task note's `ps:` links one valid problem + solution pair: a pair note
+(`[[ps-NNNN-slug]]`) with a problem and at least one plan, tried, solution or evidence record, or an
+old daily-note block ID (`^ps-<area>-YYYYMMDD` on a list item with `problem::` and `solution::`). `--public` also checks
 the six `## Problem` fields and the confirm marker. One JSON line per note; exit 0 only
 when every note passes. `df ship` Step 2b and `df final` Step 1 run it.
 
@@ -90,7 +133,8 @@ non-zero exit. That turns the prose gate into a hook the agent cannot skip.
 
 Read-only. List what `df done` can link a finished piece of work to, as one JSON object:
 today's daily note, open task notes in `Tasks/New/{Backlog,Todo}` (linked from today first,
-then `In Progress`), every pair with a block ID (newest first, with the exact `ps:` value), and the
+then `In Progress`), every pair note and every old pair with a block ID (newest first, with the exact
+`ps:` value), and the
 area registry minus retired areas. Ranking by meaning is left to the agent (`references/done.md`).
 
 ```bash

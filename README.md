@@ -19,11 +19,11 @@ Daily Flywheel 是一个 AI Agent Skill。你告诉它大目标和今天能投�
 | `df init` | 你的长期目标与现有能力 | 可验收的结果阶梯、能力里程碑和选题基线 |
 | `df review` | 昨天的问题与解法（必填）+ 可跳过的行动与计数 | 问题与解法记录、任务复盘、`reviewed` 戳记、大目标 Snapshot/阶梯勾选、已发文章镜像；可选周焦点微调 |
 | `df plan` | 今天的时间预算（full-time 当天输入 / part-time 每周时间块；须已写问题与解法）；可选更新热点 | 3–5 个文章/脚本候选（对齐大目标 + 热点笔记） |
-| `df study` | 学习资源 + 类型（book/codebase/video/tutorial，可推断） | 题单（读前一次给全）→ 回答感悟 → 逐题评价建议 → Anki 卡片（确认后写入）→ 供料文章 |
-| `df ship` | 今天实际完成的工作；可加 `--lang zh/en` | 冻结 v1 + 导出路径待改稿（中文或英文；漏斗骨架；读风格摘要+校准） |
+| `df deepen` | 不填、一个问题、一个领域，或一个学习资源（`df study` 仍可用） | 一次问一个问题，深挖已有的问题与解法（计划、尝试、解法、原因、证据）；给资源时走问答式阅读和 Anki 卡片。不新建问题与解法 |
+| `df ship` | 今天实际完成的工作 | 冻结 v1 + 导出路径待改稿，一律中文（问题篇、解法篇或再分享；漏斗骨架；读风格摘要+校准） |
 | `df comment` | 手改后的终稿（可选） | 清单打分（不拦 final）+ 四行点评 |
-| `df final` | 确认终稿 | 文章：配图+图床回贴+校准+发布交接；脚本：跳过配图 |
-| `df harvest` | 不填，或用引号写一个想法 | 根据本次会话的目标建议问题与解法，或给旧的那组做补充；可采用、修改、跳过或自己写，记进今天的日记 |
+| `df final` | 确认终稿（`df comment` 得分 80% 以上） | 文章：配图+图床回贴+校准+英文版+发布交接；脚本：跳过配图 |
+| `df harvest` | 不填，或用引号写一个想法 | 根据本次会话的目标建议问题与解法，或给旧的那组做补充；可采用、修改、跳过或自己写，存成问题与解法笔记，并从今天的日记链接 |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | 查看或切换时间模式；修改 part-time 每周时间块 |
 
 忘了命令？输入 `df ls`（或 `df help`、`df 命令`）列出全部命令、参数和作用，不读 vault。
@@ -41,7 +41,8 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 - **每天直接产出，不再面对空白日记。** 候选受长期目标和真实时间预算约束，超时的任务不会混进来。
 - **复用现有 Obsidian 系统。** 日记、任务、项目、周月复盘仍是普通 markdown，不把知识锁进另一款应用。
 - **从计划一直走到发布。** 它不止列待办，还负责成稿、点评、配图、发布链接回写与后续反馈收集。
-- **学习也能变成产出。** 可选 `df study`：给定一本书 / 代码仓库 / 视频 / 教程，读前一次给全高价值问题，回答后逐题点评，知识点沉淀为 Anki 兼容卡片并回链主题笔记，直接为系列文章供料。
+- **问题长成专长。** 每组问题与解法是一篇独立笔记，随时间追加带日期的记录（计划、尝试、解法、证据、已发文章、对别人也有效的证明）。等级从 0 Captured 到 5 Proven，告诉你下一步做什么。
+- **学习也能变成产出。** 可选 `df deepen`（别名 `df study`）：一次一个问题深挖已有的问题与解法，或给定一本书 / 代码仓库 / 视频 / 教程，读前一次给全高价值问题，回答后逐题点评，知识点沉淀为 Anki 兼容卡片并回链主题笔记，直接为系列文章供料。
 - **越用越贴近你的写法。** 首稿与终稿的差异会沉淀为私有改稿规则，后续草稿逐步减少重复手改。
 - **真实目标和渠道配置只留本地。** 目标、数字、账号与导出步骤不会写进开源仓库。
 - **中英双语 UI。** 在 `local.config.md` 设 `LANGUAGE: zh` 或 `en`；对话与生成散文跟偏好走，vault 结构字段保持稳定（见 `references/i18n.md`）。
@@ -53,7 +54,8 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 | 目标级联 | 年 → 月 → 周 → 日单源下推；任务须带 `goalDim` / `goalStep` / `deliverable` | 大目标笔记 / 月记 / 周记 |
 | 昨日复盘 | 收链接与反馈、写任务 Review、刷新 Snapshot、自动勾阶梯；触发时提议优化方向 | 任务 + 大目标笔记（vault 内） |
 | 今日决策 | 按**最新**大目标、当天时间与 URL 热点笔记，三维过滤出 3–5 个文章/脚本候选 | 今日日记 `## Actions` + 任务文件 |
-| 问答式学习 | 可选 `df study`：按资源类型路由（书/代码/视频/教程）；问题覆盖全章 → 评价 → Anki 兼容卡片（内部复习） | 知识库 `STUDY_CARDS_DIR`（卡片）+ 任务卡（题单/回答/评价） |
+| 问题与解法笔记 | 每组一篇笔记，记录带日期；等级（0 Captured → 5 Proven）、分享状态和下一步由脚本算出，不手填 | 日记 vault 的 `PAIRS_DIR` |
+| 问答式学习 | 可选 `df deepen` / `df study`：按资源类型路由（书/代码/视频/教程）；问题覆盖全章 → 评价 → Anki 兼容卡片（内部复习） | 知识库 `STUDY_CARDS_DIR`（卡片）+ 任务卡（题单/回答/评价） |
 | 成稿双写 | `df ship`：任务冻结 v1，导出路径供手改 | 任务 `## Outcomes` + 导出目录 |
 | 第一读者点评 | 可选 `df comment`；清单打分（不拦 final）+ 四行点评；写入 `commented` | 聊天 + 任务 frontmatter |
 | 定稿收尾 | `df final`：配图/图床/校准/发布交接（脚本跳过配图） | 导出稿 + `local.article.memory.md` |
@@ -86,7 +88,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 （断档时只复盘最近一天）→ 问题与解法（必填；从昨天笔记生成的草稿可采用、修改或跳过，也可自己写）→ 扫发布链接 + 镜像已发文章 → 其余可跳过：计数与反馈、任务 Review → reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
 ```
 
-问题与解法写进日记 `### 问题与解法`，用 Dataview 行内字段，可以做成每日问题-解法看板。值得写成文章的加 `#share`，`df plan` 会把它当选题素材。
+每组问题与解法是 `PAIRS_DIR` 里的一篇笔记（`ps-NNNN-<slug>.md`），日记 `### 问题与解法` 只放一行 `pair::` 链接。复盘还会建议任务状态（`To Do`、`In Progress`、`Done`），把新的发布链接记到关联的问题与解法上，并推荐一组去深挖。默认带 `tags: [share]`，`df plan` 会把它当选题素材；不想公开的就不带这个标签。
 
 真实目标数字只写在你 vault 的大目标笔记里，不会进入开源 skill 仓库。
 
@@ -96,9 +98,11 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 检查 reviewed →（周日/月末周月复盘）→ 读最新大目标 → 可选刷新热点笔记 → 三维过滤出候选 → 写入日记与任务
 ```
 
-昨天没写问题与解法会硬挡（只挡这一项）。时间预算是**硬上限**。默认推文章或视频脚本。候选必须同时服务本周格子和（有 URL 的）热点笔记；搜不到的源写「未取到」，不编造热点。
+昨天没写问题与解法会硬挡（只挡这一项）。时间预算只决定**今天做多少**，不决定一篇文章的大小：宁可分几天写完，也不删理由和证据。默认推文章或视频脚本。候选必须同时服务本周格子和（有 URL 的）热点笔记；搜不到的源写「未取到」，不编造热点。
 
-### `df study` — 可选：问答驱动的阅读学习
+### `df deepen` — 可选：深挖问题与解法，或带问题读
+
+不填时推荐最多 3 组可深挖的问题与解法；给一个问题或领域时打开匹配的那组（没有就推荐最接近的）。之后一次问一个问题，按这组缺什么来问（计划、尝试和结果、解法、原因、证据），只写你认可的内容。它不新建问题与解法，新建用 `df harvest`。
 
 输入一个学习资源和它的类型。不给类型时按资源推断：`.pdf`/`.epub` → book、含 `.git` 的目录 → codebase、视频文件/链接 → video、`.md`/`.html`/文档链接 → tutorial。流程按类型路由：
 
@@ -114,9 +118,9 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 ### `df ship` → 手改 →（可选）`df comment` → `df final`
 
 ```
-ship：**只手动触发**；公开产出（文章 / 脚本 / 公开仓库）必须先链接一组问题与解法（任务 `ps:`）并确认 `## Problem` 6 项，否则不写正文；`--lang zh|en`（或在指令里说「英文」）选文章语言，存到任务 `lang`；正文前必经定题（brainstorm，可借 brainstorming skill）→ 大纲确认（可借 writing-assistant skill）→ 才双写 v1（漏斗骨架；读风格摘要+校准，不重读长范文）
+ship：**只手动触发**；公开产出（文章 / 脚本 / 公开仓库）必须先链接一组问题与解法（任务 `ps:`）并确认 `## Problem` 6 项，否则不写正文；正文一律中文（`lang: zh`），篇型由问题与解法决定：问题篇（有证据，不声称已解决）、解法篇（等级 3）或再分享；正文前必经定题（brainstorm，可借 brainstorming skill）→ 大纲确认（可借 writing-assistant skill）→ 才双写 v1（漏斗骨架；读风格摘要+校准，不重读长范文）
 comment：确认终稿后清单打分（不拦 final）+ 四行点评，写 commented
-final：再确认终稿 → 配图+OSS（文章）→ 校准 → 发布交接
+final：再确认终稿 → 80% 质量线（df comment 得分，可由你放行）→ 配图+OSS（文章）→ 校准 → 英文版 `<终稿名>.en.md` → 在问题与解法上记 `explained` → 发布交接
 ```
 
 缺 `local.article.config.md` 时文章 ship/final 会直接拒绝，而不是退化成无约束草稿。脚本日缺 `SCRIPT_STYLE_PATH` 或 `script-craft.md` 同样拒绝，且不会去读文章文风。
@@ -132,7 +136,7 @@ Obsidian 社区插件，5 个必需，加核心的 daily notes：
 | `obsidian-tasks-plugin` | 待办的 Due / Todo / Done 区块 |
 | `obsidian-kanban` | 任务看板 |
 | `periodic-notes` | 周报月报 |
-| `obsidian-to-anki-plugin` | （可选，`df study`）把知识点卡片导出到 Anki；不装则卡片只留在 Obsidian |
+| `obsidian-to-anki-plugin` | （可选，`df deepen`）把知识点卡片导出到 Anki；不装则卡片只留在 Obsidian |
 
 ## 安装与配置
 
@@ -162,7 +166,9 @@ cp local.config.example.md local.config.md
 | `PUBLISH_SLOTS` | 任务 frontmatter 里存发布链接的字段名，逗号分隔，按你希望被询问的顺序 |
 | `HOT_TOPICS_FILE` | 近 7 天带 URL 的热点笔记（gitignore）。默认 `local.hot-topics.md` |
 | `EXTRA_ARCHETYPES` | 可选，只给自己用的候选类型，不进开源文档 |
-| `STUDY_CARDS_DIR` | 可选。`df study` 卡片与主题笔记目录（和 `TASK_NOTES_DIR` 一样，是允许写入 `NOTES_VAULT` 的例外）；留空禁用 study |
+| `PAIRS_DIR` | 问题与解法笔记的目录，相对 `DAILY_VAULT`。默认 `Pairs` |
+| `PROBLEM_EVIDENCE_MIN` | 问题篇需要的证据条数，至少一条自己的、一条别人的。默认 `3` |
+| `STUDY_CARDS_DIR` | 可选。`df deepen` 卡片与主题笔记目录（和 `TASK_NOTES_DIR` 一样，是允许写入 `NOTES_VAULT` 的例外）；留空禁用 study |
 | `TASK_NOTES_DIR` / `TASK_INDEX_DIR` | 可选，任务拆成两个文件：内容笔记（目标、来源、产出、影响）和跟踪笔记（状态、待办、进展）。留空 = 每个任务一个文件。另有 `TASK_NOTE_PREFIX`、`TASK_NOTE_TEMPLATE` |
 | `STUDY_DECK_PREFIX` | 可选。Anki deck 前缀，如 `AI-Engineering` |
 | `STUDY_TYPES` | 可选。支持的学习类型：`book, tutorial, codebase, video`，可扩展 |
@@ -215,10 +221,10 @@ references/
   init.md                           一次性引导
   review.md                         昨日复盘（问题与解法 + 文章镜像）
   harvest.md                        随时记录问题与解法（取自本次会话，或自己写）
-  pairs.md                          review 与 harvest 共用：问题与解法怎么起草、提问、写入、链接
+  pairs.md                          review 与 harvest 共用：问题与解法笔记、等级、分享状态；怎么起草、提问、写入、链接
   mode.md                           时间模式与每周时间块（df mode）
   plan.md                           今日计划（三维过滤 + 热点笔记）
-  study.md                          可选问答式学习（按资源类型路由 + 卡片模板）
+  deepen.md                         可选：深挖问题与解法，或问答式学习（按资源类型路由 + 卡片模板）
   ship.md                           初稿双写（漏斗骨架；风格摘要 + 校准）
   comment.md                        可选点评（清单打分不拦 final）
   final.md                          定稿配图 / 校准 / 发布交接
@@ -228,7 +234,7 @@ local.article.config.example.md     人设 / 读者 / 导出 / 配图模板（�
 local.article.style.example.md      抽出来的文章风格摘要模板（私有）
 script-craft.example.md             脚本大纲闸模板（工作副本 `script-craft.md` 不入库）
 local.hot-topics.example.md         近 7 天热点笔记模板（私有）
-scripts/                            OSS 图床上传（df final）
+scripts/                            问题与解法笔记、等级、迁移、检查、OSS 图床上传（见 scripts/README.md）
 ```
 
 `SKILL.md` 只做路由，按阶段只加载一个 mode reference（`review` 和 `harvest` 另外共用 `pairs.md`）。这是刻意的上下文控制：一次对话不需要把全部文档读进去。想改行为就改对应那一份。

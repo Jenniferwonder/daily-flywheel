@@ -17,11 +17,11 @@ Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hou
 | `df init` | Your long-term goal and current capabilities | Verifiable result ladders, capability milestones, and a topic baseline |
 | `df review` | Yesterday's problem + solution (required) + skippable work and counters | Problem/solution log, task retro + `reviewed`, objective Snapshot/ladder ticks, published-post mirror; optional week-focus tweak |
 | `df plan` | Today's budget (full-time: hours entered; part-time: weekly blocks; requires yesterday's problem + solution); optional hot-topic refresh | 3–5 article/script candidates (objective + sourced hot topics) |
-| `df study` | Learning resource + type (book/codebase/video/tutorial; inferred when omitted) | Question set (all upfront) → answers/reflection → per-question evaluation → Anki cards (after confirmation) → article feed |
-| `df ship` | What you actually completed; optional `--lang zh/en` | Frozen v1 + editable export draft (Chinese or English; funnel skeleton; style abstract + memory) |
+| `df deepen` | Nothing, a problem, an area, or a learning resource (`df study` still works) | One question at a time to deepen an existing pair (plan, try, solution, cause, evidence); for a resource, the question-driven reading loop and Anki cards. Never creates a pair |
+| `df ship` | What you actually completed | Frozen v1 + editable export draft, always in Chinese (problem piece, solution piece or re-share; funnel skeleton; style abstract + memory) |
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
-| `df final` | Confirmed final draft | Article: images + OSS + calibrate + handoff; script: skip images |
-| `df harvest` | Nothing, or a thought in quotes | Suggested problem + solution pairs from the current session's goal, or additions to earlier ones; accept, edit, skip or write your own, saved to today's note |
+| `df final` | Confirmed final draft (`df comment` score of 80% or more) | Article: images + OSS + calibrate + English counterpart + handoff; script: skip images |
+| `df harvest` | Nothing, or a thought in quotes | Suggested problem + solution pairs from the current session's goal, or additions to earlier ones; accept, edit, skip or write your own, saved as pair notes and linked from today's note |
 | `df mode` | `switch` / `full-time` / `part-time` / `capacity` | Show or switch time mode; edit part-time weekly blocks |
 
 Forgot a command? Type `df ls` (or `df help`) to list every command with its arguments and purpose; it reads no vault files.
@@ -39,7 +39,8 @@ Then copy the two example configs, fill in your vault paths and article preferen
 - **Ship every day instead of facing a blank note.** Candidates are constrained by your long-term goal and real time budget; oversized work never enters the list.
 - **Keep the Obsidian system you already own.** Daily notes, tasks, projects, and weekly/monthly reviews remain ordinary markdown.
 - **Go all the way from plan to publish.** It handles the draft, critique, illustrations, publish-link sync, and later feedback collection — not just a to-do list.
-- **Turn learning into output.** Optional `df study`: point it at a book / codebase / video / tutorial; high-value questions arrive upfront, answers are evaluated, and knowledge points become Anki-compatible cards linked from the theme note — feeding the article pipeline.
+- **Problems grow into expertise.** Each problem + solution pair is its own note that gains dated records over time (plan, tried, solution, evidence, published pieces, proof it worked for others). Its level, from 0 Captured to 5 Proven, says what to do next.
+- **Turn learning into output.** Optional `df deepen` (alias `df study`): deepen a pair one question at a time, or point it at a book / codebase / video / tutorial; high-value questions arrive upfront, answers are evaluated, and knowledge points become Anki-compatible cards linked from the theme note — feeding the article pipeline.
 - **Make later drafts sound more like you.** Differences between the first and final drafts become private editing rules, reducing repeated manual fixes over time.
 - **Keep real goals and channel setup local.** Goals, numbers, accounts, and export steps never enter the open repository.
 - **Bilingual UI.** Set `LANGUAGE: zh` or `en` in `local.config.md`; chat and generated prose follow it. Vault schema keys stay stable (see `references/i18n.md`).
@@ -51,7 +52,8 @@ Then copy the two example configs, fill in your vault paths and article preferen
 | Goal cascade | Year → month → week → day; tasks need `goalDim` / `goalStep` / `deliverable` | Objective / month / week notes |
 | Yesterday review | Sync links, capture counters/feedback, task Review, Snapshot + auto ladder ticks; propose focus tweaks when triggered | Task + objective note (vault only) |
 | Today's decision | From the **latest** objective, hours, and URL-backed hot topics, 3–5 article/script candidates (three-way filter) | Daily `## Actions` + task file |
-| Question-driven study | Optional `df study`: routes by resource type (book/codebase/video/tutorial); questions cover the whole unit → evaluation → Anki-compatible cards (internal review) | `STUDY_CARDS_DIR` cards + task (questions/answers/evaluation) |
+| Pair notes | One note per problem + solution pair with dated records; level (0 Captured → 5 Proven), share state and next step are computed, never typed | `PAIRS_DIR` in the daily vault |
+| Question-driven study | Optional `df deepen` / `df study`: routes by resource type (book/codebase/video/tutorial); questions cover the whole unit → evaluation → Anki-compatible cards (internal review) | `STUDY_CARDS_DIR` cards + task (questions/answers/evaluation) |
 | Dual-write draft | `df ship`: freeze v1 in the task; export path for hand-edits | Task `## Outcomes` + export dir |
 | First-reader critique | Optional `df comment` after confirming final; advisory score + four-line critique; stamps `commented` | Chat + task frontmatter |
 | Finalize | `df final`: images/OSS/calibrate/handoff (scripts skip images) | Export draft + `local.article.memory.md` |
@@ -84,7 +86,7 @@ Every question and reply follows the language of your prompt. A bare command lik
 (after a gap, review only the latest day) -> problem + solution (required; accept, edit or skip drafts from yesterday's notes, or write your own) -> sync publish URLs + mirror published posts -> skippable: counters/feedback, task Review -> reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
 ```
 
-Pairs go into the daily note's `### 问题与解法` as Dataview inline fields, ready for a daily problem/solution dashboard. Tag one `#share` and `df plan` treats it as post material.
+Each pair is a note in `PAIRS_DIR` (`ps-NNNN-<slug>.md`); the daily note's `### 问题与解法` holds a `pair::` link to it. Review also proposes task statuses (`To Do`, `In Progress`, `Done`), records new published links on the linked pairs, and suggests one pair to deepen. A pair is shared by default (`tags: [share]`), so `df plan` treats it as post material; a private pair leaves the tag out.
 
 Real goal numbers stay in your vault objective note — never in the open skill repo.
 
@@ -94,9 +96,11 @@ Real goal numbers stay in your vault objective note — never in the open skill 
 require reviewed -> (Sunday/month-end gates) -> read latest objective -> optional hot-topic refresh -> three-way filter -> write daily + task
 ```
 
-Hard-stops if yesterday has no problem + solution (the only hard stop). The time budget is a **hard ceiling**. Defaults to article/script days. Candidates must serve This Week **and** a URL-backed hot-topics row when one exists; missing sources are marked `not found` — never invented.
+Hard-stops if yesterday has no problem + solution (the only hard stop). The time budget sizes **today's slice**, never the piece: a piece may span several days rather than drop reasons or evidence. Defaults to article/script days. Candidates must serve This Week **and** a URL-backed hot-topics row when one exists; missing sources are marked `not found` — never invented.
 
-### `df study` — optional: question-driven reading loop
+### `df deepen` — optional: deepen a pair, or read with questions
+
+With nothing given it suggests up to 3 pairs to deepen; with a problem or area it opens the matching pair (or suggests the closest). It then asks one question at a time, chosen by what the pair is missing (a plan, a try and its result, a solution, a cause, evidence), and writes only what you accept. It never creates a pair: that is `df harvest`.
 
 Give it a learning resource and its type. When the type is omitted it is inferred: `.pdf`/`.epub` → book, a repo dir with `.git` → codebase, a video file/URL → video, `.md`/`.html`/docs URL → tutorial. The flow routes by type:
 
@@ -112,9 +116,9 @@ All high-value questions covering **every key concept** of the unit are given up
 ### `df ship` → hand-edit → (optional) `df comment` → `df final`
 
 ```
-ship: **manual trigger only**; public output (article / script / public repo) must first link a problem + solution pair (task `ps:`) and have the six `## Problem` fields confirmed, or no draft is written; `--lang zh|en` (or say "in English") picks the article language, saved on the task as `lang`; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
+ship: **manual trigger only**; public output (article / script / public repo) must first link a problem + solution pair (task `ps:`) and have the six `## Problem` fields confirmed, or no draft is written; the draft is always Chinese (`lang: zh`) and its kind comes from the pair: a problem piece (evidence, no solution claimed), a solution piece (level 3) or a re-share; topic brainstorm (brainstorming skill when available) → outline confirmation (writing-assistant skill when available) → then dual-write v1 (funnel skeleton; style abstract + memory, no long sample essays)
 comment: confirm final → advisory checklist score + four-line critique → commented date
-final: confirm final → images+OSS (articles) → calibrate → publish handoff
+final: confirm final → 80% quality bar (df comment score; you may override) → images+OSS (articles) → calibrate → English counterpart `<final name>.en.md` → record `explained` on the pair → publish handoff
 ```
 
 Without `local.article.config.md`, article ship/final refuse rather than drafting unconstrained prose.
@@ -130,7 +134,7 @@ Obsidian community plugins, five required, plus core daily notes:
 | `obsidian-tasks-plugin` | Due / Todo / Done blocks |
 | `obsidian-kanban` | Task board |
 | `periodic-notes` | Weekly and monthly notes |
-| `obsidian-to-anki-plugin` | (optional, `df study`) exports knowledge-point cards to Anki; without it cards stay in Obsidian only |
+| `obsidian-to-anki-plugin` | (optional, `df deepen`) exports knowledge-point cards to Anki; without it cards stay in Obsidian only |
 
 ## Install and configure
 
@@ -160,7 +164,9 @@ cp local.config.example.md local.config.md
 | `PUBLISH_SLOTS` | Frontmatter keys that store publish URLs, comma-separated, in the order you want to be asked |
 | `HOT_TOPICS_FILE` | Last-7-day URL-backed topics note (gitignored). Defaults to `local.hot-topics.md` |
 | `EXTRA_ARCHETYPES` | Optional private candidate rows that never enter the open docs |
-| `STUDY_CARDS_DIR` | Optional. `df study` cards + theme-note directory (a write-allowed `NOTES_VAULT` exception, like `TASK_NOTES_DIR`); blank disables study |
+| `PAIRS_DIR` | Folder for pair notes, relative to `DAILY_VAULT`. Default `Pairs` |
+| `PROBLEM_EVIDENCE_MIN` | Evidence entries a problem piece needs, at least one own and one from others. Default `3` |
+| `STUDY_CARDS_DIR` | Optional. `df deepen` cards + theme-note directory (a write-allowed `NOTES_VAULT` exception, like `TASK_NOTES_DIR`); blank disables study |
 | `TASK_NOTES_DIR` / `TASK_INDEX_DIR` | Optional two-file task layout: content notes (goal, sources, outcomes, impact) and tracking notes (status, actions, progress). Both blank = one file per task. Also `TASK_NOTE_PREFIX`, `TASK_NOTE_TEMPLATE` |
 | `STUDY_DECK_PREFIX` | Optional. Anki deck prefix, e.g. `AI-Engineering` |
 | `STUDY_TYPES` | Optional. Supported learning kinds: `book, tutorial, codebase, video`; extensible |
@@ -215,10 +221,10 @@ references/
   init.md                         one-time bootstrap
   review.md                       yesterday review (problem + solution, post mirror)
   harvest.md                      capture pairs any time (from the current session, or your own words)
-  pairs.md                        shared by review + harvest: how a pair is drafted, asked, written, linked
+  pairs.md                        shared by review + harvest: the pair note, levels, share state; how a pair is drafted, asked, written, linked
   mode.md                         time mode + weekly capacity (df mode)
   plan.md                         morning (three-way filter + hot-topics note)
-  study.md                        optional question-driven study (resource-type routing + card template)
+  deepen.md                       optional: deepen a pair, or question-driven study (resource-type routing + card template)
   ship.md                         evening (funnel skeleton; style abstract + memory)
   comment.md                      optional critique (advisory scorecard; does not block final)
   final.md                        illustrate / calibrate / publish handoff
@@ -228,7 +234,7 @@ local.article.config.example.md   voice / audience / export / illustration templ
 local.article.style.example.md    distilled house-style template (private)
 script-craft.example.md           script outline-gate template (working `script-craft.md` is gitignored)
 local.hot-topics.example.md       last-7-day hot-topics template (private)
-scripts/                          OSS image upload (df final)
+scripts/                          pair notes, levels, migration, checks, OSS image upload (see scripts/README.md)
 ```
 
 `SKILL.md` only routes, and loads exactly one mode reference per phase (`review` and `harvest` also share `pairs.md`). That is deliberate context control — no conversation needs every reference at once. To change behaviour, edit the one file that owns it.
