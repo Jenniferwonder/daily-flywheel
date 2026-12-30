@@ -58,8 +58,8 @@ class PairNoteTest(unittest.TestCase):
         p = self.new()
         ps.add_entry(p, "tried", "rebooted → didn't", D1)
         ps.add_entry(p, "explained", "talk", D1)
-        self.assertEqual(pd.level(ps.load(p)), 0)
-        ps.add_entry(p, "plan", "cache", D1)
+        self.assertEqual(pd.level(ps.load(p)), 2)
+        ps.solve(p, "cache", D1)
         self.assertEqual(pd.level(ps.load(p)), 2)
 
     def test_problem_piece_needs_own_and_outside_evidence(self):

@@ -40,7 +40,7 @@ The highest step with every step up to it filled. Never typed by hand.
 | Level | Reached when | Next step |
 |---|---|---|
 | 0 Captured | only the problem | plan what to try |
-| 1 Planned | a `plan` | try it |
+| 1 Planned | a `plan` (a `tried` implies it) | try it |
 | 2 Tried | a `tried` | if it worked, write the solution; else plan another |
 | 3 Solved | `solution` filled and a `tried` that worked or partly worked | explain it |
 | 4 Explained | an `explained` | get someone else to confirm it works for them |

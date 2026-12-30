@@ -30,7 +30,7 @@ DONE = {"Done", "🟢Done"}
 
 def level(pair):
     r = pair["records"]
-    steps = [bool(r["plan"]), bool(r["tried"]),
+    steps = [bool(r["plan"] or r["tried"]), bool(r["tried"]),
              bool(pair["solution"]) and any(WORKED.search(t) for _, t in r["tried"]),
              bool(r["explained"]), bool(r["proven"])]
     n = 0
