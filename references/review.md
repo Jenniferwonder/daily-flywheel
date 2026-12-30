@@ -20,6 +20,14 @@ Read, in this order:
 
 **Daily note writes (minimal):** do **not** copy Review prose into the daily. If yesterday's daily `## Actions` still has `- [ ]` / `- [x]` checkbox lines (legacy duplicate of the task), **strip those lines** and leave header aggregation only — optionally keep/add `待办：只在任务卡…`. Do not rewrite week/month mirror Focus here — `df plan` Step 0c still owns mirrors after any objective edit.
 
+## Pair notes, status and sync (before Step 1)
+
+1. `python3 -I scripts/pair_depth.py --check`; report only what it finds.
+2. **Task status** (`To Do`, `In Progress`, `Done`). When `scripts/work_block.py` prints `on` (part-time workday), first sync Jira status. Otherwise, for linked tasks with activity yesterday (ticked items, a `## Progress` line, a merged PR) or `In Progress` and idle 7 days, propose a status with the reason (`review.status`); change only what the user picks.
+3. **Work scope:** part-time workdays include Jira sprint and backlog tickets (mine or unassigned) and their pairs. Full-time: only career, content and their pairs; no Jira.
+
+The one question block also carries, after item 1, each skippable: `review.unshared` (one line per pair not shared or new since last share, changed first, with level and next step); the `tried` result of work that moved; `review.solution_draft` for a pair with a working try and no solution; one `review.deepen` (`pair_depth.py --suggest`, question from `deepen.md`); `review.replies` (a reply is `evidence` `(others)` or `proven`). Write answers with `pair_store.py`. The close lists the pairs that gained a record and whether the day counted.
+
 ## Step −1 — Gap check (silent)
 
 Find the **last closed day**: the most recent daily note before today whose `### 问题与解法` has a problem + solution pair, or a `skipped::`, `merged::` or `gap::` line. Count the missed days between it and today.
@@ -32,7 +40,7 @@ Find the **last closed day**: the most recent daily note before today whose `###
 
 1. Locate yesterday's article/script from task `## Outcomes` (`终稿路径`) or a shallow `pub-*` / `script-*` directory match (see `conventions.md` scoped scans).
 2. Read only frontmatter keys listed in `PUBLISH_SLOTS`.
-3. If a URL is non-empty and the task YAML field is empty or a non-URL placeholder: write it into the task.
+3. If a URL is non-empty and the task YAML field is empty or a non-URL placeholder: write it into the task, and add `shared` (piece kind · URL) to each pair in its `ps:`.
 4. If still empty: note `发布链接: 文章 frontmatter 仍空` under task `## Review` and include a fill-in ask in Step 1. Never invent URLs.
 5. **Post mirror** — when `POST_MIRROR_DIR` is set, `deliverable: article`, and a publish URL was **newly** written in step 3 (or supplied in Step 1): run `conventions.md` **Post mirror**. On a privacy-check hit, stop the mirror (not the review), list the hits, and leave a `镜像: 待处理（隐私检查）` line under task `## Review`.
 

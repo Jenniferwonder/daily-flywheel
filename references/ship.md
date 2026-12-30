@@ -12,7 +12,7 @@ Task parts (`## Outcomes`, `## Review`, frontmatter, …) are named by their sin
 
 Per `conventions.md` **Target day**: parse optional date from the trigger (`df ship`, `df ship yesterday`, `df ship 2026-08-07`). Default = calendar today. Announce `shared.target_announce`. Stop with `shared.target_missing` if that daily note / main task is absent.
 
-**Article language `lang`** (`conventions.md` **Article language**; articles and scripts): `--lang zh|en` or `中文` / `英文` / `in English` / `in Chinese` in the trigger → task frontmatter `lang` → `draft_language` in `local.article.config.md` → `UI_LANG`. Announce it in the same line as the target day (`ship.lang_announce`). Write `lang: zh|en` to the task frontmatter now. If the task already has a frozen v1 in a **different** `lang`, the **Existing v1 gate** below applies (overwrite only on explicit request).
+**Article language:** always Chinese (`lang: zh`) for articles and scripts; write it to the task frontmatter now and announce it with the target day (`ship.lang_announce`). If the task already has a frozen v1 in another language, the **Existing v1 gate** below applies.
 
 Read, in this order:
 
@@ -100,6 +100,16 @@ Mark checkboxes in the **target day's task file only** with `✅` = **calendar t
 - **did nothing** — do not generate. Ask `ship.ask_why_idle` → `ToImprove::` on the task → stop. **Skip** comment/final for this run.
 
 Never draft a deliverable not backed by the **target day's** work.
+
+## Source is the pair note
+
+Draft **Chinese** only (`lang: zh`); English is made by `df final`. The piece kind comes from what the pair is ready for (`pairs.md` **Ready**), written on the task as `piece: problem | solution | re-share`.
+
+- **Problem piece:** pain, evidence, why it matters, what people try today (`tried`, failures included), the open question to readers. No solution is claimed.
+- **Solution piece:** symptom and cost from `problem` / `sharper`, solution from `solution`, what was tried and failed from `plan` / `tried`, cause from `why`, takeaway from `prevention`.
+- **Re-share:** lead with what is newer than the last `shared`, recap briefly, link earlier pieces.
+
+For a missing record ask once and write the answer to the pair; skipped means left out, never invented. Generalise work evidence before it goes public.
 
 ## Step 2b — Problem gate (public deliverables)
 

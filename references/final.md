@@ -35,7 +35,7 @@ If type is `script`: the working file is `{id}-script.md` inside the pack under 
 Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 - **no** → stop everything (no images, no OSS, no memory write). Write `final.pending_marker` under task `## Review`. Show `final.not_final_stop`. Re-run after edits. If `df comment` earlier said yes, **this answer wins**.
-- **yes** → re-run the **problem gate** (`ship.md` Step 2b, including `scripts/check_pair.py`) first. In addition, 解法 / Solution must report a real result; a `pending` result stops here (`final.gate_problem_result`). Then run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
+- **yes** → re-run the **problem gate** (`ship.md` Step 2b, including `scripts/check_pair.py`) first. For a solution piece, 解法 / Solution must also report a real result; a `pending` result stops here (`final.gate_problem_result`). A problem piece states what is still open instead. Then run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
 
 ## Step 2 — Illustrate + OSS (articles only)
 
@@ -87,6 +87,12 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 2. Derive **at most 5** executable rewrite rules (not an essay). Rules must stay abstract — **no private goal totals, account names, or ladder thresholds** in `local.article.memory.md`.
 3. Append to `local.article.memory.md` with today's date, each rule prefixed with a language tag: `[zh]` or `[en]` when the rule depends on that language (title idioms, punctuation, word choice), `[all]` when it is about structure, evidence, or voice. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
 4. Tell the user they may edit or delete rules in that gitignored file.
+
+## Step 3b — Quality bar, English version, pair record
+
+1. **Bar:** for `article` / `script`, a `df comment` score of 80% or more is required. Missing or lower: run or show the scorecard, list failed boxes and stop. The user may override by saying so; record the override.
+2. **English counterpart:** after the Chinese final is locked, write `<final name>.en.md` beside it: same claims and evidence, idiomatic English, not word for word. The user checks it. Run the privacy check on it too. The post mirror publishes both.
+3. **Pair:** `pair_store.py add <pair> explained "<title> · zh + en"` for each pair in `ps:`. Its share state is then "final, not published" until `df review` finds a link. Draft one `### Content` line and show it.
 
 ## Step 4 — Publish handoff
 

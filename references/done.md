@@ -43,6 +43,7 @@ Run the privacy check first when `PRIVACY_DENYLIST` is set: test the done text (
 
 1. **New pair** ((b) = `0`): run `harvest.md` Step 2 as a free capture (no drafts; the done text is context, not the pair) and Step 3. Use the block ID it writes as the pair `ref`.
 2. **New task** ((a) = `0`): create `Tasks/New/Backlog/<name>.md` from the task template (`conventions.md` **Task file**; two-file: the **New task** steps in **Task layout**), with `DateStarted: <today>`, `status: In Progress`, `deliverable:` empty (not a publish piece), and the chosen `goalDim` / `goalStep`.
+2b. **Try record:** when a pair is linked, ask in the same block whether it worked, and `pair_store.py add <pair> tried "<done text> → worked|partly|didn't"`.
 3. **Done item**, in the task's `## Actions` (create the heading when missing):
    - matched open checkbox → change `- [ ]` to `- [x]` and append ` ✅ <today>` (keep its `🛫` date);
    - otherwise append `- [x] <the user's text, verbatim> 🛫 <today> ✅ <today>` below the last item.

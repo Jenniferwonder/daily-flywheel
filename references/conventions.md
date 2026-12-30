@@ -11,7 +11,6 @@ Paths below use the placeholders resolved from `local.config.md`: `{{DAILY_VAULT
 | Key | Where | Role |
 |-----|-------|------|
 | `LANGUAGE` | `local.config.md` | `zh` \| `en` — **fallback** reply language when the conversation gives no signal (default `zh`) |
-| `draft_language` | `local.article.config.md` | **Fallback** article/script body language (after `--lang` and task `lang`); default = `UI_LANG` |
 
 User-facing prompt catalog: `references/i18n.md`.
 
@@ -28,7 +27,7 @@ Every mode reference that says "for `UI_LANG`" means this value:
 
 ### Article language (`lang`) — resolved by `df ship`
 
-`df ship` resolves the article body language once per draft, in this order: `--lang zh|en` or words in the prompt (`中文` / `英文` / `in English` / `in Chinese`) → task frontmatter `lang` → `draft_language` → `UI_LANG`. It writes the result to task frontmatter `lang` and to the export article's frontmatter `lang`. `df comment`, `df final`, and the post mirror read `lang` from there and never re-resolve it.
+`df ship` always drafts in Chinese (`lang: zh` on the task and the export article). `df final` writes the English counterpart `<final name>.en.md` beside the Chinese final. `df comment` and the post mirror read both.
 
 **Not localized** (schema stability / Dataview / Tasks): `## Actions`, `## Review`, `## Outcomes`, `ToImprove::`, `维度::`, `目标格::`, frontmatter key names, Tasks emoji dates, and fixed path footnotes like `终稿路径` / `配图目录` when already used in the vault. If `UI_LANG` is `en`, agents may add an English gloss in chat but must keep those keys in files.
 
@@ -45,9 +44,8 @@ These three modes operate on a **target day** (the daily note whose `## Actions`
 | `today` / `今天` | calendar today |
 | `yesterday` / `昨天` | calendar today − 1 day |
 
-`df ship` also takes an optional language flag in any position: `--lang zh` / `--lang en`, or the words `中文` / `英文` / `in English` / `in Chinese` (see **Article language** above).
 
-Examples: `df ship 2026-08-07`, `df ship yesterday --lang en`, `df ship 英文`, `df comment yesterday`, `df final 昨天`. Ignore fuzzy weekday phrases; ask for an explicit date instead.
+Examples: `df ship 2026-08-07`, `df ship yesterday`, `df comment yesterday`, `df final 昨天`. Ignore fuzzy weekday phrases; ask for an explicit date instead.
 
 **Path:** find the **target** date's daily note by name (**Daily note** → *Find before create*). Main task = that note's `## Actions` line `- 任务：[[...]]`.
 
@@ -76,11 +74,11 @@ Always say one line at start: `Target day: YYYY-MM-DD` (`shared.target_announce`
   `NOTES_VAULT` rule; everything else about the Notes vault stays read-only.
 - `df study` routes by resource type (`book` / `codebase` / `video` /
   `tutorial`): extraction, source tags, question lean, practice slice, and deck
-  route follow the type table in `references/study.md`. Type omitted → inferred
+  route follow the type table in `references/deepen.md`. Type omitted → inferred
   from the resource; unknown → ask.
 - Card layout: `<STUDY_CARDS_DIR>/cards/<unit-slug>.md` (one file per unit, one
   `###` card per knowledge point) + `<STUDY_CARDS_DIR>/<theme>.md` (theme note
-  with Dataview aggregation). See `references/study.md`.
+  with Dataview aggregation). See `references/deepen.md`.
 - Deck route line at the top of each card file:
   `<STUDY_DECK_PREFIX>::Ch-XX`. Obsidian_to_Anki stamps `<!--ID-->` on sync;
   never hand-write IDs.
@@ -230,6 +228,10 @@ retired: []       # names hidden from the menu; they keep their number
 - **Write the name, not the number** into `area::`, so pairs stay readable if the registry is ever edited by hand.
 - An area name is kebab-case and never matches `PRIVACY_DENYLIST`.
 
+## Pair notes
+
+Pairs live in `{{PAIRS_DIR}}` as `ps-NNNN-<slug>.md` (`pairs.md` **The pair note**). `ps: "[[ps-0001-slug]]"` is the preferred link; block links to old daily-note lines still resolve until migrated.
+
 ## Problem link
 
 Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
@@ -244,7 +246,7 @@ Every public deliverable answers a real problem someone else also has. The sourc
 | 症状 / Symptom | What they observe, with at least one piece of evidence from the author's own case |
 | 代价 / Cost | Why it matters to that reader |
 | 根因 / Why | At least one cause (from the pair's `why::`, or added) |
-| 解法 / Solution | What the author actually did, and the result so far. A plan alone does not count. `result pending until <date>` is allowed for a draft, never at `df final` |
+| 解法 / Solution | Solution piece: what the author actually did and the result (`result pending until <date>` only for a draft). Problem piece: what was tried and what is still open |
 | 读者收获 / Reader gain | One sentence: what the reader can do after reading. This is the piece's purpose |
 
 **Who writes it:** `df plan` drafts the six fields from the pair and the day's evidence and marks the section `待确认` / `to confirm`. Only the user confirms, by editing the fields and removing the marker. The pair in the daily note stays as the user accepted or wrote it (SKILL.md rule 7b).
@@ -496,7 +498,7 @@ PointsDone: ""
 
 Field notes:
 
-- `status` is one of four plain-text values: `To Do`, `In Progress`, `In Review`, `Done`. Never add an emoji or another word.
+- `status` is one of three plain-text values: `To Do`, `In Progress`, `Done`. Never add an emoji or another word.
 - `tags` drives every Dataview rollup. Tag with the subject area to surface under that area's hub note; tag with the content-publishing area to surface under the publishing project. A daily deliverable usually wants both.
 - `category` and `project` are matched by the same Dataview queries.
 - `DateStarted` set to today makes the task appear in the daily note's "New Notes" table.

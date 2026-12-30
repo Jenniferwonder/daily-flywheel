@@ -39,7 +39,7 @@ Show `harvest.moments_header`, then a table: `#` · date · session title · kin
 Ask once (`harvest.q_block` for `UI_LANG`, which holds the shared `pair.block`), then wait. Parse the reply with `pairs.md` 3.
 
 - With moments or no drafts, leave out the table and the row replies (`ok`, `edit`, `skip`, `separate`).
-- Free capture: show the parsed parts back in one line, then ask only for what is missing (usually the solution) plus the area. A thought with no solution yet may be written with `solution:: 待定` / `solution:: TBD` only when the user says so, or without asking on a minimum day (today's `## Actions` says `minimum day` / `最低日`, `plan.md` Step 1); never invent one.
+- Free capture: show the parsed parts back in one line, then ask only for what is missing (usually the solution) plus the area. A problem alone is a complete capture; never ask for or invent a solution.
 
 `skip` / `跳过`, or a reply that accepts nothing, ends the mode with nothing written; Step 4 still runs.
 
@@ -51,6 +51,8 @@ Ask once (`harvest.q_block` for `UI_LANG`, which holds the shared `pair.block`),
    `- <the pair's problem text, verbatim> ([<YYYY-MM-DD> pair · <area>](obsidian://open?vault=<daily vault folder name>&file=<URL-encoded vault-relative path of the daily note that holds the pair, without .md>))`
    This copies the pair as the user accepted or wrote it; never shorten, paraphrase or add to it. A private pair (no `#share`) is linked the same way. One line per pair; skip a pair that already has its line there.
 4. Do not set `reviewed` on any task: that stays with `df review`.
+
+After writing, show each pair's level and next step (`pair.level`); the user may add a record in the same reply. A repeat of an existing pair adds to that pair note, shared or not.
 
 ## Step 4 — Mark seen + closer
 

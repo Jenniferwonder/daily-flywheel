@@ -52,6 +52,12 @@ If neither gate applies, skip Step 0b.
 5. Report in one line only when a mirror actually changed.
 6. When `WORK_INDEX_CMD` is set in `local.config.md`, run it (it rebuilds the work index note). Silent unless it fails; a failure is one line and never stops the plan.
 
+## Pairs in the plan
+
+Read `python3 -I scripts/pair_depth.py`. Show one line per pair not shared or new since last share (level, next step), changed first. Candidates show the pair's level and the record the day should fill; include one deepen candidate (`--suggest`) and every ready problem, solution or re-share piece. A task's `ps:` is the pair note link. Monthly pair and post counts are a direction, not pass/fail. **Scope:** part-time workdays include Jira sprint and backlog tickets (mine or unassigned) and related pairs; full-time plans only career, content and their pairs, with no Jira call. **Sunday:** also list the week's new records (`--since`), pairs ready to share, and pick one pair to deepen next week.
+
+The yesterday gate accepts a `pair::` line as well as `skipped::`, `merged::`, `gap::` and old pair lines.
+
 ## Step 1 — One question block
 
 Ask once (`plan.q_block` for `UI_LANG`), then wait. On Sunday/month-end, finish Step 0b confirmations **before** this block.
@@ -143,7 +149,7 @@ Use header row `plan.candidate_headers` and difficulty labels `plan.difficulty` 
 
 Rules:
 
-- Est. time ≤ today's budget from Step 1 (full-time hours, or part-time block hours); else omit or slice. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
+- Today's slice ≤ today's budget from Step 1 (full-time hours, or part-time block hours); slice the work, never shrink the piece. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
 - Difficulty: at least one Comfort / 舒适区 row.
 - **Problem source mandatory** for `article` / `script` / public-repo rows: name the problem + solution pair the piece answers (a recent `### 问题与解法` pair or a `#share` pair, by date) in the Problem-source column. No pair → drop the row (`plan.no_pair_drop`). The row's why-today must say which reader shares that problem (`conventions.md` **Problem link**).
 - `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective (or, for `career`, from the roadmap item).

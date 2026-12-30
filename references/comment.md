@@ -28,7 +28,9 @@ Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 ## Step 2 — Scorecard + four-line critique
 
-Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `UI_LANG`). Show `comment.score_advisory` with the percent and list failed boxes. This score is **advisory** — it does **not** block `df final`. Judge every bar in the draft's own `lang` (task frontmatter, set by `df ship`): an English draft is not penalized for missing Chinese title formulas, and the reverse.
+Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `UI_LANG`). Show `comment.score_advisory` with the percent and list failed boxes. `df final` requires 80% or more unless the user overrides. Judge every bar in the draft's own `lang` (task frontmatter, set by `df ship`): an English draft is not penalized for missing Chinese title formulas, and the reverse.
+
+Also check that every claim traces to a record in the linked pair note; list any that doesn't. For a problem piece, check that each claim has a source and a reader can tell it is their problem.
 
 Then four lines (`comment.labels`). No empty praise.
 

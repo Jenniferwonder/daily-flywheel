@@ -1,9 +1,42 @@
-# Mode: study (optional question-driven reading loop)
+# Mode: deepen (make an existing pair deeper; includes study)
 
-Turns a learning unit (book chapter, tutorial section, codebase area, video) into
-a question-driven study cycle whose cards feed the content pipeline. Optional:
-runs only when the user asks (学习 / 读 X 章 / 带问题读 / `df study`). Extensible
-via `STUDY_TYPES` (default `book`; add `tutorial`, `codebase`, `video`).
+Triggers: `df deepen [problem | area | resource]`, `df study <resource>`, "深挖", "学习", "带问题读", "读某章".
+
+**Never creates a pair.** Only `df harvest` (and the capture steps of `df review` / `df done`, which follow `pairs.md`) does.
+
+## Pick the target
+
+Run `python3 -I scripts/pair_store.py list` and `pair_depth.py`; match by meaning.
+
+| Given | Do |
+|---|---|
+| nothing | suggest up to 3 pairs relevant to the current session; with no clue from it, the pairs longest without a new record |
+| a problem or area that matches | open that pair, or list the area's pairs |
+| a problem or area that matches nothing | suggest the closest pairs and areas, saying why each is close |
+| a resource | suggest the pairs it could deepen, then run the reading cycle below on the pick |
+
+The user picks before anything is written. With nothing close, or all declined, write no pair record and point to `df harvest`; reading cards can still be made.
+
+## Question loop (pair)
+
+Read the whole pair note. Ask **one** question at a time, chosen by what is missing, until the user stops:
+
+| Missing | Ask | Record |
+|---|---|---|
+| plan | what will you try? | `plan` |
+| result | what did you do, did it work? | `tried` |
+| solution after a try worked | accept or edit the one-sentence draft | `solve` |
+| cause | why does it happen? | `why` |
+| proof | what shows this hurts you, and others? (offer a public search; write only linked items the user accepts) | `evidence` |
+| lasting fix | what check, rule or habit now stops it? | `prevention` |
+| outside proof | who else has used it, and did it work? | `proven` |
+| all filled | where does it fail, does it hold elsewhere, what did readers ask? | `sharper` or a new `plan` |
+
+Write accepted answers with `pair_store.py`, verbatim. Reading what others wrote never adds `explained`: that is only the user's own piece (`df final`).
+
+# Reading cycle (resource)
+
+The answers about a resource may add `why` or `evidence` (with its source) to the picked pair.
 
 ## Config (`local.config.md`)
 
@@ -15,7 +48,7 @@ via `STUDY_TYPES` (default `book`; add `tutorial`, `codebase`, `video`).
 
 ## Resource routing (by type)
 
-`df study <resource> [--type <kind>]`. Omit `--type` → infer from the resource:
+`df deepen <resource> [--type <kind>]`. Omit `--type` → infer from the resource:
 `.pdf` / `.epub` → book · repo dir (has `.git`) → codebase · `.mp4` / `.mov` /
 video URL → video · `.md` / `.html` / docs URL → tutorial · otherwise ask one
 question (`study.type_prompt`).
