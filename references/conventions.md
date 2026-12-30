@@ -190,6 +190,8 @@ The pattern skips `#share` inside backticks or quotes and skips dashboard notes.
 
 ## Share tag
 
+Pair notes carry it in frontmatter (`tags: [share]`): include `{{PAIRS_DIR}}` in the `#share` scan.
+
 One manual tag, `#share`, marks material the user is willing to turn into public content. Three scopes:
 
 | Scope | How the user tags it | How the skill reads it |
@@ -250,6 +252,8 @@ Every public deliverable answers a real problem someone else also has. The sourc
 | 读者收获 / Reader gain | One sentence: what the reader can do after reading. This is the piece's purpose |
 
 **Who writes it:** `df plan` drafts the six fields from the pair and the day's evidence and marks the section `待确认` / `to confirm`. Only the user confirms, by editing the fields and removing the marker. The pair in the daily note stays as the user accepted or wrote it (SKILL.md rule 7b).
+
+For a pair note, `ps: "[[ps-NNNN-slug]]"` needs a problem and a plan, tried, solution or evidence.
 
 **Gate (SKILL.md rule 13b):** `df ship` Step 2b and `df final` Step 1 stop when `ps` is missing, the linked pair lacks `problem::` or `solution::`, any field is empty, or the marker is still there. `df final` also stops while 解法 says the result is pending.
 
