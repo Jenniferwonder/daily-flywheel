@@ -52,6 +52,15 @@ PAIRS_DIR: Pairs
 # Evidence entries a problem piece needs (at least one own and one from others).
 PROBLEM_EVIDENCE_MIN: 3
 
+# df roots (references/roots.md). Fundamental-problem notes, relative to DAILY_VAULT, and how many may be active.
+PROBLEMS_DIR: Projects\Scope\Problems
+PROBLEMS_MAX_ACTIVE: 3
+# Optional. Files that follow an area rename or merge: a JSON whose areas[].area / defaults values name areas,
+# a folder of <area>.md notes (relative to DAILY_VAULT), extra folders whose notes carry `area:` (relative to NOTES_VAULT).
+AREA_MAP_FILE:
+AREA_NOTES_DIR:
+AREA_EXTRA_DIRS:
+
 # Optional. Last-7-day sourced topics for df plan (gitignored).
 # Copy local.hot-topics.example.md → local.hot-topics.md
 HOT_TOPICS_FILE: local.hot-topics.md

@@ -5,7 +5,7 @@ description: >-
   north-star objective, plans a finishable content deliverable for today, ships
   a v1 draft, optionally critiques the hand-edited final, then illustrates /
   calibrates / hands off publish. Use when the user invokes daily-flywheel, df,
-  df plan, df review, df ship, df comment, df final, df study, df harvest, df ps, df done, df progress, df mode, df ls,
+  df plan, df review, df ship, df comment, df final, df study, df deepen, df roots, df harvest, df ps, df done, df progress, df mode, df ls,
   df help, df 命令, 飞轮, 日更, 记一下, 捕捉想法, 记进度, 做完了, or
   asks what to produce today / to close out yesterday / to ship or finalize the
   day's output / to learn a book chapter or resource with questions (学习某章 /
@@ -91,6 +91,7 @@ Except for `df ls` (which reads only `references/ls.md` and `i18n.md`) and `df m
 | `df comment` [`date`], "点评" | Optional; same target-day rule; confirm 终稿; advisory scorecard + critique; set `commented` | `references/comment.md` |
 | `df final` [`date`], "定稿", "配图", "校准" | Optional; same target-day rule; illustrate/OSS/calibrate/handoff | `references/final.md` |
 | `df deepen [problem\|area\|resource]`, `df study`, "深挖", "学习", "带问题读" | Deepen an existing pair; reading loop for a resource. Never creates a pair | `references/deepen.md` |
+| `df roots`, "根问题", "fundamental problems"; offered at month-end | Across pairs: propose fundamental problems, area changes and each problem's book outline; apply only what the user accepts. Never creates a pair | `references/roots.md` |
 | `df harvest` [`"<thought>"`] [`--since <date\|Nd>`], `df ps`, "记一下", "捕捉想法", "capture a thought" | Any time: save problem + solution pairs into **today's** daily note: suggested from the current session's goal (new, or an addition to an existing pair) to accept, edit or skip, or written freely | `references/harvest.md`, `references/pairs.md` |
 | `df done "<what I finished>"`, `df progress`, "记进度", "做完了", "log progress" | Any time: tick the finished work in the related task note's `## Actions` (`✅` today; a new task note when none fits), link the task to a pair (`ps:`) and area (`area:`) picked from ranked suggestions, and add the task to today's `- task::` lines | `references/done.md` |
 | `df mode` [`switch` \| `full-time` \| `part-time` \| `capacity`], "切换模式", "改时间块" | Show / switch time mode; edit part-time weekly capacity. Touches only `local.config.md` | `references/mode.md` |

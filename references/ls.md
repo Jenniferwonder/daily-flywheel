@@ -26,6 +26,7 @@ No extra prose, no state-based suggestion (bare `df` already infers the next mod
 | `df comment` | `[date]` | Optional: advisory scorecard + critique of the hand-edited final |
 | `df final` | `[date]` | Optional: illustrate / upload / calibrate / publish handoff |
 | `df deepen` | `[problem \| area \| resource]` | Deepen an existing pair one question at a time; reading loop + Anki cards for a resource; never creates a pair (alias `df study`) |
+| `df roots` | — | Across pairs: propose fundamental problems, area changes and book outlines; applies only what you accept; never creates a pair |
 | `df harvest` | `["<thought>"] [--since <date\|Nd>]` | Any time: save problem + solution pairs into today's daily note; bare form suggests them from this session's goal, to accept, edit or write your own (alias `df ps`) |
 | `df done` | `"<what I finished>"` | Any time: tick finished work in its task note (new task note if none fits), linked to a suggested problem + solution pair and area; shows in today's Done list (alias `df progress`) |
 | `df mode` | `[switch \| full-time \| part-time \| capacity]` | Show or switch time mode; edit part-time weekly capacity. Config only |

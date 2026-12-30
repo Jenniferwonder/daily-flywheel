@@ -39,7 +39,8 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 2. Draft from week Reviews, Outcomes, objective ladders + This Year + prior This Month; 月末分项快照 from Latest Snapshot vs Baseline.
 3. One confirmation block (max 3): use `plan.month_confirm` for `UI_LANG`, then wait.
 4. Write/update month note; **overwrite** objective `## This Month`.
-5. Continue to Step 0c, then Step 1. Merge W/M questions into one turn when both fire.
+5. Add one line to the same block: "Run `df roots`?" (`references/roots.md`). On yes, run it after the month note is written; on no, skip.
+6. Continue to Step 0c, then Step 1. Merge W/M questions into one turn when both fire.
 
 If neither gate applies, skip Step 0b.
 

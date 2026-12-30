@@ -18,6 +18,7 @@ Daily Flywheel is an AI Agent Skill. Give it your goal and today's available hou
 | `df review` | Yesterday's problem + solution (required) + skippable work and counters | Problem/solution log, task retro + `reviewed`, objective Snapshot/ladder ticks, published-post mirror; optional week-focus tweak |
 | `df plan` | Today's budget (full-time: hours entered; part-time: weekly blocks; requires yesterday's problem + solution); optional hot-topic refresh | 3–5 article/script candidates (objective + sourced hot topics) |
 | `df deepen` | Nothing, a problem, an area, or a learning resource (`df study` still works) | One question at a time to deepen an existing pair (plan, try, solution, cause, evidence); for a resource, the question-driven reading loop and Anki cards. Never creates a pair |
+| `df roots` | Nothing | Across all pairs: proposes the few fundamental problems they share, area renames and merges, and each problem's book outline with its gaps; applies only what you accept, keeps history, never creates a pair |
 | `df ship` | What you actually completed | Frozen v1 + editable export draft, always in Chinese (problem piece, solution piece or re-share; funnel skeleton; style abstract + memory) |
 | `df comment` | Hand-edited final (optional) | Advisory checklist score + four-line critique; stamps `commented` |
 | `df final` | Confirmed final draft (`df comment` score of 80% or more) | Article: images + OSS + calibrate + English counterpart + handoff; script: skip images |
@@ -225,6 +226,7 @@ references/
   mode.md                         time mode + weekly capacity (df mode)
   plan.md                         morning (three-way filter + hot-topics note)
   deepen.md                       optional: deepen a pair, or question-driven study (resource-type routing + card template)
+  roots.md                        fundamental problems, area changes, book outline (df roots)
   ship.md                         evening (funnel skeleton; style abstract + memory)
   comment.md                      optional critique (advisory scorecard; does not block final)
   final.md                        illustrate / calibrate / publish handoff

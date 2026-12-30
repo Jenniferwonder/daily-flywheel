@@ -99,6 +99,21 @@ next; `--check` lists anything out of sync (empty list = fine). `df review`, `df
 python3 -I scripts/pair_depth.py --check
 ```
 
+## `problem_map.py`
+
+For `df roots`. `map` (read-only) lists every area with its number, pairs (level, `why` records) and
+the fundamental problems it belongs to. `new` / `status` / `areas` / `add` manage problem notes in
+`PROBLEMS_DIR` (numbers never reused, at most `PROBLEMS_MAX_ACTIVE` active); `outline` prints a
+problem's book outline with its gaps. `area add|rename|merge|retire` and `move` change areas: they
+print the files they would change and write only with `--apply`, keep each area's number, and log a
+dated line in the registry's `history:` and in each problem note touched.
+
+```bash
+python3 -I scripts/problem_map.py map
+python3 -I scripts/problem_map.py area rename old-name new-name          # dry run
+python3 -I scripts/problem_map.py area rename old-name new-name --apply
+```
+
 ## `migrate_pairs.py`
 
 One-time move of old daily-note pair lines (`problem::` / `solution::`) into pair notes, in two
