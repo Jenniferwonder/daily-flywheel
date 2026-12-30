@@ -24,7 +24,7 @@ One note per pair, `{{PAIRS_DIR}}/ps-NNNN-<slug>.md` in the daily vault. All rea
 | Problem | `evidence` | a checkable fact and its source, ending `(own)` or `(others)`; `(others)` needs a public link |
 | Problem | `why` | a cause |
 | Solution | `plan` | what you propose to do |
-| Solution | `tried` | an action and its result: `→ worked`, `→ partly` or `→ didn't` |
+| Solution | `tried` | an action and its result: `→ worked`, `→ partly` or `→ didn't`; `→ ?` when `df review` wrote it from a Done task and the result is not known yet |
 | Solution | `solved` | history of `solution`, written by `pair_store.py solve` |
 | Solution | `prevention` | a check, rule or habit that has landed (a plan doesn't count) |
 | Impact | `explained` | a piece that explains this pair to readers or viewers |
@@ -46,7 +46,7 @@ The highest step with every step up to it filled. Never typed by hand.
 | 4 Explained | an `explained` | get someone else to confirm it works for them |
 | 5 Proven | a `proven` | find where it fails or what else it covers |
 
-`evidence`, `sharper`, `why` and `prevention` count as progress and set no level. A record written early counts once the gap closes.
+A `tried` ending `→ ?` sets level 2 but never 3, and is not a new record for "a day counts", `--since` or "new since last share"; the result, when given, is a new `tried` line. `evidence`, `sharper`, `why` and `prevention` count as progress and set no level. A record written early counts once the gap closes.
 
 - **Share state** (separate from level): not shared → final, not published → shared (n) → new since last share. A pair can be shared again and again, and at any level.
 - **Ready:** problem piece = `PROBLEM_EVIDENCE_MIN` evidence (default 3), at least one `(own)` and one `(others)`; solution piece = level 3; re-share = anything newer than the last share.

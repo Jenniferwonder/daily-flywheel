@@ -62,6 +62,24 @@ class PairNoteTest(unittest.TestCase):
         ps.solve(p, "cache", D1)
         self.assertEqual(pd.level(ps.load(p)), 2)
 
+    def test_done_task_try_sets_level_2_without_counting(self):
+        p = self.new()
+        ps.add_entry(p, "plan", "cache deps", D1)
+        ps.add_entry(p, "tried", "cache task (task Done) → ?", D2)
+        pair = ps.load(p)
+        self.assertEqual(pd.level(pair), 2)
+        self.assertTrue(pd.result_pending(pair))
+        self.assertEqual(pd.last(pair, pd.COUNTING), "")
+        self.assertEqual(pd.describe(pair)["last_record"], D1)
+        ps.solve(p, "cache", D2)
+        self.assertEqual(pd.level(ps.load(p)), 2)
+        ps.add_entry(p, "tried", "cache task → didn't", D3)
+        pair = ps.load(p)
+        self.assertFalse(pd.result_pending(pair))
+        self.assertEqual((pd.level(pair), pd.last(pair, ("tried",))), (2, D3))
+        ps.add_entry(p, "tried", "cache task again → worked", D3)
+        self.assertEqual(pd.level(ps.load(p)), 3)
+
     def test_problem_piece_needs_own_and_outside_evidence(self):
         p = self.new()
         for text in ("9 min build (own)", "14 posts · http://a (others)"):

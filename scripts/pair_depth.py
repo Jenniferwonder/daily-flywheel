@@ -23,6 +23,9 @@ NEXT = ["plan what to try", "try it, record what happened", "if it worked, write
         "explain it to readers or viewers", "get someone else to confirm it works for them",
         "find where it fails or what else it covers"]
 WORKED = re.compile(r"→\s*(worked|partly|有效|部分有效)", re.I)
+# A try written from a Done task before its result is known (review.md, Pair notes step).
+# It sets level 2 but never counts as a new record, so it can't make a day count by itself.
+PENDING = re.compile(r"→\s*\?\s*$")
 COUNTING = ("sharper", "evidence", "tried", "solved", "why", "prevention", "explained", "shared", "proven")
 NEW_SINCE_SHARE = ("sharper", "evidence", "tried", "solved", "why", "prevention")
 DONE = {"Done", "🟢Done"}
@@ -46,7 +49,14 @@ def evidence_counts(pair):
 
 
 def last(pair, names):
-    return max((d for n in names for d, _ in pair["records"][n]), default="")
+    return max((d for n in names for d, t in pair["records"][n]
+                if not (n == "tried" and PENDING.search(t))), default="")
+
+
+def result_pending(pair):
+    """The latest try came from a Done task and still has no result."""
+    tried = pair["records"]["tried"]
+    return bool(tried) and bool(PENDING.search(tried[-1][1]))
 
 
 def share_state(pair):
@@ -76,6 +86,7 @@ def describe(pair, minimum=3):
     return {"id": pair["id"], "problem": pair["problem"], "solution": pair["solution"], "area": pair["area"],
             "level": n, "level_name": LEVELS[n], "next_step": NEXT[n], "share_state": share_state(pair),
             "evidence": evidence_counts(pair), "ready": ready(pair, minimum),
+            "result_pending": result_pending(pair),
             "last_record": last(pair, COUNTING) or pair["started"]}
 
 

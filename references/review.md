@@ -23,10 +23,11 @@ Read, in this order:
 ## Pair notes, status and sync (before Step 1)
 
 1. `python3 -I scripts/pair_depth.py --check`; report only what it finds.
+1b. **A Done task is a try.** For each `--check` line "`<pair>`: task `<task>` is Done but the pair has no tried record", run `python3 -I scripts/pair_store.py add <pair> tried "<task title> (task Done) → ?" --date <task DateDone, else yesterday>` without asking (the task title from its `title` / `source_title`, else the file name). Report it in one line: how many pairs got a try. The pair is now level 2; `→ ?` never reaches level 3 and is not "a record gained" for the close or `--since` (`pairs.md` Records).
 2. **Task status** (`To Do`, `In Progress`, `Done`). When `scripts/work_block.py` prints `on` (part-time workday), first sync Jira status. Otherwise, for linked tasks with activity yesterday (ticked items, a `## Progress` line, a merged PR) or `In Progress` and idle 7 days, propose a status with the reason (`review.status`); change only what the user picks.
 3. **Work scope:** part-time workdays include Jira sprint and backlog tickets (mine or unassigned) and their pairs. Full-time: only career, content and their pairs; no Jira.
 
-The one question block also carries, after item 1, each skippable: `review.unshared` (one line per pair not shared or new since last share, changed first, with level and next step); the `tried` result of work that moved; `review.solution_draft` for a pair with a working try and no solution; one `review.deepen` (`pair_depth.py --suggest`, question from `deepen.md`); `review.replies` (a reply is `evidence` `(others)` or `proven`). Write answers with `pair_store.py`. The close lists the pairs that gained a record and whether the day counted.
+The one question block also carries, after item 1, each skippable: `review.unshared` (one line per pair not shared or new since last share, changed first, with level and next step); `review.tried` (one line per pair with `result_pending` in `pair_depth.py`; an answer is a new `tried` line `<task title> → <result> [note]`, the `→ ?` line stays as history); `review.solution_draft` for a pair with a working try and no solution; one `review.deepen` (`pair_depth.py --suggest`, question from `deepen.md`); `review.replies` (a reply is `evidence` `(others)` or `proven`). Write answers with `pair_store.py`. The close lists the pairs that gained a record and whether the day counted.
 
 ## Step −1 — Gap check (silent)
 
