@@ -37,6 +37,10 @@ Ask `final.q_is_final` for `UI_LANG`, then wait.
 - **no** → stop everything (no images, no OSS, no memory write). Write `final.pending_marker` under task `## Review`. Show `final.not_final_stop`. Re-run after edits. If `df comment` earlier said yes, **this answer wins**.
 - **yes** → re-run the **problem gate** (`ship.md` Step 2b, including `scripts/check_pair.py`) first. For a solution piece, 解法 / Solution must also report a real result; a `pending` result stops here (`final.gate_problem_result`). A problem piece states what is still open instead. Then run the **privacy check** (`conventions.md`) on the final working file when `PRIVACY_DENYLIST` is set. Any hit stops here (no images, no calibrate) and lists `line: match`; re-run after the user fixes them. No hit → continue.
 
+## Step 1b — Quality bar (before any image or upload)
+
+For `article` / `script`, a score of 80% or more is required, value rows included. Score the current file now with the scorecard (`article-craft.md`), even when `df comment` left a percent, because the draft may have changed since. 80% or more → continue. Lower → list the failed rows, value rows first, and stop. The user may override by saying so; record the override.
+
 ## Step 2 — Illustrate + OSS (articles only)
 
 Skip this entire step when `deliverable: script`.
@@ -88,11 +92,10 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 3. Append to `local.article.memory.md` with today's date, each rule prefixed with a language tag: `[zh]` or `[en]` when the rule depends on that language (title idioms, punctuation, word choice), `[all]` when it is about structure, evidence, or voice. **Incremental:** add a rule only if it does not duplicate or contradict an existing rule, house style, or comment/scorecard bars. Do **not** drop older rules to keep a count of 7. User may still hand-edit or delete.
 4. Tell the user they may edit or delete rules in that gitignored file.
 
-## Step 3b — Quality bar, English version, pair record
+## Step 3b — English version, pair record
 
-1. **Bar:** for `article` / `script`, a `df comment` score of 80% or more is required. The value rows count toward it. Missing or lower: run or show the scorecard, list failed rows (value rows first) and stop. The user may override by saying so; record the override.
-2. **English counterpart:** after the Chinese final is locked, write `<final name>.en.md` beside it: same claims and evidence, idiomatic English, not word for word. The user checks it. Run the privacy check on it too. The post mirror publishes both.
-3. **Pair:** `pair_store.py add <pair> explained "<title> · zh + en · <link to the final note, or its URL>"` for each pair in `ps:`. The link is what makes it count in the pair's score. Its share state is then "final, not published" until `df review` finds a link. Draft one `### Content` line and show it.
+1. **English counterpart:** after the Chinese final is locked, write `<final name>.en.md` beside it: same claims and evidence, idiomatic English, not word for word. The user checks it. Run the privacy check on it too. The post mirror publishes both.
+2. **Pair:** `pair_store.py add <pair> explained "<title> · zh + en · <link to the final note, or its URL>"` for each pair in `ps:`. The link is what makes it count in the pair's score. Its share state is then "final, not published" until `df review` finds a link. Draft one `### Content` line and show it.
 
 ## Step 4 — Publish handoff
 

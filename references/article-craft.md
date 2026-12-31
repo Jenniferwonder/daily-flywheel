@@ -11,7 +11,7 @@ Private files (never commit):
 | `local.article.memory.md` | v1→final calibration rules (`df ship` + `df final`) |
 | `{{HOT_TOPICS_FILE}}` | last-7-day sourced topics (`df plan`) |
 
-Script days do **not** read this file. Their outline bars live in gitignored `script-craft.md`.
+Script days do **not** read this file, except **Depth brief** and the scorecard. Their outline bars live in gitignored `script-craft.md`.
 
 ## Plan — three-way filter (not per-candidate web counts)
 
@@ -82,14 +82,14 @@ Hybrid timebox: 流程短文 shorten scenes and examples, **do not drop** Why-wi
 
 ## Comment — scorecard
 
-Score the **hand-edited** export file. Show percent + failed rows: passed rows ÷ all rows that apply. `df comment` only reports; `df final` stops below 80% unless the user overrides.
+Score the **hand-edited** export file. Show percent + failed rows: passed rows ÷ all rows. Every row applies to an article; for a script, judge Outline and Body by `script-craft.md` instead. `df comment` only reports; `df final` stops below 80% unless the user overrides.
 
 | Area | Checks |
 |------|--------|
 | Problem | `ps` pair linked; reader + symptom stated in the open; the reader gain from `## Problem` is delivered by the end |
 | Topic | three-way match readable; increment vs prior pubs |
 | Outline | 流程短文：Why + ≥3 reasons + funnel。深度长文：一句脊柱 + 一章一机制，不套漏斗 |
-| Body | 流程短文：3-second open；chunks；terms glossed。深度长文：跳过共识；代码/路径当证据；类比只定向 |
+| Body | 流程短文：3-second open；chunks；terms glossed；evidence from the author's own work。深度长文：跳过共识；代码/路径当证据；类比只定向 |
 | Title | number or contrast; low jargon |
 | Layout | H1–H3 only; lists paste-friendly; processes visualized (ASCII OK) |
 | Increment | the brief's one new thing is delivered, and none of the prior-art pieces already says it |
@@ -98,7 +98,7 @@ Score the **hand-edited** export file. Show percent + failed rows: passed rows �
 | Can't be copied by AI | it rests on own data, a working tool or a real comparison, not a summary of known facts |
 | Lasts | the title and angle name no date or version that will expire |
 
-The last five are the **value rows**. A row passes only when you can quote the line that passes it. With no `Prior art` in the brief, Increment fails; with no own evidence, Proof and Can't be copied both fail. A failed value row is fixed by adding evidence or a takeaway, not by rewording.
+The last five are the **value rows**. Judge them on the draft; the brief only says what to look for. Increment, Proof, Takeaway and Can't be copied pass only when you can quote the line that passes them. With no brief or no `Prior art` in it, Increment fails; with no own evidence in the draft, Proof and Can't be copied both fail. A failed value row is fixed by adding evidence or a takeaway, not by rewording.
 
 Judge each row in the draft's `lang`; the scorecard labels are shown in `UI_LANG`.
 
