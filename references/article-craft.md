@@ -46,6 +46,16 @@ Depth comes from what goes into a piece, not from more days of writing. `df plan
 
 The first five come from the pair and its records. A line with no source stays open and is asked, never invented. **Serves** is information only: no stage, gate or missing focus ever blocks a piece.
 
+**Proof, in three steps.** Proof is something from the author's own work that the reader can see: a number, a screenshot, code, or a before/after example. A count of linked tasks or a link to someone else's data is not proof.
+
+| Step | Its job |
+|---|---|
+| `df plan` | plan it: missing proof becomes the first open slice, naming exactly what to collect. Never a stop, since the day's work is what produces it |
+| `df ship` | require it: no draft until every main claim in the outline names its proof, or the user says "publish anyway" (e.g. an opinion piece) |
+| `df final` | confirm it is still in the text after hand edits |
+
+"Publish anyway" is recorded once, at the end of the brief's Own evidence line: `publish anyway (YYYY-MM-DD): <reason>`. Later steps honour it and don't ask again.
+
 **Slices:** a piece takes as many days as it needs. Its `## Actions` holds the open slices (brief, research, outline, draft, edit, final) as checkboxes, and each day takes the next one or part of one.
 
 ## Ship — v1 skeleton (one status question, then draft)

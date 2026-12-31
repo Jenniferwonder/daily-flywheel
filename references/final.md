@@ -41,6 +41,8 @@ Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 For `article` / `script`, a score of 80% or more is required, value rows included. Score the current file now with the scorecard (`article-craft.md`), even when `df comment` left a percent, because the draft may have changed since. 80% or more → continue. Lower → list the failed rows, value rows first, and stop. The user may override by saying so; record the override.
 
+**Proof must still be there.** Whatever the score, a failed Proof row stops here, because hand edits can cut a proof or add a claim. Name the claims with none. Skip this stop when the brief already records "publish anyway"; if the user says it now, record it there.
+
 ## Step 2 — Illustrate + OSS (articles only)
 
 Skip this entire step when `deliverable: script`.

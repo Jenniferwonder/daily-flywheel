@@ -184,7 +184,7 @@ Present the table, wait for a choice (or user-named alternative with goalDim + g
 
 2–4 precise resources + 1–2 success cases for `## Reference`. Do not fabricate URLs.
 
-For an `article` / `script`, draft the `## Depth brief` now (`article-craft.md`), including the prior-art scan of 3 top existing pieces.
+For an `article` / `script`, draft the `## Depth brief` now (`article-craft.md`), including the prior-art scan of 3 top existing pieces. When its Own evidence line holds no proof (`article-craft.md` **Proof, in three steps**), say so in one line and make the research slice name exactly what to collect, e.g. "run one real example before and after the fix and record what changed". This never stops the plan.
 
 ## Step 6 — Write the plan
 
@@ -192,7 +192,7 @@ Create `Tasks\New\Backlog\<prefix>-<slug>.md`. In the two-file layout (`python3 
 
 - `goalDim` + `goalStep` hard gate
 - `deliverable: article | script | research | other` (`research`: a handbook doc on the product track; the doc is the outcome, so no `df ship`)
-- `## Depth brief` for `article` / `script`, and its slices as `## Actions` boxes: brief, research, outline, draft, edit, final
+- `## Depth brief` for `article` / `script`, and its slices as `## Actions` boxes: brief, research (what proof to collect, when it is missing), outline, draft, edit, final
 - `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
 - `area:` the name of the problem area the task works on, from the area registry (`PAIR_AREAS_FILE`): the linked pair's `area::`, or the closest area when no pair is linked yet. Choose by the problem it solves, not the tool it touches.
 - `reviewed` / `commented` left empty

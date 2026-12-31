@@ -35,7 +35,7 @@ class I18nKeysTest(unittest.TestCase):
     def test_scorecard_brief_and_track_strings_match(self):
         keys = defined_keys()
         for name in ("comment.scorecard", "brief.labels", "plan.candidate_headers", "plan.gate_decision",
-                     "plan.q_views", "plan.no_focus"):
+                     "plan.q_views", "plan.no_focus", "ship.gate_proof"):
             zh, en = re.split(r"(?m)^- en:", keys[name].split("- zh:", 1)[1])
             sep = "/" if name == "brief.labels" else "|"
             with self.subTest(key=name):
