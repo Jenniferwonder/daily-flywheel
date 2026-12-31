@@ -90,9 +90,9 @@ If OSS keys are missing: one line that hosting was skipped; do not invent creden
 
 ## Step 3b — Quality bar, English version, pair record
 
-1. **Bar:** for `article` / `script`, a `df comment` score of 80% or more is required. Missing or lower: run or show the scorecard, list failed boxes and stop. The user may override by saying so; record the override.
+1. **Bar:** for `article` / `script`, a `df comment` score of 80% or more is required. The value rows count toward it. Missing or lower: run or show the scorecard, list failed rows (value rows first) and stop. The user may override by saying so; record the override.
 2. **English counterpart:** after the Chinese final is locked, write `<final name>.en.md` beside it: same claims and evidence, idiomatic English, not word for word. The user checks it. Run the privacy check on it too. The post mirror publishes both.
-3. **Pair:** `pair_store.py add <pair> explained "<title> · zh + en"` for each pair in `ps:`. Its share state is then "final, not published" until `df review` finds a link. Draft one `### Content` line and show it.
+3. **Pair:** `pair_store.py add <pair> explained "<title> · zh + en · <link to the final note, or its URL>"` for each pair in `ps:`. The link is what makes it count in the pair's score. Its share state is then "final, not published" until `df review` finds a link. Draft one `### Content` line and show it.
 
 ## Step 4 — Publish handoff
 

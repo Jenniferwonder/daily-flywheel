@@ -6,6 +6,7 @@ Usage:
                                        [--evidence TEXT] [--private] [--slug SLUG] [--date D]
   python3 -I scripts/pair_store.py add <pair> <record> TEXT [--date D]
   python3 -I scripts/pair_store.py solve <pair> TEXT [--date D]
+  python3 -I scripts/pair_store.py views <pair> N [--piece TEXT] [--date D]
   python3 -I scripts/pair_store.py list
 
 <pair> is a note name (ps-0001-slug), a [[wikilink]] or a path. Every write prints JSON.
@@ -136,6 +137,18 @@ def solve(path, text, day):
     add_entry(path, "solved", text, day)
 
 
+def add_views(path, count, day, piece=""):
+    """Append ` · views N @day` to one shared record; earlier counts stay on the line as history."""
+    lines = read(path).split("\n")
+    hits = [i for i, line in enumerate(lines)
+            if (m := ENTRY.match(line)) and m.group(1) == "shared" and piece in line]
+    if len(hits) != 1:
+        raise ValueError(f"{Path(path).name}: {len(hits)} shared records match; name one with --piece")
+    line = lines[hits[0]].rstrip()
+    lines[hits[0]] = f"{line[:-1]} · views {count} @{day}]"
+    Path(path).write_text("\n".join(lines), encoding="utf-8")
+
+
 def create(folder, problem, area, day, share=True, slug=None, number=None, entries=(), solution=""):
     """entries: (record, date, text) tuples."""
     folder = Path(folder)
@@ -174,7 +187,11 @@ def main(argv=None):
     s = sub.add_parser("solve")
     s.add_argument("pair")
     s.add_argument("text")
-    for p in (n, a1, s):
+    v = sub.add_parser("views")
+    v.add_argument("pair")
+    v.add_argument("count", type=int)
+    v.add_argument("--piece", default="", help="text that picks one shared record, e.g. part of its URL")
+    for p in (n, a1, s, v):
         p.add_argument("--date", default=date.today().isoformat())
     sub.add_parser("list")
     a = ap.parse_args(argv)
@@ -192,7 +209,12 @@ def main(argv=None):
             out = {"pair": path.stem, "link": f"[[{path.stem}]]", "path": str(path)}
         else:
             path = resolve(folder, a.pair)
-            solve(path, a.text, a.date) if a.cmd == "solve" else add_entry(path, a.record, a.text, a.date)
+            if a.cmd == "solve":
+                solve(path, a.text, a.date)
+            elif a.cmd == "views":
+                add_views(path, a.count, a.date, a.piece)
+            else:
+                add_entry(path, a.record, a.text, a.date)
             out = {"pair": path.stem, "path": str(path)}
     except (OSError, ValueError) as e:
         print(json.dumps({"error": str(e)}, ensure_ascii=False))

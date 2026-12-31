@@ -32,6 +32,18 @@ class I18nKeysTest(unittest.TestCase):
                 self.assertRegex(body, r"(?m)^- zh:")
                 self.assertRegex(body, r"(?m)^- en:")
 
+    def test_scorecard_brief_and_track_strings_match(self):
+        keys = defined_keys()
+        for name in ("comment.scorecard", "brief.labels", "plan.candidate_headers", "plan.gate_decision",
+                     "plan.q_views", "plan.no_focus"):
+            zh, en = re.split(r"(?m)^- en:", keys[name].split("- zh:", 1)[1])
+            sep = "/" if name == "brief.labels" else "|"
+            with self.subTest(key=name):
+                self.assertEqual(zh.count(sep), en.count(sep))
+        rows = lambda text: len(re.findall(r"(?m)^\s*\| (?!-)", text))
+        craft = (REFS / "article-craft.md").read_text(encoding="utf-8").split("## Comment")[1]
+        self.assertEqual(rows(keys["comment.scorecard"]), 2 * rows(craft))
+
     def test_both_modes_use_the_shared_block(self):
         keys = defined_keys()
         for name in ("review.q_block", "harvest.q_block"):

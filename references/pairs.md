@@ -53,6 +53,18 @@ A `tried` ending `→ ?` sets level 2 but never 3, and is not a new record for "
 - **A day counts** when a pair gains a record other than a plan, or a new pair arrives at Solved or ready as a problem piece.
 - **Task status is separate:** `To Do`, `In Progress`, `Done`. A task can be done because a try failed.
 
+## Score
+
+Which pairs are worth more work. Computed from records, never stored or typed; `pair_depth.py` and the dashboard (`views/df-scores.js`) use the same rule.
+
+| Part | Counts | Points |
+|---|---|---|
+| Frequency | tasks linked through `ps:` (how often I meet the problem) | 0–1 → 0, 2–4 → 1, 5+ → 2 |
+| Deliverables | `explained`, `shared`, `proven` records that hold a link | 1 each, `proven` 2, at most 4 |
+| Reach | newest `views N @date` of each `shared` piece, added up | 0 → 0, 1–999 → 1, 1000+ → 2 |
+
+Views are written into the piece's `shared` record by `pair_store.py views`; earlier counts stay on the line. Reach shows interest, never willingness to pay (`opportunity.md`, G3). The score orders candidates; it never blocks one.
+
 ## 1. Scan existing pairs (before drafting)
 
 `python3 -I scripts/pair_store.py list`, plus any old pair lines not yet migrated (`rg -n 'problem::' "{{DAILY_VAULT}}/Daily" --glob '*.md'`). The same list gives the area menu counts and the comparisons in 2 and 4.

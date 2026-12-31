@@ -14,7 +14,7 @@ Read:
 
 1. `local.config.md`
 2. **Target day's** daily note → main task link
-3. That task file (`deliverable`, `## Outcomes` v1, export path notes)
+3. That task file (`deliverable`, `## Depth brief`, `## Outcomes` v1, export path notes)
 4. The **export-path** working markdown (body — required for critique)
 
 Skip entirely when `deliverable` is not `article` or `script` (and path is not `pub-*` / `script-*`). Tell the user `df ship` was enough for that day.
@@ -28,7 +28,7 @@ Ask `final.q_is_final` for `UI_LANG`, then wait.
 
 ## Step 2 — Scorecard + four-line critique
 
-Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `UI_LANG`). Show `comment.score_advisory` with the percent and list failed boxes. `df final` requires 80% or more unless the user overrides. Judge every bar in the draft's own `lang` (task frontmatter, set by `df ship`): an English draft is not penalized for missing Chinese title formulas, and the reverse.
+Score the **hand-edited** export file with the comment table in `article-craft.md` (labels: `comment.scorecard` for `UI_LANG`). Show `comment.score_advisory` with the percent and list failed boxes. `df final` requires 80% or more unless the user overrides. Judge the five value rows against the brief; a task with no brief (older pieces) fails Increment, so offer to add the prior-art scan. Judge every bar in the draft's own `lang` (task frontmatter, set by `df ship`): an English draft is not penalized for missing Chinese title formulas, and the reverse.
 
 Also check that every claim traces to a record in the linked pair note; list any that doesn't. For a problem piece, check that each claim has a source and a reader can tell it is their problem.
 

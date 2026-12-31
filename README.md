@@ -56,6 +56,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 | 昨日复盘 | 收链接与反馈、写任务 Review、刷新 Snapshot、自动勾阶梯；触发时提议优化方向 | 任务 + 大目标笔记（vault 内） |
 | 今日决策 | 按**最新**大目标、当天时间与 URL 热点笔记，三维过滤出 3–5 个文章/脚本候选 | 今日日记 `## Actions` + 任务文件 |
 | 问题与解法笔记 | 每组一篇笔记，记录带日期；等级（0 Captured → 5 Proven）、分享状态和下一步由脚本算出，不手填 | 日记 vault 的 `PAIRS_DIR` |
+| 双线推进 | 文章来自任何已就绪的问题与解法，只需深度简报 + 80% 得分；产品只做一个焦点机会，先调研，每一关做 go / park / kill 决定。得分与阶段实时计算 | 任务 `## Depth brief`；`OPPORTUNITIES_DIR`；Dataview 用 `views/df-scores.js` |
 | 问答式学习 | 可选 `df deepen` / `df study`：按资源类型路由（书/代码/视频/教程）；问题覆盖全章 → 评价 → Anki 兼容卡片（内部复习） | 知识库 `STUDY_CARDS_DIR`（卡片）+ 任务卡（题单/回答/评价） |
 | 成稿双写 | `df ship`：任务冻结 v1，导出路径供手改 | 任务 `## Outcomes` + 导出目录 |
 | 第一读者点评 | 可选 `df comment`；清单打分（不拦 final）+ 四行点评；写入 `commented` | 聊天 + 任务 frontmatter |
@@ -227,6 +228,7 @@ references/
   plan.md                           今日计划（三维过滤 + 热点笔记）
   deepen.md                         可选：深挖问题与解法，或问答式学习（按资源类型路由 + 卡片模板）
   roots.md                          根问题、领域调整、书稿大纲（df roots）
+  opportunity.md                    产品线：关卡、调研手册、go / park / kill
   ship.md                           初稿双写（漏斗骨架；风格摘要 + 校准）
   comment.md                        可选点评（清单打分不拦 final）
   final.md                          定稿配图 / 校准 / 发布交接

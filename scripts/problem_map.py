@@ -8,6 +8,10 @@ Usage:
   python3 -I scripts/problem_map.py areas <problem> [--add a,b] [--remove c]
   python3 -I scripts/problem_map.py add <problem> evidence|question TEXT
   python3 -I scripts/problem_map.py outline <problem>
+  python3 -I scripts/problem_map.py opportunities
+  python3 -I scripts/problem_map.py focus <problem>|none
+  python3 -I scripts/problem_map.py gate <problem> 1-4 go|park|kill --reason TEXT [--kill-if TEXT]
+                                         [--recheck D] [--override]
   python3 -I scripts/problem_map.py area add NAME | rename OLD NEW | merge FROM INTO | retire NAME  [--apply]
   python3 -I scripts/problem_map.py move <pair> AREA [--apply]
 
@@ -18,6 +22,8 @@ Numbers are never reused, file names never change, and at most PROBLEMS_MAX_ACTI
 Area commands print the files they would change and write only with --apply. Every applied change is a
 dated line in the registry's `history:` and in each problem note it touches. Pairs are linked by note
 name, never by area, so renaming or merging an area breaks no link.
+`opportunities`, `focus` and `gate` are the product track (references/opportunity.md); its live twin in the
+vault is views/df-scores.js. OPPORTUNITIES_DIR (default Projects/Scope/Opportunities) holds the handbooks.
 Optional config: AREA_MAP_FILE (JSON whose areas[].area and defaults values follow renames),
 AREA_NOTES_DIR (folder of <area>.md notes, relative to DAILY_VAULT, renamed with the area),
 AREA_EXTRA_DIRS (comma list of extra folders whose notes' `area:` follows renames; relative to NOTES_VAULT).
@@ -26,7 +32,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,6 +43,23 @@ from check_pair import fm_values, frontmatter, read_config_key  # noqa: E402
 NAME = re.compile(r"^fp-(\d{4,})-[a-z0-9-]+$")
 STATUSES = ("candidate", "active", "parked")
 AREA = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+G1_TIMEBOX_DAYS, MARKET_RECHECK_DAYS, VIEWS_RECHECK_DAYS, USE_WEEKS = 14, 90, 14, 4
+G1_DOCS = ("01-evaluation", "02-market", "03-narrow-products", "04-economics", "05-channels", "06-plan")
+G4_DOCS = ("07-pricing", "08-launch")
+STAGES = ("G1 Investigate", "G2 First user", "G3 Others", "G4 Launch", "Earning")
+GATE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s*[：:]\s*G([1-4]) (go|park|kill)\b(.*)$")
+RECHECK = re.compile(r"recheck (\d{4}-\d{2}-\d{2})")
+FOCUS_ON = re.compile(r"^(\d{4}-\d{2}-\d{2})\s*[：:]\s*focus on$")
+
+DECISIONS = '''## Decisions
+
+Product-track gates, written by `df plan` with your answer. Stage, score, next step and re-check are computed.
+
+```dataviewjs
+await dv.view("Templates/views/df-scores", { show: "opportunities", only: dv.current().file.name });
+```
+'''
 
 OUTLINE = '''## Book outline
 
@@ -124,6 +147,7 @@ class Ctx:
         self.pairs = ps.pairs_dir(vault, config)
         self.problems = self.vault / key("PROBLEMS_DIR", "Projects/Scope/Problems")
         self.registry = self.vault / key("PAIR_AREAS_FILE", "Daily/ref-ps-pair-areas.md").replace("\\", "/")
+        self.opportunities = self.vault / key("OPPORTUNITIES_DIR", "Projects/Scope/Opportunities")
         self.max_active = int(key("PROBLEMS_MAX_ACTIVE", "3"))
         self.area_map = Path(key("AREA_MAP_FILE")).expanduser() if key("AREA_MAP_FILE") else None
         self.area_notes = self.vault / key("AREA_NOTES_DIR") if key("AREA_NOTES_DIR") else None
@@ -145,7 +169,8 @@ def load_problem(path):
     entries = lambda k: re.findall(rf"^\s*-\s+\[{k}::\s*(.*)\]\s*$", text, re.M)
     return {"id": Path(path).stem, "path": str(path), "statement": ps.scalar(fm, "statement"),
             "who": ps.scalar(fm, "who"), "status": ps.scalar(fm, "status"), "areas": fm_values(fm, "areas"),
-            "evidence": entries("evidence"), "questions": entries("question"), "history": entries("history")}
+            "evidence": entries("evidence"), "questions": entries("question"), "history": entries("history"),
+            "focus": ps.scalar(fm, "focus") == "true", "gates": entries("gate")}
 
 
 def all_problems(ctx):
@@ -252,7 +277,7 @@ def new_problem(ctx, statement, areas, day, who="", slug=None, active=False):
             f"{render_key('areas', areas)}\nDateStarted: {day}\n---\n# {stem}\n\n"
             f"## Statement\n\n{ps.one_line(statement)}\n\n## Who has it\n\n{ps.one_line(who) if who else ''}\n\n"
             "## Evidence\n\nMostly from others: `(others)` with a link; your own as `(own)`.\n\n"
-            "## Open questions\n\n" + OUTLINE.replace("{pairs}", ctx.pairs.name) + "\n## History\n\n")
+            "## Open questions\n\n" + DECISIONS + "\n" + OUTLINE.replace("{pairs}", ctx.pairs.name) + "\n## History\n\n")
     path = ctx.problems / f"{stem}.md"
     with open(path, "x", encoding="utf-8") as fh:
         fh.write(body)
@@ -281,6 +306,147 @@ def set_areas(ctx, path, add, remove, day):
     new = [a for a in cur if a not in remove] + [a for a in add if a not in cur]
     Path(path).write_text(set_key(ps.read(path), "areas", new), encoding="utf-8")
     append_entry(path, "## History", "history", f"areas {', '.join(cur) or 'none'} → {', '.join(new) or 'none'}", day)
+
+
+# --- product track (references/opportunity.md) ---------------------------------------------------
+
+def plus(day, days):
+    return (date.fromisoformat(day) + timedelta(days=days)).isoformat()
+
+
+def week(day):
+    """Monday-based week number, the same arithmetic as views/df-scores.js."""
+    return ((date.fromisoformat(day) - date(1970, 1, 1)).days + 3) // 7
+
+
+def describe_opportunity(ctx, f, pairs, tasks, today):
+    gates = [m.groups() for g in f["gates"] if (m := GATE.match(g))]
+    passed = 0
+    for _, n, verdict, _ in gates:
+        if verdict == "go" and int(n) == passed + 1:
+            passed += 1
+    final = gates[-1] if gates else None
+    # Choosing a parked problem as focus again is what resumes it, so parked needs no stored state.
+    state = "killed" if final and final[2] == "kill" else \
+        "parked" if final and final[2] == "park" and not f["focus"] else ""
+    recheck = m.group(1) if final and (m := RECHECK.search(final[3])) else ""
+    folder = ctx.opportunities / f["id"]
+    has = {d for d in G1_DOCS + G4_DOCS if (folder / f"{d}.md").is_file()}
+    docs = sum(d in has for d in G1_DOCS)
+    mine = [p for p in pairs if p["area"] in f["areas"]]
+    ids = {p["id"] for p in mine}
+    since = next((d for d, n, v, _ in reversed(gates) if v == "go" and int(n) == passed), "")
+    linked = [t for t in tasks if any(Path(pd.names(r)).name in ids for r in t["ps"])]
+    weeks = len({week(t["started"]) for t in linked if since and re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["started"])
+                 and t["started"] >= since})
+    shared = [(d, t) for p in mine for d, t in p["records"]["shared"]]
+    pieces = sum(bool(since) and d >= since for d, _ in shared)
+
+    starts = [m.group(1) for h in f["history"] if (m := FOCUS_ON.match(h))]
+    gate_due = "" if state == "killed" else recheck if state == "parked" else \
+        (plus(starts[-1], G1_TIMEBOX_DAYS) if f["focus"] and starts else "") if passed == 0 else recheck
+    missing = []
+    if passed == 0:
+        missing = [d for d in G1_DOCS if d not in has]
+    elif passed == 1:
+        missing = ([f"use it in {USE_WEEKS} weeks ({weeks} so far)"] if weeks < USE_WEEKS else []) + \
+            (["share 1 piece about it"] if not pieces else [])
+    elif passed == 3:
+        missing = [d for d in G4_DOCS if d not in has]
+
+    if state == "killed":
+        nxt = "none (killed)"
+    elif state == "parked":
+        nxt = "look again: focus or kill" if gate_due and gate_due <= today else f"wait until {gate_due}"
+    elif not f["focus"]:
+        nxt = "choose as focus to start"
+    elif gate_due and gate_due <= today and passed < 4:
+        nxt = f"Gate {passed + 1} decision (time box ended)"
+    elif missing:
+        nxt = missing[0]
+    elif passed == 2:
+        nxt = "run the validation in 06-plan"
+    elif passed == 3:
+        nxt = "get the first payment"
+    elif passed == 4:
+        nxt = "check for a month of income with no new work"
+    else:
+        nxt = f"Gate {passed + 1} decision"
+
+    due = [f"gate {gate_due}"] if gate_due and gate_due <= today else []
+    if "02-market" in has and state != "killed":
+        checked = ps.scalar(frontmatter(ps.read(folder / "02-market.md")), "checked")
+        if not checked or plus(checked, MARKET_RECHECK_DAYS) <= today:
+            due.append(f"02-market (checked {checked or 'never'})")
+    asked = [v[1] if (v := pd.latest_views(t)) else d for d, t in shared]
+    stale = sum(not d or plus(d, VIEWS_RECHECK_DAYS) <= today for d in asked)
+    if stale:
+        due.append(f"views of {stale} piece(s)")
+    return {"id": f["id"], "statement": f["statement"], "focus": f["focus"], "state": state, "passed": passed,
+            "stage": state.capitalize() or STAGES[passed],
+            "score": sum(pd.score(p, len(pd.linked(p["id"], tasks)))["score"] for p in mine),
+            "docs": docs, "last_gate": f["gates"][-1] if f["gates"] else "", "missing": missing,
+            "next": nxt, "recheck_due": due}
+
+
+def opportunities(ctx, today):
+    """Ranked: open before parked before killed, then furthest stage, then summed pair score."""
+    pairs, tasks = ps.all_pairs(ctx.pairs), pd.task_notes(ctx.vault)
+    rows = [describe_opportunity(ctx, f, pairs, tasks, today) for f in all_problems(ctx)]
+    order = {"": 0, "parked": 1, "killed": 2}
+    rows.sort(key=lambda r: (order[r["state"]], -r["passed"], -r["score"], r["id"]))
+    return [{"rank": i, **r} for i, r in enumerate(rows, 1)]
+
+
+def set_focus(ctx, path, day):
+    """Make one problem the focus, or none (path=None). At most one note ever holds `focus: true`."""
+    if path:
+        f = load_problem(path)
+        if any((m := GATE.match(g)) and m.group(3) == "kill" for g in f["gates"]):
+            raise ValueError(f"{f['id']} was killed; it can't be the focus again")
+        if f["status"] != "active":
+            raise ValueError(f"{f['id']} is {f['status']}; make it active first")
+        if "## Decisions" not in ps.read(path).split("\n"):
+            raise ValueError(f"{f['id']} has no '## Decisions' heading")
+    for g in all_problems(ctx):
+        want = bool(path) and g["id"] == Path(path).stem
+        if g["focus"] == want:
+            continue
+        text = ps.read(g["path"])
+        if want:
+            text = set_key(text, "focus", ["true"], scalar=True)
+        else:
+            text = re.sub(r"^focus:.*\n", "", text, count=1, flags=re.M)
+        Path(g["path"]).write_text(text, encoding="utf-8")
+        append_entry(g["path"], "## History", "history", "focus on" if want else "focus off", day)
+
+
+def decide_gate(ctx, path, n, verdict, reason, day, kill_if="", recheck="", override=False):
+    f = load_problem(path)
+    row = next(r for r in opportunities(ctx, day) if r["id"] == f["id"])
+    if not f["focus"]:
+        raise ValueError(f"gates apply only to the focus; {f['id']} is not it")
+    if n != row["passed"] + 1:
+        raise ValueError(f"next gate is G{row['passed'] + 1}, not G{n}")
+    if not ps.one_line(reason):
+        raise ValueError("a gate decision needs a reason")
+    if verdict != "kill" and (not recheck or date.fromisoformat(recheck).isoformat() <= day):
+        raise ValueError(f"{verdict} needs a recheck date after {day}")
+    if verdict == "go":
+        if not kill_if:
+            raise ValueError("go needs a kill criterion for the next phase (--kill-if)")
+        if row["missing"] and not override:
+            raise ValueError(f"G{n} is missing: {'; '.join(row['missing'])} (--override records your exception)")
+    parts = [f"G{n} {verdict}", ps.one_line(reason)]
+    if verdict == "go" and row["missing"]:
+        parts.append("override: " + "; ".join(row["missing"]))
+    if kill_if and verdict == "go":
+        parts.append(f"kill if {ps.one_line(kill_if)}")
+    if verdict != "kill":
+        parts.append(f"recheck {recheck}")
+    append_entry(path, "## Decisions", "gate", " · ".join(parts), day)
+    if verdict != "go":
+        set_focus(ctx, None, day)
 
 
 # --- area changes (dry run unless apply) --------------------------------------------------------
@@ -452,6 +618,17 @@ def main(argv=None):
     e.add_argument("text")
     o = sub.add_parser("outline")
     o.add_argument("problem")
+    sub.add_parser("opportunities")
+    fo = sub.add_parser("focus")
+    fo.add_argument("problem")
+    ga = sub.add_parser("gate")
+    ga.add_argument("problem")
+    ga.add_argument("gate", type=int, choices=(1, 2, 3, 4))
+    ga.add_argument("verdict", choices=("go", "park", "kill"))
+    ga.add_argument("--reason", required=True)
+    ga.add_argument("--kill-if", default="")
+    ga.add_argument("--recheck", default="")
+    ga.add_argument("--override", action="store_true")
     ar = sub.add_parser("area")
     ar.add_argument("op", choices=("add", "rename", "merge", "retire"))
     ar.add_argument("names", nargs="+")
@@ -473,6 +650,15 @@ def main(argv=None):
         elif a_.cmd == "new":
             p = new_problem(ctx, a_.statement, split(a_.areas), a_.date, a_.who, a_.slug, a_.active)
             out = {"problem": p.stem, "link": f"[[{p.stem}]]", "path": str(p)}
+        elif a_.cmd == "opportunities":
+            out = opportunities(ctx, a_.date)
+        elif a_.cmd == "focus":
+            set_focus(ctx, None if a_.problem == "none" else resolve_problem(ctx, a_.problem), a_.date)
+            out = opportunities(ctx, a_.date)
+        elif a_.cmd == "gate":
+            decide_gate(ctx, resolve_problem(ctx, a_.problem), a_.gate, a_.verdict, a_.reason, a_.date,
+                        a_.kill_if, a_.recheck, a_.override)
+            out = opportunities(ctx, a_.date)
         elif a_.cmd == "outline":
             print(outline(ctx, resolve_problem(ctx, a_.problem)))
             return 0

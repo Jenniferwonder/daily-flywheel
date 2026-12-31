@@ -21,7 +21,7 @@ Read, in this order:
 
 ### Deliverable YAML gate
 
-`deliverable` must be exactly `article` | `script` | `other`. If it is empty or any other string: **STOP**. Show `ship.gate_deliverable` for `UI_LANG`. Do **not** infer from folder names, filenames, or chat. Do **not** accept a verbal override — the user edits the task YAML and re-runs.
+`deliverable` must be exactly `article` | `script` | `other` (`research` is a handbook doc from the product track: say there is nothing to ship, and stop). If it is empty or any other string: **STOP**. Show `ship.gate_deliverable` for `UI_LANG`. Do **not** infer from folder names, filenames, or chat. Do **not** accept a verbal override — the user edits the task YAML and re-runs.
 
 ### Load by `deliverable`
 
@@ -124,6 +124,10 @@ Any failure: **stop**. Show `ship.gate_problem` for `UI_LANG` with the failing i
 
 The topic gate (Step 3) then builds on the confirmed fields: the topic sentence restates 读者收获 / Reader gain, and the outline's Why comes from symptom + cost.
 
+## Step 2c — Depth brief (articles and scripts)
+
+Show the task's `## Depth brief` (`article-craft.md`) with the topic gate, in the same turn. Fill lines still open one question at a time, most important first: reader, the one new thing, own evidence. **Never draft while any of those three is empty.** The other lines may stay open if the user says so; say which scorecard rows will then fail. A task with no brief gets one drafted now, including the prior-art scan. Show nothing about gates: a piece's opportunity never holds it back.
+
 ## Step 3 — Write the draft (dual-write)
 
 **Privacy check first** (`conventions.md` **Privacy check**), when `PRIVACY_DENYLIST` is set: check the confirmed topic, the outline, and any `#share` source text the draft will draw on. Any hit stops here and lists `line: match`; the user rewrites or drops that material before v1 is written.
@@ -154,7 +158,7 @@ Generating several full drafts to “see which one lands” is forbidden. Voice 
 
 **Topic gate (articles, hard — never auto-draft):** After status is `done` / `half-done` / `changed direction`, do **not** write the article body yet. Run these gates in order, waiting for confirmation at each:
 
-1. **定题 (brainstorm).** Use the `brainstorming` skill when available to sharpen the topic: propose today's one topic sentence + why it is the highest-value finishable piece from **today's Actions**. The sentence must restate the confirmed reader gain from `## Problem` (Step 2b). User confirms or revises.
+1. **定题 (brainstorm).** Use the `brainstorming` skill when available to sharpen the topic: propose today's one topic sentence + why it is the highest-value finishable piece from **today's Actions**. The sentence must restate the confirmed reader gain from `## Problem` (Step 2b) and carry the brief's one new thing (Step 2c). User confirms or revises.
 2. **大纲 (outline).** After the topic is confirmed, build a short outline (spine + chapter list). Use the `writing-assistant` skill when available (its outline bars: a “why” section with ≥3 reasons, 3–5 scenarios covering ≥3 personas, a specific/credible/attractive promise, ≤15 chapters). User confirms or revises.
 3. **Draft.** Only after topic AND outline are both confirmed, write the v1.
 

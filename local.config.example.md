@@ -55,6 +55,8 @@ PROBLEM_EVIDENCE_MIN: 3
 # df roots (references/roots.md). Fundamental-problem notes, relative to DAILY_VAULT, and how many may be active.
 PROBLEMS_DIR: Projects\Scope\Problems
 PROBLEMS_MAX_ACTIVE: 3
+# Product track (references/opportunity.md): one handbook folder per opportunity, relative to DAILY_VAULT.
+OPPORTUNITIES_DIR: Projects\Scope\Opportunities
 # Optional. Files that follow an area rename or merge: a JSON whose areas[].area / defaults values name areas,
 # a folder of <area>.md notes (relative to DAILY_VAULT), extra folders whose notes carry `area:` (relative to NOTES_VAULT).
 AREA_MAP_FILE:

@@ -59,6 +59,23 @@ Read `python3 -I scripts/pair_depth.py`. Show one line per pair not shared or ne
 
 The yesterday gate accepts a `pair::` line as well as `skipped::`, `merged::`, `gap::` and old pair lines.
 
+## Two tracks
+
+Offer **one content candidate and one product candidate** every day, inside the table of Step 4; the hours decide which one, or both.
+
+| | Content track | Product track |
+|---|---|---|
+| Comes from | any ready pair (`pair_depth.py`, highest `score` first) | the focus only (`problem_map.py opportunities`, `references/opportunity.md`) |
+| Gated | never by product gates | G1 → G2 → G3 → G4 |
+| Today's unit | the next slice of a piece | the focus's `next`: a handbook doc, a build slice, a validation step |
+
+- **Continue before start:** when an `article` / `script` task is open (`In Progress`, unticked slices in `## Actions`), its next slice is the content candidate. Offer a new piece only beside it, or when the user asks.
+- **Gate or re-check due:** when the focus's `next` is a gate decision, show `plan.gate_decision` under the table with the evidence, and record the answer with `problem_map.py gate`. A parked opportunity shows only once its recheck date has passed. Other `recheck_due` facts appear as "re-check it" in the product row. None of this ever removes or delays the content candidate.
+- After **park** or **kill**, offer the next-ranked opportunity as focus; after **kill**, also offer the lesson to `df harvest`.
+- **No focus:** no product candidate; show `plan.no_focus`.
+- A product-track day may have `deliverable: research` (a handbook doc) or `other` (a build or validation step). Both count as a finished day.
+- **Sunday views ask:** with the weekly questions, `plan.q_views` lists each shared piece whose views are due, once, skippable. Write answers with `pair_store.py views`. This is the only engagement question while `REVIEW_SKIP_ENGAGEMENT` is `true`.
+
 ## Step 1 — One question block
 
 Ask once (`plan.q_block` for `UI_LANG`), then wait. On Sunday/month-end, finish Step 0b confirmations **before** this block.
@@ -102,13 +119,13 @@ Scoped scans from `conventions.md`. Refresh Covered Topics when new notes appear
 
 **Part-time day roles** (from today's `WEEKLY_CAPACITY` blocks): `work` → only when `python3 -I scripts/work_block.py` prints `on`: run `WORK_TRACKER_JQL` with the tool named in `WORK_TRACKER_TOOL` (read only), then write a `### Work` list in today's `## Actions`: one line per issue, `- [ ] <KEY> <summary> · <status> · <assignee or unassigned>`, linked to its note when the work index lists one. Add one content-sharing slice (a `#share` line or problem worth a post from that work) and one career slice (from `CAREER_ROADMAP_FILE`), each ≤ the block's hours. A query error is one line, then plan the block as `capture`. `capture` → no candidate table; remind the user to note problems / tag `#share`, then stop. `build` → a slice of the week's main piece, or a product / career slice that feeds it. `distribute` → cross-posts and short derivatives of the week's main piece only, no new topic. `ship+review` → finish the week's main piece; default archetype **本周构建日志**. Several blocks today → plan the highest-role block and note the others in one line.
 
-Produce 3 to 5 candidates. **Re-read the objective note immediately before building** so Snapshot, ladder checks, and any `df review` edits to This Week are included. Apply the **three-way filter** in `article-craft.md` (who × situation × information increment vs Covered Topics). Drop slogan rows.
+Produce 3 to 5 candidates, with both tracks represented when a focus exists (**Two tracks**). **Re-read the objective note immediately before building** so Snapshot, ladder checks, and any `df review` edits to This Week are included. Apply the **three-way filter** in `article-craft.md` (who × situation × information increment vs Covered Topics). Drop slogan rows.
 
 ### Deliverable bias (hard preference)
 
-Default every day toward a shippable **`article` (`pub-*`) or `script` (`script-*`)**. Pure engineering may appear only as a **slice inside** that content day, not as the sole daily outcome. Open-source-only rows are allowed only when they clearly unblock a named `goalStep` **and** the user overrides after seeing content-first candidates.
+Default every day toward a shippable **`article` (`pub-*`) or `script` (`script-*`)**. Pure engineering may appear only as a **slice inside** that content day, not as the sole daily outcome; the product candidate (**Two tracks**) is the exception. Open-source-only rows are allowed only when they clearly unblock a named `goalStep` **and** the user overrides after seeing content-first candidates.
 
-When writing the task (Step 6), set frontmatter `deliverable: article | script | other`.
+When writing the task (Step 6), set frontmatter `deliverable: article | script | research | other`.
 
 ### Deliverable archetypes
 
@@ -153,6 +170,7 @@ Rules:
 - Today's slice ≤ today's budget from Step 1 (full-time hours, or part-time block hours); slice the work, never shrink the piece. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
 - Difficulty: at least one Comfort / 舒适区 row.
 - **Problem source mandatory** for `article` / `script` / public-repo rows: name the problem + solution pair the piece answers (a recent `### 问题与解法` pair or a `#share` pair, by date) in the Problem-source column. No pair → drop the row (`plan.no_pair_drop`). The row's why-today must say which reader shares that problem (`conventions.md` **Problem link**).
+- **Opportunity · next** column: for a content row, the fundamental problem its pair's area belongs to and that opportunity's stage (`—` when none); for the product row, the focus and its `next`.
 - `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective (or, for `career`, from the roadmap item).
 - Reject slogan candidates.
 - Reject chase-the-news candidates: if the spine is a hot-topic row and today's Actions are not the evidence, drop it. Hot topics **angle** the day's work; they do not replace it.
@@ -166,12 +184,15 @@ Present the table, wait for a choice (or user-named alternative with goalDim + g
 
 2–4 precise resources + 1–2 success cases for `## Reference`. Do not fabricate URLs.
 
+For an `article` / `script`, draft the `## Depth brief` now (`article-craft.md`), including the prior-art scan of 3 top existing pieces.
+
 ## Step 6 — Write the plan
 
 Create `Tasks\New\Backlog\<prefix>-<slug>.md`. In the two-file layout (`python3 -I scripts/task_paths.py` prints `"layout": "two-file"`), create the content note and the tracking note instead, and put each part below where the map in `conventions.md` **Task layout** says:
 
 - `goalDim` + `goalStep` hard gate
-- `deliverable: article | script | other`
+- `deliverable: article | script | research | other` (`research`: a handbook doc on the product track; the doc is the outcome, so no `df ship`)
+- `## Depth brief` for `article` / `script`, and its slices as `## Actions` boxes: brief, research, outline, draft, edit, final
 - `ps:` wikilink to the **one** source pair, by its block ID: `ps: "[[<daily note path>#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"` (`conventions.md` **Problem link**). Required for `article`, `script` and `other`, since `df ship` / `df final` are blocked without it
 - `area:` the name of the problem area the task works on, from the area registry (`PAIR_AREAS_FILE`): the linked pair's `area::`, or the closest area when no pair is linked yet. Choose by the problem it solves, not the tool it touches.
 - `reviewed` / `commented` left empty

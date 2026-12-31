@@ -425,6 +425,7 @@ Every mode names task parts by their single-file place (`task ## Outcomes`, `tas
 |---|---|
 | Frontmatter: `status`, `DateDone`, `reviewed`, `commented`, `ps`, `goalDim`, `goalStep`, `deliverable`, `lang`, sprint / points, `PUBLISH_SLOTS` keys | tracking note frontmatter. **Never** write a status or finish date into the content note |
 | `## Problem` (six fields) and `## Purpose` | content note `## Problem & goal` → `### Goal` |
+| `## Depth brief` | content note `## Problem & goal` → `### Depth brief` |
 | `## Reference` | content note `## Ref` (table rows, or bullets under the table) |
 | `## Actions` | tracking note `## Actions` |
 | `## Outcomes`: frozen v1 of an article or script | tracking note `## Outcomes`, the only copy. It is always the **last** section and runs to the end of the file, because an article has its own `##` headings; insert `## Actions` and `## Progress` text above it. `df final` compares it with the final file, which the content note's `## Ref` links |
@@ -510,7 +511,7 @@ Field notes:
 - Publish URL keys are whatever `PUBLISH_SLOTS` lists in `local.config.md`. Leave each empty until published, then store the URL. Never hardcode slot names into this repository.
 - **`goalDim` is a hard gate.** It must be one of the dimensions the user declared in the `## 维度字典` section of `{{OBJECTIVE_FILE}}` — typically one or two result dimensions plus `leverage` (makes results cheaper or faster) and `capability` (the skill base). This repository does not define the result dimensions; read them from the note. Refuse to create a task file without a valid value.
 - **`goalStep` names the exact ladder cell or month-focus item** it advances, copied verbatim from the objective note. It must contain a number, a date, or a named artifact. A slogan or uncheckable phrase with no number/date/artifact is treated as missing: ask the user which cell, do not invent one.
-- **`deliverable`**: `article` | `script` | `other`. Set by `df plan`. Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
+- **`deliverable`**: `article` | `script` | `research` | `other`. Set by `df plan`. `research` is a product-track handbook doc (`opportunity.md`). Drives whether `df final` illustrates (`article`) or skips images (`script`). Prefer `article`/`script` every day.
 - **`ps`**: required for every `deliverable` (`article`, `script`, `other`); see **Problem link**. Set by `df plan`; `df done` adds the pair a finished piece of work answers, and `df review` / `df harvest` add each accepted pair to the notes it was drafted from (a req note's link goes on its `-idx` note); a list when several.
 - **`area`**: optional; the area name(s) of the pair(s) in `ps:` (or the area picked when no pair exists yet), so tasks can be counted by area. Set by `df done` (`references/done.md`); a list when several.
 - **`kind`**: `task` for every task note (template default); lets one work index group task notes with other work notes.

@@ -6,7 +6,8 @@ Usage:
 
 Default: every pair as JSON. --since: pairs with a counting record on or after that day.
 --suggest: the pair to deepen next. --check: things out of sync (empty list = fine).
-The same level rule is mirrored in the vault's problem-solution dashboard (pairs.md, Levels).
+The same level rule is mirrored in the vault's problem-solution dashboard (pairs.md, Levels), and the
+score parts (pairs.md, Score) in views/df-scores.js; tests/test_scores.py compares the two.
 """
 import argparse
 import json
@@ -29,6 +30,8 @@ PENDING = re.compile(r"→\s*\?\s*$")
 COUNTING = ("sharper", "evidence", "tried", "solved", "why", "prevention", "explained", "shared", "proven")
 NEW_SINCE_SHARE = ("sharper", "evidence", "tried", "solved", "why", "prevention")
 DONE = {"Done", "🟢Done"}
+LINK = re.compile(r"https?://|obsidian://|\[\[")
+VIEWS = re.compile(r"views (\d+) @(\d{4}-\d{2}-\d{2})")
 
 
 def level(pair):
@@ -81,9 +84,29 @@ def ready(pair, minimum=3):
     return out
 
 
-def describe(pair, minimum=3):
+def latest_views(text):
+    """(count, date) of the newest `views N @date` in one shared record, or None."""
+    found = [(d, int(n)) for n, d in VIEWS.findall(text)]
+    return (max(found)[1], max(found)[0]) if found else None
+
+
+def score(pair, frequency):
+    """Score parts, never stored. Frequency 0-2, deliverables 0-4, reach 0-2 (pairs.md, Score)."""
+    r = pair["records"]
+    pieces = sum(bool(LINK.search(t)) for k in ("explained", "shared") for _, t in r[k])
+    proven = sum(bool(LINK.search(t)) for _, t in r["proven"])
+    reach = sum(v[0] for _, t in r["shared"] if (v := latest_views(t)))
+    parts = {"frequency": 2 if frequency >= 5 else 1 if frequency >= 2 else 0,
+             "deliverables": min(4, pieces + 2 * proven),
+             "reach": 2 if reach >= 1000 else 1 if reach else 0}
+    return {"frequency": frequency, "deliverables": pieces + proven, "reach": reach,
+            "points": parts, "score": sum(parts.values())}
+
+
+def describe(pair, minimum=3, tasks=()):
     n = level(pair)
-    return {"id": pair["id"], "problem": pair["problem"], "solution": pair["solution"], "area": pair["area"],
+    return {**score(pair, len(linked(pair["id"], tasks))),
+            "id": pair["id"], "problem": pair["problem"], "solution": pair["solution"], "area": pair["area"],
             "level": n, "level_name": LEVELS[n], "next_step": NEXT[n], "share_state": share_state(pair),
             "evidence": evidence_counts(pair), "ready": ready(pair, minimum),
             "result_pending": result_pending(pair),
@@ -96,6 +119,7 @@ def task_notes(vault):
     for p in sorted(root.rglob("*.md")) if root.is_dir() else []:
         fm = frontmatter(ps.read(p))
         out.append({"name": p.stem, "ps": fm_values(fm, "ps"), "status": (fm_values(fm, "status") or [""])[0],
+                    "started": ps.scalar(fm, "DateStarted"),
                     "deliverable": (fm_values(fm, "deliverable") or [""])[0]})
     return out
 
@@ -161,7 +185,8 @@ def main(argv=None):
     else:
         if a.since:
             pairs = [p for p in pairs if last(p, COUNTING) >= a.since]
-        out = [describe(p, minimum) for p in pairs]
+        tasks = task_notes(vault)
+        out = [describe(p, minimum, tasks) for p in pairs]
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0
 

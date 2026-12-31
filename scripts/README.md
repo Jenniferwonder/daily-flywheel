@@ -84,6 +84,7 @@ write prints JSON.
 python3 -I scripts/pair_store.py new --problem "..." --area time-management [--plan "..."] [--private]
 python3 -I scripts/pair_store.py add ps-0001-slug tried "did X → worked"
 python3 -I scripts/pair_store.py solve ps-0001-slug "what works now"
+python3 -I scripts/pair_store.py views ps-0001-slug 320 --piece example.com/post   # append a view count to a shared piece
 python3 -I scripts/pair_store.py list
 ```
 
@@ -108,8 +109,13 @@ problem's book outline with its gaps. `area add|rename|merge|retire` and `move` 
 print the files they would change and write only with `--apply`, keep each area's number, and log a
 dated line in the registry's `history:` and in each problem note touched.
 
+`opportunities` (read-only) ranks the problems as product opportunities with score, stage, next step and
+what is due for a re-check; `focus` picks the one being worked on; `gate` appends a go / park / kill
+decision (`references/opportunity.md`). `views/df-scores.js` is the Dataview twin of these numbers.
+
 ```bash
 python3 -I scripts/problem_map.py map
+python3 -I scripts/problem_map.py opportunities
 python3 -I scripts/problem_map.py area rename old-name new-name          # dry run
 python3 -I scripts/problem_map.py area rename old-name new-name --apply
 ```

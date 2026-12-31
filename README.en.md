@@ -54,6 +54,7 @@ Then copy the two example configs, fill in your vault paths and article preferen
 | Yesterday review | Sync links, capture counters/feedback, task Review, Snapshot + auto ladder ticks; propose focus tweaks when triggered | Task + objective note (vault only) |
 | Today's decision | From the **latest** objective, hours, and URL-backed hot topics, 3–5 article/script candidates (three-way filter) | Daily `## Actions` + task file |
 | Pair notes | One note per problem + solution pair with dated records; level (0 Captured → 5 Proven), share state and next step are computed, never typed | `PAIRS_DIR` in the daily vault |
+| Two tracks | Articles come from any ready pair and need only a depth brief and an 80% score; a product is built only on one focus opportunity, after research, with a go / park / kill decision at each gate. Scores and stages are computed live | Task `## Depth brief`; `OPPORTUNITIES_DIR`; `views/df-scores.js` for Dataview |
 | Question-driven study | Optional `df deepen` / `df study`: routes by resource type (book/codebase/video/tutorial); questions cover the whole unit → evaluation → Anki-compatible cards (internal review) | `STUDY_CARDS_DIR` cards + task (questions/answers/evaluation) |
 | Dual-write draft | `df ship`: freeze v1 in the task; export path for hand-edits | Task `## Outcomes` + export dir |
 | First-reader critique | Optional `df comment` after confirming final; advisory score + four-line critique; stamps `commented` | Chat + task frontmatter |
@@ -227,6 +228,7 @@ references/
   plan.md                         morning (three-way filter + hot-topics note)
   deepen.md                       optional: deepen a pair, or question-driven study (resource-type routing + card template)
   roots.md                        fundamental problems, area changes, book outline (df roots)
+  opportunity.md                  product track: gates, handbook, go / park / kill
   ship.md                         evening (funnel skeleton; style abstract + memory)
   comment.md                      optional critique (advisory scorecard; does not block final)
   final.md                        illustrate / calibrate / publish handoff

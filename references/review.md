@@ -61,7 +61,7 @@ Every other item ends with `（可跳过）` / `(skippable)`.
 
 Day one / no publishable output: drop items that do not apply rather than forcing “none”.
 
-If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（阅读/点赞/评论/转发/关注）. Do not ask. If the user volunteers numbers, still record them on the task. This flag is local; do not copy it into examples.
+If `REVIEW_SKIP_ENGAGEMENT` is `true` in `local.config.md`, **drop item 3**（阅读/点赞/评论/转发/关注）. Do not ask. If the user volunteers numbers, still record them on the task. This flag is local; do not copy it into examples. Views of shared pieces are asked only on Sunday, by `df plan` (`plan.q_views`).
 
 ## Step 1a — Compare with existing pairs (before writing)
 
