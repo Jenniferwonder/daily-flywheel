@@ -54,7 +54,9 @@ const opportunity = (f, pairs) => {
   const final = gates[gates.length - 1];
   const state = final?.v === "kill" ? "killed" : final?.v === "park" && !focus ? "parked" : "";
   const recheck = final?.rest.match(/recheck (\d{4}-\d{2}-\d{2})/)?.[1] ?? "";
-  const docs = new Map(list(`"${HANDBOOKS}/${f.file.name}"`).map(d => [d.file.name, d]));
+  const prefix = `${f.file.name.split("-").slice(0, 2).join("-")}-`;   // handbook files: fp-0001-02-market.md
+  const docs = new Map(list(`"${HANDBOOKS}/${f.file.name}"`)
+    .filter(d => d.file.name.startsWith(prefix)).map(d => [d.file.name.slice(prefix.length), d]));
   const mine = pairs.filter(p => flat(f.areas).includes(p.area));
   const ids = new Set(mine.map(p => p.file.name));
   const since = [...gates].reverse().find(g => g.v === "go" && g.n === passed)?.d ?? "";

@@ -319,6 +319,11 @@ def week(day):
     return ((date.fromisoformat(day) - date(1970, 1, 1)).days + 3) // 7
 
 
+def handbook_doc(ctx, problem_id, doc):
+    """Handbook files carry the problem's number (fp-0001-02-market.md), so a vault search by ID finds them."""
+    return ctx.opportunities / problem_id / f"{'-'.join(problem_id.split('-')[:2])}-{doc}.md"
+
+
 def describe_opportunity(ctx, f, pairs, tasks, today):
     gates = [m.groups() for g in f["gates"] if (m := GATE.match(g))]
     passed = 0
@@ -330,8 +335,7 @@ def describe_opportunity(ctx, f, pairs, tasks, today):
     state = "killed" if final and final[2] == "kill" else \
         "parked" if final and final[2] == "park" and not f["focus"] else ""
     recheck = m.group(1) if final and (m := RECHECK.search(final[3])) else ""
-    folder = ctx.opportunities / f["id"]
-    has = {d for d in G1_DOCS + G4_DOCS if (folder / f"{d}.md").is_file()}
+    has = {d for d in G1_DOCS + G4_DOCS if handbook_doc(ctx, f["id"], d).is_file()}
     docs = sum(d in has for d in G1_DOCS)
     mine = [p for p in pairs if p["area"] in f["areas"]]
     ids = {p["id"] for p in mine}
@@ -375,7 +379,7 @@ def describe_opportunity(ctx, f, pairs, tasks, today):
 
     due = [f"gate {gate_due}"] if gate_due and gate_due <= today else []
     if "02-market" in has and state != "killed":
-        checked = ps.scalar(frontmatter(ps.read(folder / "02-market.md")), "checked")
+        checked = ps.scalar(frontmatter(ps.read(handbook_doc(ctx, f["id"], "02-market"))), "checked")
         if not checked or plus(checked, MARKET_RECHECK_DAYS) <= today:
             due.append(f"02-market (checked {checked or 'never'})")
     asked = [v[1] if (v := pd.latest_views(t)) else d for d, t in shared]

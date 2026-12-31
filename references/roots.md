@@ -68,6 +68,7 @@ For rename and merge, always show the dry run's file list first and apply only a
 
 `{{PROBLEMS_DIR}}/fp-NNNN-<slug>.md`, created only by `problem_map.py new`:
 
+- any other note made for this problem starts with its number too, `fp-NNNN-<name>.md` (`opportunity.md` **Handbook**)
 - frontmatter `statement`, `who`, `status` (`candidate` / `active` / `parked`), `areas`, `DateStarted`
 - `## Statement`, `## Who has it`, `## Evidence` (`[evidence:: date：fact · source]`, mostly `(others)`), `## Open questions` (`[question:: …]`)
 - `## Decisions`: gate decisions (`[gate:: …]`) and a live view of this problem's row; `focus: true` in the frontmatter of the one focus

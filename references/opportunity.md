@@ -27,6 +27,8 @@ The user always decides. Never answer a gate for them, and never invent a market
 
 `{{OPPORTUNITIES_DIR}}/<fp-NNNN-slug>/` (default `Projects/Scope/Opportunities`). Create a doc only on the day it is worked on, since a file that exists counts as written. Copy its shape from `Templates/opportunity-handbook/` in the daily vault when present.
 
+**File name:** always `fp-NNNN-<doc>.md`, e.g. `fp-0001-02-market.md`, with the same name as its H1, so a search for the ID finds everything about that problem. This holds for **every** note made for one problem, not only these docs (interview notes, a competitor trial, a prototype log: `fp-0001-interviews.md`). A handbook doc without the prefix is not counted. The table below and `next` use the short names.
+
 | Doc | Questions it answers |
 |---|---|
 | `01-evaluation` | Who has it, and when? At least 3 pieces of evidence from others, each with a link. How often do I meet it myself? What could be offered? |

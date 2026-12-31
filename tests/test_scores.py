@@ -46,7 +46,7 @@ class ScoreTest(unittest.TestCase):
         d = self.ctx.opportunities / self.f.stem
         d.mkdir(parents=True, exist_ok=True)
         for n in names:
-            (d / f"{n}.md").write_text(f"---\nchecked: {checked}\n---\n")
+            pm.handbook_doc(self.ctx, self.f.stem, n).write_text(f"---\nchecked: {checked}\n---\n")
 
     def rows(self, today=D1):
         rows = pm.opportunities(self.ctx, today)
@@ -138,6 +138,13 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(self.rows("2030-02-06")[self.f.stem]["next"], "Gate 2 decision")
         self.assertIn("views of 1 piece(s)", self.rows("2030-02-19")[self.f.stem]["recheck_due"])
         self.assertIn("02-market (checked 2030-01-01)", self.rows("2030-04-01")[self.f.stem]["recheck_due"])
+
+    def test_handbook_docs_count_only_with_the_problem_number(self):
+        self.docs(["01-evaluation"])
+        d = self.ctx.opportunities / self.f.stem
+        self.assertEqual([p.name for p in d.iterdir()], ["fp-0001-01-evaluation.md"])
+        (d / "02-market.md").write_text("---\n---\n")
+        self.assertEqual(self.rows()[self.f.stem]["docs"], 1)
 
     def test_park_returns_on_recheck_and_kill_is_final(self):
         pm.set_focus(self.ctx, self.f, D1)
