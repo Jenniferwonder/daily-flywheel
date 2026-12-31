@@ -90,7 +90,7 @@ npx skills add Jenniferwonder/daily-flywheel --agent cursor --global
 （断档时只复盘最近一天）→ 问题与解法（必填；从昨天笔记生成的草稿可采用、修改或跳过，也可自己写）→ 扫发布链接 + 镜像已发文章 → 其余可跳过：计数与反馈、任务 Review → reviewed → Snapshot/勾阶梯 →（触发时）确认后改周焦点
 ```
 
-每组问题与解法是 `PAIRS_DIR` 里的一篇笔记（`ps-NNNN-<slug>.md`），日记 `### 问题与解法` 只放一行 `pair::` 链接。复盘还会建议任务状态（`To Do`、`In Progress`、`Done`），把新的发布链接记到关联的问题与解法上，并推荐一组去深挖。默认带 `tags: [share]`，`df plan` 会把它当选题素材；不想公开的就不带这个标签。
+每组问题与解法是 `PAIRS_DIR` 里的一篇笔记（`ps-NNNN-<slug>.md`），日记的问题与解法标题（`PAIRS_HEADING`，默认 `### Pairs`）下只放一行 `pair::` 链接。改过标题的话，把旧标题写进 `PAIRS_HEADING_ALIASES`，旧日记照样算数。复盘还会建议任务状态（`To Do`、`In Progress`、`Done`），把新的发布链接记到关联的问题与解法上，并推荐一组去深挖。默认带 `tags: [share]`，`df plan` 会把它当选题素材；不想公开的就不带这个标签。
 
 真实目标数字只写在你 vault 的大目标笔记里，不会进入开源 skill 仓库。
 

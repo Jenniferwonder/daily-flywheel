@@ -88,7 +88,7 @@ Every question and reply follows the language of your prompt. A bare command lik
 (after a gap, review only the latest day) -> problem + solution (required; accept, edit or skip drafts from yesterday's notes, or write your own) -> sync publish URLs + mirror published posts -> skippable: counters/feedback, task Review -> reviewed -> Snapshot/ladders -> (if triggered) confirm week-focus edit
 ```
 
-Each pair is a note in `PAIRS_DIR` (`ps-NNNN-<slug>.md`); the daily note's `### 问题与解法` holds a `pair::` link to it. Review also proposes task statuses (`To Do`, `In Progress`, `Done`), records new published links on the linked pairs, and suggests one pair to deepen. A pair is shared by default (`tags: [share]`), so `df plan` treats it as post material; a private pair leaves the tag out.
+Each pair is a note in `PAIRS_DIR` (`ps-NNNN-<slug>.md`); the daily note's pairs heading (`PAIRS_HEADING`, default `### Pairs`) holds a `pair::` link to it. Renamed the heading? List the old one in `PAIRS_HEADING_ALIASES` so older notes still count. Review also proposes task statuses (`To Do`, `In Progress`, `Done`), records new published links on the linked pairs, and suggests one pair to deepen. A pair is shared by default (`tags: [share]`), so `df plan` treats it as post material; a private pair leaves the tag out.
 
 Real goal numbers stay in your vault objective note — never in the open skill repo.
 

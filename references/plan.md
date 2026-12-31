@@ -14,7 +14,7 @@ Read the north-star objective first: `{{DAILY_VAULT}}\{{OBJECTIVE_FILE}}` — Pu
 
 Before any candidate work. The gate checks **one thing**: yesterday's problem + solution pair (`review.md` Step 1b). Every other review step is skippable.
 
-1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `### 问题与解法` for a `pair::` line, an old list item with both `problem::` and `solution::`, a `skipped:: true` line, a `merged::` line, or a `gap::` line.
+1. Open **yesterday's** daily note (find it by name, `conventions.md` **Daily note**). Look under `## Review` → `{{PAIRS_HEADING}}` (or an alias, `conventions.md` **Pairs heading**) for a `pair::` line, an old list item with both `problem::` and `solution::`, a `skipped:: true` line, a `merged::` line, or a `gap::` line.
 2. **Day one** (no earlier daily note exists at all): skip gate; continue.
 3. **Pair, `skipped::`, `merged::` or `gap::` present**: continue. If the pair has no `area::`, add `plan.q_pair_area` to the Step 1 question block, with the same fixed-number area menu as `review.md` Step 1 (answer by number, or `0` / a new name, which is appended to the registry), and write the area name back onto that pair; a missing area never blocks.
 4. **Otherwise: STOP.** Do not write today's Actions, do not present candidates. Show `plan.gate_need_review` for `UI_LANG` and offer to switch to `df review` now. The pair has no skip escape; everything else in review does.
@@ -27,7 +27,7 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 ### When today is an ISO Sunday — weekly review + next-week plan
 
 1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-Www.md`  
-   Template shape: `Templates\Tp-Daily\tp-Weekly.md` — fully rendered, no Templater markers.
+   Template: `{{WEEKLY_TEMPLATE}}` — fully rendered, no Templater markers.
 2. Draft from this week's daily Actions, task Outcomes / Reviews, objective ladders + Latest Snapshot + This Month/Year, capability progress. Fill 成就 / 离大目标 / Next Week plan; fill 分项快照 from Latest Snapshot (not invented numbers).
 3. One confirmation block (max 3, plus the capacity nudge when it fires): use `plan.week_confirm` for `UI_LANG`, then wait. **Part-time capacity nudge:** compare each `WEEKLY_CAPACITY` block with this week's actual time (`耗时` in task Reviews, plus one-day overrides noted on dailies). If a block was off by ≥30% on ≥3 of its days, append `mode.nudge` with a proposed table. Write `WEEKLY_CAPACITY` only on an explicit yes (`references/mode.md`).
 4. Write/update week note; **overwrite** objective `## This Week` with the agreed focus.
@@ -35,7 +35,7 @@ Same as before; runs after Step 0. Weekly first, then monthly when both fire.
 
 ### When today is a calendar month-end — monthly review + next-month plan
 
-1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-MM.md` — template `tp-Monthly.md`, fully rendered.
+1. Path: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-MM.md` — template `{{MONTHLY_TEMPLATE}}`, fully rendered.
 2. Draft from week Reviews, Outcomes, objective ladders + This Year + prior This Month; 月末分项快照 from Latest Snapshot vs Baseline.
 3. One confirmation block (max 3): use `plan.month_confirm` for `UI_LANG`, then wait.
 4. Write/update month note; **overwrite** objective `## This Month`.
@@ -169,7 +169,7 @@ Rules:
 
 - Today's slice ≤ today's budget from Step 1 (full-time hours, or part-time block hours); slice the work, never shrink the piece. Part-time: the week's main piece may span several `build` blocks, so state which block this slice is.
 - Difficulty: at least one Comfort / 舒适区 row.
-- **Problem source mandatory** for `article` / `script` / public-repo rows: name the problem + solution pair the piece answers (a recent `### 问题与解法` pair or a `#share` pair, by date) in the Problem-source column. No pair → drop the row (`plan.no_pair_drop`). The row's why-today must say which reader shares that problem (`conventions.md` **Problem link**).
+- **Problem source mandatory** for `article` / `script` / public-repo rows: name the problem + solution pair the piece answers (a recent `{{PAIRS_HEADING}}` pair or a `#share` pair, by date) in the Problem-source column. No pair → drop the row (`plan.no_pair_drop`). The row's why-today must say which reader shares that problem (`conventions.md` **Problem link**).
 - **Opportunity · next** column: for a content row, the fundamental problem its pair's area belongs to and that opportunity's stage (`—` when none); for the product row, the focus and its `next`.
 - `goalDim` + `goalStep` mandatory; `goalStep` copied verbatim from the objective (or, for `career`, from the roadmap item).
 - Reject slogan candidates.

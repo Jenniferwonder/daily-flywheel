@@ -31,10 +31,10 @@ The one question block also carries, after item 1, each skippable: `review.unsha
 
 ## Step −1 — Gap check (silent)
 
-Find the **last closed day**: the most recent daily note before today whose `### 问题与解法` has a `pair::` line (or an old problem + solution pair), or a `skipped::`, `merged::` or `gap::` line. Count the missed days between it and today.
+Find the **last closed day**: the most recent daily note before today whose `{{PAIRS_HEADING}}` (or an alias, `conventions.md` **Pairs heading**) has a `pair::` line (or an old problem + solution pair), or a `skipped::`, `merged::` or `gap::` line. Count the missed days between it and today.
 
 - **1–2 missed days:** review as usual. Review the most recent day that has a daily note. If the other missed day also has a daily note, its pair is one more item 1 in the same question block, with its own draft table (`yesterday_work.py --date <that day>`).
-- **More than 2 missed days (no backfill, since 2026-12-27):** review none of them. Append one line under `## Review` → `### 问题与解法` of the most recent daily note before today: `- gap:: <from> – <to>, not backfilled`. `<from>` is the day after the last closed day, and `<to>` is yesterday. Don't write into any other missed note. Report it in one line (`review.gap_line`), then end the review and point to `df plan`, which restarts today. No other review step runs for the gap.
+- **More than 2 missed days (no backfill, since 2026-12-27):** review none of them. Append one line under `## Review` → `{{PAIRS_HEADING}}` of the most recent daily note before today: `- gap:: <from> – <to>, not backfilled`. `<from>` is the day after the last closed day, and `<to>` is yesterday. Don't write into any other missed note. Report it in one line (`review.gap_line`), then end the review and point to `df plan`, which restarts today. No other review step runs for the gap.
 - Never ask the user to review the older days one by one, or to backfill a chain. Notes with an older `skipped:: true` line stay as they are.
 
 ## Step 0 — Sync publish links + post mirror (silent)
@@ -47,7 +47,7 @@ Find the **last closed day**: the most recent daily note before today whose `###
 
 ## Step 1 — One question block
 
-**Already harvested:** if yesterday's `### 问题与解法` already holds at least one `pair::` line, old pair or `merged::` line (written during the day by `df harvest`), item 1 becomes `review.pair_already`: list those pairs (date, area, problem) and ask "add more or done?". `done` (or no answer to item 1) satisfies the required step; any new pair follows the normal item 1 rules below.
+**Already harvested:** if yesterday's `{{PAIRS_HEADING}}` (or an alias) already holds at least one `pair::` line, old pair or `merged::` line (written during the day by `df harvest`), item 1 becomes `review.pair_already`: list those pairs (date, area, problem) and ask "add more or done?". `done` (or no answer to item 1) satisfies the required step; any new pair follows the normal item 1 rules below.
 
 Ask once (`review.q_block` for `UI_LANG`), then wait. Item 1 is the problem + solution reflection about **yesterday**, and its drafting, table, reply syntax and area menu all come from `pairs.md`.
 

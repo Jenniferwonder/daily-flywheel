@@ -138,7 +138,7 @@ Item by item, one per line or `;` / `；`-separated. Fields: `a` problem, `b` wh
 
 - **New pair:** `pair_store.py new --problem … --area … [--plan …] [--tried …] [--evidence …] [--private] [--date D]`, exactly the accepted text. Then `add` / `solve` for other records. Add a readable ASCII `--slug` when the problem isn't English.
 - **Existing pair:** `pair_store.py add <pair> <record> "<text>"`, or `solve <pair> "<text>"` for the solution.
-- **Daily note:** under `## Review` → `### 问题与解法` of the target note (create it from the shape in `conventions.md` if missing), one line per pair touched that day, once: `- [pair:: [[ps-NNNN-slug]]]`.
+- **Daily note:** under `## Review` → `{{PAIRS_HEADING}}` of the target note (an alias heading counts when reading; add `PAIRS_HEADING` if none is there, `conventions.md` **Pairs heading**), one line per pair touched that day, once: `- [pair:: [[ps-NNNN-slug]]]`.
 
 Then show each written pair's level and next step (`pair.level`).
 

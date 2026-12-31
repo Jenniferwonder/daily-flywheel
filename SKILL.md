@@ -39,6 +39,11 @@ Every path, goal filename, and platform name in this skill is a placeholder. If 
 | `PUBLISH_SLOTS` | Comma-separated frontmatter keys that store publish URLs on task / article notes |
 | `EXTRA_ARCHETYPES` | Optional private rows for the `df plan` candidate table; leave blank to skip |
 | `PAIR_AREAS_FILE` | Optional path, relative to `DAILY_VAULT`, of the area registry note: frontmatter `areas:` (number = position) and `retired:`. Defaults to `Daily/ref-ps-pair-areas.md`; created on first use (`references/conventions.md` **Area registry**) |
+| `PAIRS_HEADING` | Optional. Heading in each daily note that holds the day's `pair::` lines. Defaults to `### Pairs`. Keep your real heading only in gitignored `local.config.md` (`references/conventions.md` **Pairs heading**) |
+| `PAIRS_HEADING_ALIASES` | Optional. Comma list of older pairs headings still accepted when reading a daily note (after a rename). Never written |
+| `DAILY_TEMPLATE` | Optional. Daily-note template, relative to `DAILY_VAULT`. Unset or missing: write the skeleton in `references/conventions.md` **Daily note** |
+| `WEEKLY_TEMPLATE` | Optional. Weekly review template, relative to `DAILY_VAULT` |
+| `MONTHLY_TEMPLATE` | Optional. Monthly review template, relative to `DAILY_VAULT` |
 | `OPPORTUNITIES_DIR` | Optional folder of product handbooks, relative to `DAILY_VAULT`. Defaults to `Projects/Scope/Opportunities` (`references/opportunity.md`) |
 | `HOT_TOPICS_FILE` | Optional gitignored markdown of last-7-day sourced topics for `df plan`. Defaults to `local.hot-topics.md` in this skill directory |
 | `CODESPACE_DIR` | Local clone root for third-party repos. **Always** clone here (never elsewhere). |

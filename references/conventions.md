@@ -155,7 +155,7 @@ Week folder placement: the **weekly review note** hangs under the month that con
 
 Weekly review note: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-Www\YYYY-Www.md`  
 Monthly review note: `Daily\YYYY\YYYY-Qn\YYYY-MM\YYYY-MM.md`  
-Templates: `Templates\Tp-Daily\tp-Weekly.md`, `Templates\Tp-Daily\tp-Monthly.md`  
+Templates: `{{WEEKLY_TEMPLATE}}`, `{{MONTHLY_TEMPLATE}}` (relative to `DAILY_VAULT`)  
 `df plan` creates/fills these on ISO Sunday / calendar month-end (see `plan.md` Step 0b). Agent-written week/month notes must be fully rendered — no Templater markers. Daily close-out is `df review` (task SSOT), not `df plan`.
 
 Filenames only. Do not read note bodies from the Notes vault; titles plus the dedup list are enough to tell whether a topic is already covered.
@@ -236,7 +236,7 @@ Pairs live in `{{PAIRS_DIR}}` as `ps-NNNN-<slug>.md` (`pairs.md` **The pair note
 
 ## Problem link
 
-Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`### 问题与解法` in a daily note), or a `#share` pair.
+Every public deliverable answers a real problem someone else also has. The source is a problem + solution pair the user wrote in `df review` (`{{PAIRS_HEADING}}` in a daily note), or a `#share` pair.
 
 **Link:** task frontmatter `ps:` holds a wikilink to the **pair** the piece answers, by the pair's block ID (`ps: "[[Daily/…/YYYY-MM-DD#^ps-<area>-YYYYMMDD|YYYY-MM-DD]]"`; a list when several). After a merge, link the merged pair (same ID). A note outside the Daily vault uses the same target as plain text (`ps: "Daily/…/YYYY-MM-DD#^ps-<area>-YYYYMMDD"`). The linked item must hold both `problem::` and `solution::`. A legacy day-level link (`[[YYYY-MM-DD]]`) still passes when that day holds exactly one pair. `scripts/check_pair.py <task.md> [--public]` is the check; the `df-pair-gate` hook runs it before `df ship` / `df final` write `## Outcomes` (when installed; see README).
 
@@ -306,83 +306,31 @@ Path for a **new** daily note:
 
 The day's **own** year, quarter and month, plus its ISO week (`GGGG` = ISO week-year). This is exactly the Obsidian Daily notes / Periodic Notes **Date format** `YYYY/YYYY-[Q]Q/YYYY-MM/GGGG-[W]WW/YYYY-MM-DD` with folder `Daily` (`init.md` Step 0b), so Obsidian and the skill open and create the same file. Create intermediate folders as needed. Weekly and monthly review notes keep their own placement (below). Year-level files (`YYYY.md`, `DB-Daily-YYYY.md`) stay in `Daily\YYYY\`.
 
-**Find before create:** older vaults hold daily notes in several layouts (week under Monday's month, a flat `Daily\` root, older year layouts). Always locate a date's note by name first: `find "{{DAILY_VAULT}}/Daily" -name 'YYYY-MM-DD.md'`. One hit: use it. Several hits: use the one that has content (a filled `## Actions` or a `### 问题与解法` item), prefer a year folder, and report the other paths in one line; never write into both. Create a note only when there is no hit. Links to a daily note from frontmatter (`ps:`) use the full path when the name is not unique.
+**Find before create:** older vaults hold daily notes in several layouts (week under Monday's month, a flat `Daily\` root, older year layouts). Always locate a date's note by name first: `find "{{DAILY_VAULT}}/Daily" -name 'YYYY-MM-DD.md'`. One hit: use it. Several hits: use the one that has content (a filled `## Actions` or an item under `{{PAIRS_HEADING}}` or an alias), prefer a year folder, and report the other paths in one line; never write into both. Create a note only when there is no hit. Links to a daily note from frontmatter (`ps:`) use the full path when the name is not unique.
 
-Source template: `{{DAILY_VAULT}}\Templates\Tp-Daily\tp-Daily Plan.md`
+Source template: `{{DAILY_VAULT}}/{{DAILY_TEMPLATE}}`. The vault's own template defines the layout; this skill does not copy it.
 
-If the file already exists, fill its empty sections and leave everything else alone. If it does not, write it fully rendered — every template expression resolved to a literal, none surviving. Rendered shape for 2026-03-05, substituting the real date everywhere:
+If the file already exists, fill its empty sections and leave everything else alone. If it does not, render `DAILY_TEMPLATE` fully, with every template expression resolved to a literal and none surviving. If `DAILY_TEMPLATE` is unset or missing, write only the skeleton below. The skill relies on these parts, whatever else the template holds. Skeleton for 2030-01-05:
 
 ````markdown
 ---
-title: Daily Plan
 tags:
   - Daily
-DateStarted: 2026-03-05
-DateModified: 2026-03-05
+DateStarted: 2030-01-05
 ---
 # Daily Plan
-- Week:: [[2026-W10]]
-- Next:: 
-- Prev:: [[2026-03-04]] 
-- task:: [cpe-<slug>](../../../../../Tasks/New/Backlog/cpe-<slug>.md)
+- Prev:: [[2030-01-04]]
+- task:: [<task file>](<relative path>)
 ## Tasks
-### Due
-```tasks
-not done
-due before in 5 days
-sort by due
-```
-### Todo
-```tasks
-not done
-happens on 2026-03-05 
-sort by due
-```
-### Done
-```tasks
-done
-(done on 2026-03-05)
-```
-
 ## Actions
-_焦点头信息由 `df plan` 写入；待办 checkbox 只在任务卡 `## Actions`，本区不重复（上方 Todo / Done 查询聚合）。_
 ## Review
-_复盘正文、反馈数字、ToImprove 写在当日主任务 `## Review`（`df review`）。本区只做聚合。_
 
-### 问题与解法
-
-```dataview
-TABLE reviewed, commented, deliverable, status, goalDim, goalStep
-FROM "Tasks/New"
-WHERE DateStarted = date(2026-03-05) OR DateDone = date(2026-03-05)
-SORT file.mday DESC
-```
-
-### ✍️New Notes
-
-```dataview
-TABLE title, DateStarted, status
-WHERE DateStarted = date(2026-03-05)     
-SORT file.mday DESC
-```
-### ✅ Tasks Done
-```dataview
-TABLE title, DateStarted, status
-WHERE DateDone = date(2026-03-05)     
-SORT file.mday DESC
-```
-### 📝Modified Notes
-
-```dataview
-TABLE title, DateStarted, status
-WHERE file.cday != date(2026-03-05) AND DateModified = date(2026-03-05)
-SORT modified ASC
-```
+{{PAIRS_HEADING}}
 ````
 
-In the two-file layout (**Task layout**), the `问题与解法` query reads `FROM "Tasks/New" OR "<TASK_INDEX_DIR>"`.
+**Pairs heading.** `{{PAIRS_HEADING}}` is the `PAIRS_HEADING` key (default `### Pairs`). Always **write** under `PAIRS_HEADING`. When **reading** a daily note (the plan gate, review, harvest, find-before-create), accept `PAIRS_HEADING` or any heading listed in `PAIRS_HEADING_ALIASES`, so notes written before a rename still count. If the target note has none of them, add `PAIRS_HEADING` at the end of `## Review`.
 
-The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions` (its tracking note, **Task layout**); the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `### 问题与解法` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), as the user accepted, edited or wrote them (`pairs.md`), one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-<area>-YYYYMMDD` (`pairs.md` 5) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
+The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos live **only** on the task file `## Actions` (its tracking note, **Task layout**); the daily note must not duplicate them (Tasks Todo/Done queries already aggregate by date). `## Review` is **Dataview-first**: `df review` does not copy prose into the daily note. **One exception:** `{{PAIRS_HEADING}}` holds the day's problem + solution pairs, written by the next morning's `df review` (`review.md` Step 1b), or during the day by `df harvest` (`harvest.md`, which writes into **today's** note, so the pair's date is the day it was written), as the user accepted, edited or wrote them (`pairs.md`), one list item per pair with bracket inline fields (`[problem:: …] [solution:: …] [why:: …] [prevention:: …] [area:: …]`; problem, solution and area required), ending in ` #share` **by default** and then the pair's block ID ` ^ps-<area>-YYYYMMDD` (`pairs.md` 5) — omitted only for a pair the user explicitly kept private, or a single `- skipped:: true` line for a day closed by the old gap rule, or one `- gap:: <from> – <to>, not backfilled` line for a gap of more than 2 days (`review.md` Step −1), or a `- [merged:: [[…]]]` line when the day's pair was merged into an earlier one (`review.md` Step 1a). `df plan`'s gate reads only this subsection. Keep the Tasks query blocks; they populate themselves.
 
 `## Actions` header lines are the day-level end of the focus cascade:
 
@@ -397,7 +345,7 @@ The flywheel writes into `## Actions` (**plan headers only**). Checkbox todos li
 - 待办：只在任务卡 `## Actions`；本区不重复 checkbox
 ```
 
-**Every task is linked from its daily note (required).** Whenever a mode creates a task file for a day, or plans an existing one onto a day, it writes a `- task:: [<task file name>](<relative path>)` line into **that day's** daily note, in the top header list right after `- Prev::` and before `## Tasks` (see the shape above), in the same step. The link is a Markdown link whose path is relative to the daily note's folder: `../../../../../Tasks/New/Backlog/<file>.md` for the `Daily/YYYY/YYYY-Qn/YYYY-MM/YYYY-Www/` layout. One `- task::` line per task; several tasks on one day mean several lines (Dataview reads repeated keys as a list). If the daily note is missing, create it first (fully rendered, shape above). A task reused across days (the week's main piece over several `build` blocks) gets a `- task::` line on each day it is planned on. Never leave a task file with no daily note pointing at it; the task file itself needs no link back. Separately, `## Actions` keeps exactly one `- 任务：[[...]]` line for the day's **main** task, which `df review` / `ship` / `comment` / `final` read.
+**Every task is linked from its daily note (required).** Whenever a mode creates a task file for a day, or plans an existing one onto a day, it writes a `- task:: [<task file name>](<relative path>)` line into **that day's** daily note, in the top header list right after `- Prev::` and before `## Tasks` (see the skeleton above), in the same step. The link is a Markdown link whose path is relative to the daily note's folder: `../../../../../Tasks/New/Backlog/<file>.md` for the `Daily/YYYY/YYYY-Qn/YYYY-MM/YYYY-Www/` layout. One `- task::` line per task; several tasks on one day mean several lines (Dataview reads repeated keys as a list). If the daily note is missing, create it first (fully rendered, **Daily note** above). A task reused across days (the week's main piece over several `build` blocks) gets a `- task::` line on each day it is planned on. Never leave a task file with no daily note pointing at it; the task file itself needs no link back. Separately, `## Actions` keeps exactly one `- 任务：[[...]]` line for the day's **main** task, which `df review` / `ship` / `comment` / `final` read.
 
 `维度::` and `目标格::` use Dataview inline-field syntax on purpose, so a day can be rolled up by dimension later. They must match the task file's `goalDim` / `goalStep` exactly.
 

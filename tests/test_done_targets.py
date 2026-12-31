@@ -8,10 +8,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import done_targets as dt  # noqa: E402
 
-DAY1 = ("# 2030-01-01\n## Review\n### 问题与解法\n"
+DAY1 = ("# 2030-01-01\n## Review\n### Pairs\n"
         "- [problem:: slow builds] [solution:: cache deps] [area:: tooling] #share ^ps-tooling-20300101\n"
         "- [problem:: no id here] [solution:: x] [area:: tooling]\n")
-DAY2 = ("# 2030-01-02\n- task:: [alpha](../../Tasks/New/Backlog/alpha.md)\n## Review\n### 问题与解法\n"
+DAY2 = ("# 2030-01-02\n- task:: [alpha](../../Tasks/New/Backlog/alpha.md)\n## Review\n### Pairs\n"
         "- [problem:: flaky test] [solution:: pin clock] [area:: testing] ^ps-testing-20300102\n")
 REGISTRY = "---\nareas:\n  - tooling\n  - testing\n  - old-area\nretired:\n  - old-area\n---\n# reg\n"
 

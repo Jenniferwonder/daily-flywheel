@@ -47,6 +47,16 @@ PUBLISH_SLOTS: pub_a, pub_b, pub_c
 # Frontmatter `areas:` list (number = position) + `retired:` list. Created on first use.
 PAIR_AREAS_FILE: Daily\ref-ps-pair-areas.md
 
+# Optional. Heading in each daily note that holds the day's pair:: lines (default ### Pairs).
+# Renamed it? List the old heading(s) in PAIRS_HEADING_ALIASES (comma-separated) so older notes still count.
+PAIRS_HEADING: ### Pairs
+PAIRS_HEADING_ALIASES:
+
+# Optional. Templates, relative to DAILY_VAULT. Unset daily template = minimal skeleton (conventions.md Daily note).
+DAILY_TEMPLATE: Templates/daily.md
+WEEKLY_TEMPLATE: Templates/weekly.md
+MONTHLY_TEMPLATE: Templates/monthly.md
+
 # Pair notes (one per problem + solution pair), relative to DAILY_VAULT.
 PAIRS_DIR: Pairs
 # Evidence entries a problem piece needs (at least one own and one from others).
