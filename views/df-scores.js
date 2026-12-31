@@ -2,7 +2,8 @@
 // Same rules as scripts/pair_depth.py (score) and scripts/problem_map.py (opportunities); tests/test_scores.py
 // compares them. Keep this file synchronous: Dataview wraps a view that uses async code and does not wait for it.
 //   { show: "opportunities", only?: "<fp note name>", today?: "YYYY-MM-DD" }  renders the table
-//   { into: obj }  fills obj.pair(page) → { frequency, deliverables, reach, score } and obj.opportunities()
+//   { show: "docs", only: "<fp note name>" }  lists every note named fp-NNNN-… for that problem, plus notes linking to it
+//   { into: obj }  fills obj.pair(page) → { frequency, deliverables, reach, score }, obj.opportunities(), obj.docs(name)
 const DAYS = { gate1: 14, market: 90, views: 14 }, USE_WEEKS = 4;
 const G1_DOCS = ["01-evaluation", "02-market", "03-narrow-products", "04-economics", "05-channels", "06-plan"];
 const G4_DOCS = ["07-pricing", "08-launch"];
@@ -20,7 +21,8 @@ const plus = (s, n) => new Date((dayNo(s) + n) * 864e5).toISOString().slice(0, 1
 const week = s => Math.floor((dayNo(s) + 3) / 7);
 const flat = v => [v ?? []].flat();
 const stem = l => (l?.path ?? String(l ?? "").replace(/^\[\[|\]\]$/g, "").split("|")[0]).split("/").pop().replace(/\.md$/, "");
-const list = q => { const a = dv.pages(q); return a.array ? a.array() : [...a]; };
+const arr = a => a?.array ? a.array() : [...(a ?? [])];
+const list = q => arr(dv.pages(q));
 
 const records = (page, key) => {
   const out = [], items = page.file.lists;
@@ -103,7 +105,21 @@ const opportunities = () => {
     .map((r, i) => ({ rank: i + 1, ...r }));
 };
 
-if (input?.into) Object.assign(input.into, { pair, opportunities });
+const docs = name => {
+  const prefix = `${name.split("-").slice(0, 2).join("-")}-`;
+  const own = p => p.file.name.startsWith(prefix) || p.file.path.includes(`${HANDBOOKS}/${name}/`);
+  return list().filter(p => p.file.name !== name && (own(p) || arr(p.file.outlinks).some(l => stem(l) === name)))
+    .map(p => ({ page: p, id: p.file.name, how: own(p) ? "its own doc" : "links here" }))
+    .sort((a, b) => a.how.localeCompare(b.how) || (a.id < b.id ? -1 : 1));
+};
+
+if (input?.into) Object.assign(input.into, { pair, opportunities, docs });
+if (input?.show === "docs") {
+  const rows = docs(input.only);
+  if (!rows.length) dv.paragraph("No docs yet.");
+  else dv.table(["Doc", "Relation", "Folder", "Started", "Modified"],
+    rows.map(r => [r.page.file.link, r.how, r.page.file.folder, iso(r.page.DateStarted), iso(r.page.file.mtime)]));
+}
 if (input?.show === "opportunities") {
   const rows = opportunities().filter(r => input.only === "focus" ? r.focus : !input.only || r.id === input.only);
   if (!rows.length) dv.paragraph(input.only === "focus" ? "No focus chosen yet. `df roots` proposes one." : "No problem notes yet.");

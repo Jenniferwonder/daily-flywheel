@@ -146,6 +146,23 @@ class ScoreTest(unittest.TestCase):
         (d / "02-market.md").write_text("---\n---\n")
         self.assertEqual(self.rows()[self.f.stem]["docs"], 1)
 
+    def test_problem_note_lists_its_docs_and_notes_linking_to_it(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("needs node")
+        self.docs(["01-evaluation"])
+        num = "-".join(self.f.stem.split("-")[:2])
+        (self.vault / "Daily" / f"{num}-interviews.md").write_text("# anywhere in the vault\n")
+        (self.vault / "Daily" / "trial.md").write_text(f"See [[{self.f.stem}|the problem]].\n")
+        out = subprocess.run([node, str(ROOT / "tests" / "dataview_stub.js"), str(ROOT / "views" / "df-scores.js"),
+                              str(self.vault), D1, "Pairs", "Problems", "Opportunities"],
+                             capture_output=True, text=True, check=True).stdout
+        docs = json.loads(out)["docs"]
+        self.assertEqual(docs[self.f.stem], [[f"{num}-01-evaluation", "its own doc"], [f"{num}-interviews", "its own doc"],
+                                             ["trial", "links here"]])
+        self.assertEqual(docs[self.g.stem], [])
+        self.assertIn(f"named `{num}-…`", self.f.read_text())
+
     def test_park_returns_on_recheck_and_kill_is_final(self):
         pm.set_focus(self.ctx, self.f, D1)
         pm.decide_gate(self.ctx, self.f, 1, "park", "no time", D1, recheck="2030-02-01")

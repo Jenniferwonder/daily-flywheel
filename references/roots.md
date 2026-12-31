@@ -72,6 +72,7 @@ For rename and merge, always show the dry run's file list first and apply only a
 - frontmatter `statement`, `who`, `status` (`candidate` / `active` / `parked`), `areas`, `DateStarted`
 - `## Statement`, `## Who has it`, `## Evidence` (`[evidence:: date：fact · source]`, mostly `(others)`), `## Open questions` (`[question:: …]`)
 - `## Decisions`: gate decisions (`[gate:: …]`) and a live view of this problem's row; `focus: true` in the frontmatter of the one focus
+- `## Docs`: a live list of every note named `fp-NNNN-…` for this problem, plus notes that link to it
 - `## Book outline`: a live view, chapters = areas, sections = their pairs, a pair with no solution marked as a gap
 - `## History` (`[history:: …]`)
 

@@ -61,6 +61,15 @@ await dv.view("Templates/views/df-scores", { show: "opportunities", only: dv.cur
 ```
 '''
 
+DOCS = '''## Docs
+
+Every note in this vault named `{prefix}…` (handbook docs, interviews, trials) and every note that links here. Computed live.
+
+```dataviewjs
+await dv.view("Templates/views/df-scores", { show: "docs", only: dv.current().file.name });
+```
+'''
+
 OUTLINE = '''## Book outline
 
 Chapters are this problem's areas, sections are their pairs. A section with no solution yet is a gap.
@@ -277,7 +286,8 @@ def new_problem(ctx, statement, areas, day, who="", slug=None, active=False):
             f"{render_key('areas', areas)}\nDateStarted: {day}\n---\n# {stem}\n\n"
             f"## Statement\n\n{ps.one_line(statement)}\n\n## Who has it\n\n{ps.one_line(who) if who else ''}\n\n"
             "## Evidence\n\nMostly from others: `(others)` with a link; your own as `(own)`.\n\n"
-            "## Open questions\n\n" + DECISIONS + "\n" + OUTLINE.replace("{pairs}", ctx.pairs.name) + "\n## History\n\n")
+            "## Open questions\n\n" + DECISIONS + "\n" + DOCS.replace("{prefix}", "-".join(stem.split("-")[:2]) + "-")
+            + "\n" + OUTLINE.replace("{pairs}", ctx.pairs.name) + "\n## History\n\n")
     path = ctx.problems / f"{stem}.md"
     with open(path, "x", encoding="utf-8") as fh:
         fh.write(body)

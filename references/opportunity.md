@@ -27,7 +27,7 @@ The user always decides. Never answer a gate for them, and never invent a market
 
 `{{OPPORTUNITIES_DIR}}/<fp-NNNN-slug>/` (default `Projects/Scope/Opportunities`). Create a doc only on the day it is worked on, since a file that exists counts as written. Copy its shape from `Templates/opportunity-handbook/` in the daily vault when present.
 
-**File name:** always `fp-NNNN-<doc>.md`, e.g. `fp-0001-02-market.md`, with the same name as its H1, so a search for the ID finds everything about that problem. This holds for **every** note made for one problem, not only these docs (interview notes, a competitor trial, a prototype log: `fp-0001-interviews.md`). A handbook doc without the prefix is not counted. The table below and `next` use the short names.
+**File name:** always `fp-NNNN-<doc>.md`, e.g. `fp-0001-02-market.md`, with the same name as its H1, so a search for the ID finds everything about that problem. This holds for **every** note made for one problem, not only these docs (interview notes, a competitor trial, a prototype log: `fp-0001-interviews.md`). A handbook doc without the prefix is not counted. The table below and `next` use the short names. Start each one with `Opportunity: [[fp-NNNN-<slug>]]` under the H1; the problem note's `## Docs` lists them all live. Work about a problem kept in another vault shows there only when a note in the daily vault (its index note) links to `[[fp-NNNN-<slug>]]`.
 
 | Doc | Questions it answers |
 |---|---|
@@ -70,4 +70,4 @@ Computed and never written anywhere: score, rank, stage, docs done, next step, r
 
 Copy this repository's `views/df-scores.js` to `Templates/views/df-scores.js` in the daily vault, and copy it again whenever it changes. A dashboard or note then shows the table with:
 
-`await dv.view("Templates/views/df-scores", { show: "opportunities" })` (add `only: "focus"` for the focus alone, or `only: "<note name>"`). Vaults that move `PAIRS_DIR`, `PROBLEMS_DIR` or `OPPORTUNITIES_DIR` pass `pairs`, `problems`, `handbooks`.
+`await dv.view("Templates/views/df-scores", { show: "opportunities" })` (add `only: "focus"` for the focus alone, or `only: "<note name>"`); `{ show: "docs", only: "<note name>" }` lists the notes about one problem. Vaults that move `PAIRS_DIR`, `PROBLEMS_DIR` or `OPPORTUNITIES_DIR` pass `pairs`, `problems`, `handbooks`.
